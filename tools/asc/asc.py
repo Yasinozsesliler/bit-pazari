@@ -146,7 +146,7 @@ if MODE=='gonder':
     for i in iaps():
         if i['attributes']['productId'] in [x['pid'] for x in P['iap']]: print('IAP',i['attributes']['productId'],i['attributes']['state'])
 
-if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder'):
+if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder'):
     Q=P[MODE[:4]]
     vs=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':20})
     live=[v for v in vs if v['attributes']['appStoreState']=='READY_FOR_SALE']

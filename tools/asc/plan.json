@@ -176,5 +176,19 @@
    "de-DE": "• Vor deinem Laden: Geh auf die Straße und wähle Schild, Markise, Zaun und Blumentöpfe. Zeig deine besten Stücke im Schaufenster\n• Marktbummel: Stöbere Stand für Stand über die Antikmärkte Feriköy, Horhor und Kadıköy und feilsche mit den Händlern\n• Feriköy öffnet nur sonntags, die Stände wechseln täglich\n• Neue 3D-Straßen- und Marktszenen mit Abendlicht",
    "en-GB": "• Outside your shop: step into the street and pick your sign, awning, fence and flower pots. Show off your best finds in the window\n• Market Trips: browse the Feriköy, Horhor and Kadıköy antique markets stall by stall and haggle with the sellers\n• Feriköy only opens on Sundays, and the stalls change every day\n• New 3D street and market scenes with evening lights"
   }
+ },
+ "v112": {
+  "version": "1.12.0",
+  "promoLive": {},
+  "promo": {},
+  "keywords": {},
+  "info": {},
+  "desc": [],
+  "whatsNew": {
+   "tr": "• İlk günler daha akıcı: yeni oyunda ilk 3 gün geçiş reklamı yok, sonrasında da çok daha seyrek\n• İlk müşterin sana iyi bir pazarlık fırsatı getiriyor\n• İlk günün sonunda bildirim tercihini sorabiliyoruz, günlük ödülünü kaçırma\n• Küçük düzeltmeler ve iyileştirmeler",
+   "en-US": "• Smoother first days: no interstitial ads during your first 3 days, and far fewer after that\n• Your very first customer brings you a great deal\n• We now ask about notifications at the end of day one, so you never miss your daily reward\n• Small fixes and improvements",
+   "de-DE": "• Flüssigere erste Tage: in den ersten 3 Tagen keine Zwischenwerbung, danach deutlich seltener\n• Dein allererster Kunde bringt dir ein gutes Geschäft\n• Am Ende des ersten Tages fragen wir nach Benachrichtigungen, damit du keine Tagesbelohnung verpasst\n• Kleine Korrekturen und Verbesserungen",
+   "en-GB": "• Smoother first days: no interstitial ads during your first 3 days, and far fewer after that\n• Your very first customer brings you a great deal\n• We now ask about notifications at the end of day one, so you never miss your daily reward\n• Small fixes and improvements"
+  }
  }
 }
