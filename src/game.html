@@ -2210,15 +2210,17 @@ function chestSeller(){return mkSeller(chestItem(),'kurnaz',{name:'Paltolu Adam'
 
 function nextCustomer(){
   if(S.cust)rivAfter(S.cust);
-  if(S.ci>=dayLen()){T('day_end',{cash:Math.round(S.money),rep:Math.round(S.rep||0),inv:S.inv.length});if([3,7,14,30,60].includes(S.day))T('day_reached_'+S.day,{});S.cust=null;S.phase='dayEnd';eve='hub';AU=null;apprenticeSell();shutterSfx(false);save();render();setTimeout(()=>showTip('evening'),700);setTimeout(()=>notifAsk('dayend'),2600);return}
+  if(S.ci>=dayLen()){if(S.day<=3)FT('day'+S.day+'_end');T('day_end',{cash:Math.round(S.money),rep:Math.round(S.rep||0),inv:S.inv.length});if([3,7,14,30,60].includes(S.day))T('day_reached_'+S.day,{});S.cust=null;S.phase='dayEnd';eve='hub';AU=null;apprenticeSell();shutterSfx(false);save();render();setTimeout(()=>showTip('evening'),700);setTimeout(()=>notifAsk('dayend'),2600);return}
   let c;
-  if(S.day===1&&S.ci===1&&S.story.riza==='none')c=rizaSeller();
+  if(S.day===1&&S.ci===0&&!S.ft0){S.ft0=1;c=spawnSeller();const v=val(c.item);c.ask=r10(v*.55);c.minAccept=r10(v*.42);c.patience=Math.max(c.patience,4);c.maxPat=Math.max(c.maxPat,4)}
+  else if(S.day===1&&S.ci===1&&S.story.riza==='none')c=rizaSeller();
   else if(S.day===3&&S.ci===0&&(S.story.riza==='bought'||S.story.riza==='sold'))c=rizaReturn();
   else if((c=fermanNext()));
   else if(S.vipDay===S.day&&S.ci===0&&S.inv.some(x=>!x.chest&&!x.lab)){c=spawnBuyer(1);S.vipDay=0}
   else if((S.day===2&&S.ci===3)||(S.day>3&&R()<(has('z2')?.045:.02)))c=chestSeller();
   else{const pB=S.inv.filter(x=>!x.chest&&!x.lab).length?Math.min(.8,(S.inv.length>=6?.65:.42)+.08*((S.up&&S.up.vitrin)||0)):0;c=R()<Math.min(.9,pB+(pB?evBuyerP():0))?spawnBuyer():spawnSeller()}
   if(c)c=rivJump(c);
+  if(S.day===1&&S.ci===0)FT('first_customer');
   S.ci++;S.cust=c;
   S.offer=0;
   sfx.door();save();render();
@@ -2411,7 +2413,7 @@ function doBuy(price){
   const tv=c.trade?tradeValOf(c):0,cash=Math.max(0,price-tv);
   if(S.money<cash){const short=cash-Math.max(0,S.money);if(!c.shortAd&&adOk()&&short<=Math.max(300,r10(cash*.35))){SHORT={c,price,short};modal({icon:'💸',title:'Kasada '+fmt(short)+' eksik',body:'Kısa bir reklam izlersen eksik para tamamlanır ve malı hemen alırsın.',btns:[{t:'Vazgeç',cls:'ghost',a:'closeModal'},{t:'<svg class="adic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="3" fill="currentColor" opacity=".22"/><rect x="2.5" y="5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>Eksiği tamamla',cls:'brass',a:'shortAd'}]});return}toast('Kasada yeterli para yok!');sfx.bad();return}
   if(tv){const ti=itemById(c.trade);S.inv=S.inv.filter(x=>x.id!==c.trade);stat('trade');if(ti&&ti.fake&&!(c.type==='bilir'||c.type==='kurnaz')&&R()<.35)S.pending.push({n:ti.n,i:ti.i,fine:r10(tv*1.2),rep:10});setTimeout(()=>toast('🔄 Takas yapıldı: '+(ti?ti.n:'')+' verildi'),300)}
-  S.money-=cash;it.paid=price;it.isNew=true;S.stats.buys++;logT('buy',it,-price);gainXP(10);
+  S.money-=cash;it.paid=price;it.isNew=true;S.stats.buys++;logT('buy',it,-price);FT('first_buy');gainXP(10);
   sfx.cash();flt('−'+fmt(cash),'var(--pom)');
   if(c.story)S.story.riza='bought';
   const fairV=it.appear/(it.rar?RMUL[it.rar]:1);if(c.type==='acemi'&&price<fairV*.38){addRep(-1);setTimeout(()=>toast('Ucuza kapattın. Mahallede konuşulur: itibar −1'),400)}else if(!c.story&&price>=fairV*.6&&R()<.2){addRep(1);setTimeout(()=>toast('Adil esnaf: itibar +1'),400)}
@@ -2515,10 +2517,11 @@ const NPCB=['@koleksiyon34','@eskici_rıza','@kartcı06','@retro_ayşe','@mezat�
 function val(it){let v=it.appear;if(it.cert&&it.cert.auth)v=r10(v*GMUL[it.cert.grade]);return v}
 function invValue(){return S.inv.reduce((a,x)=>a+(x.chest?0:(x.known.expert&&x.fake?x.worth:val(x))),0)}
 /* Analitik: olay gönder (telefonda Firebase'e, tarayıcıda hiçbir şey) */
+function FT(st){S.ft=S.ft||{};if(S.ft[st])return;S.ft[st]=1;T('ftue_'+st,{})}
 function T(n,p){try{window.NATIVE&&NATIVE.track&&NATIVE.track(n,Object.assign({day:S.day||0,level:S.lv||1},p||{}))}catch(e){}}
 function TU(k,v){try{window.NATIVE&&NATIVE.userProp&&NATIVE.userProp(k,v)}catch(e){}}
 const TX={buy:'item_buy',sell:'item_sell',aus:'auction_sell',gift:'gift_cash'};
-function logT(t,it,amt){if(TX[t])T(TX[t],{item:String(it.k||it.n||'').slice(0,40),amount:Math.round(amt||0),pack:it.pack||'base'});(S.log=S.log||[]).push({t,n:it.n,i:it.i,amt,pl:it.pl||null,id:it.id,k:it.k||null,c:it.cond||3})}
+function logT(t,it,amt){if(t==='sell'||t==='aus')FT('first_sell');if(TX[t])T(TX[t],{item:String(it.k||it.n||'').slice(0,40),amount:Math.round(amt||0),pack:it.pack||'base'});(S.log=S.log||[]).push({t,n:it.n,i:it.i,amt,pl:it.pl||null,id:it.id,k:it.k||null,c:it.cond||3})}
 const certTag=it=>it.cert?(it.cert.auth?`<span class="slab">ONAY ${it.cert.grade}</span>`:'<span class="chip bad">Replika</span>'):it.lab?'<span class="chip warn">Lab\'da</span>':'';
 const dayStars=n=>n<=0?1:n<250?2:n<700?3:n<1400?4:5;
 function renderEvening(){ensureEcon();if(eve==='mezat')return renderMezat();if(eve==='kargo')return renderKargo();if(eve==='web')return renderWeb();if(eve==='bank')return renderBank();if(eve==='shop')return renderShop();if(eve==='auction')return renderAucList();if(eve==='sell')return renderSellList();if(eve==='live')return renderLive();if(eve==='lab')return renderLab();if(eve==='repair')return renderRepair();if(eve==='eks')return renderEks();if(eve==='riv')return renderRiv();if(eve==='pano')return renderPano();if(eve==='muze')return renderMuze();if(eve==='stall')return renderStall();if(eve==='evt')return renderEvt();if(eve==='house')return renderHouse();if(eve==='houseLive')return renderHouseLive();if(eve==='rehin')return renderRehin();if(eve==='gar')return renderGar();if(eve==='sec')return renderSec();if(eve==='dig')return renderDig();if(eve==='sezon')return renderSezon();if(eve==='staff')return renderStaff();return renderEveHub()}
@@ -2824,7 +2827,7 @@ function doRepair(id,free){const x=itemById(id);if(!x)return;const c=free?0:repC
       if(x.known.insp){x.known.lo=r10(x.known.lo*ratio);x.known.hi=r10(x.known.hi*ratio)}}sfx.ok();gainXP(8);stat('repair');if(two)toast('Usta işi! İki kademe birden yükseldi.');else toast(`${x.n} artık "${CONDN[x.cond-1]}"`)}
     else{sfx.bad();toast('Usta beceremedi. Ücret gitti, mal aynı.')}save();render()},1300)}
 
-function startDay(){try{shutterSfx(true)}catch(e){}
+function startDay(){try{shutterSfx(true)}catch(e){}if(S.day>=1&&S.day<=6)setTimeout(()=>{if(S.day<=7)FT('day'+S.day+'_start')},50);
   const yd=(S.log||[]).reduce((t,l)=>t+(l.t==='gift'?0:(+l.amt||0)),0);S.day++;S.ci=0;S.phase='shop';S.log=[];eve='hub';AU=null;
   PK=null;const msgs=locMorning().concat(liveMorning(),rivMorning(yd),muzeMorning(),stallMorning(),panoMorning(yd),evtMorning(),rehinMorning(),secMorning(),staffMorning(),labResults(),bankMorning(),shipMorning(),webMorning(),colCheck());
   const ex=S.pending.splice(0);let fineTot=0;
@@ -3956,9 +3959,9 @@ function openGift(){const x=R();let icon,title,body;
 function adOk(){return (S.adD===S.day?(S.adN||0):0)<15}
 /* Geçiş reklamı yöneticisi: ilk 2 gün yok, iki geçiş arası ≥3 dk, ödüllü reklamdan sonra 3 dk yok, Premium'da hiç yok */
 let IST_T=0,RW_T=0;const IST_GAP=180000;
-function istReady(){const N=window.NATIVE;return !noAds()&&S.day>=3&&N&&N.isNative&&N.interstitial&&Date.now()-IST_T>=IST_GAP&&Date.now()-RW_T>=IST_GAP}
-/* gün içi: satış/alış sonrası, son geçişten ≥4 dk, günde en çok 5 */
-function istMid(){if(!istReady()||Date.now()-IST_T<240000)return false;if(S.istD!==S.day){S.istD=S.day;S.istN=0}return S.istN<5}
+function istReady(){const N=window.NATIVE;return !noAds()&&S.day>=4&&N&&N.isNative&&N.interstitial&&Date.now()-IST_T>=IST_GAP&&Date.now()-RW_T>=IST_GAP}
+/* gün içi: satış sonrası, son geçişten ≥6 dk, günde en çok 2 (1.12: oyuncu kaybını azaltmak için) */
+function istMid(){if(!istReady()||Date.now()-IST_T<360000)return false;if(S.istD!==S.day){S.istD=S.day;S.istN=0}return S.istN<2}
 function istMaybe(cb){if(!istReady()){cb&&cb();return}IST_T=Date.now();T('interstitial_show',{});NATIVE.interstitial().catch(()=>{}).finally(()=>{try{AC&&AC.resume()}catch(e){}cb&&cb();try{monInter()}catch(e){}})}
 function adUse(){if(S.adD!==S.day){S.adD=S.day;S.adN=0}S.adN++}
 function adShow(cb0,label,f){RW_T=Date.now();const lb=String(label||'').slice(0,40);T('ad_offer_click',{placement:lb});const cb=()=>{T('ad_reward',{placement:lb,premium:noAds()?1:0});cb0();try{monRewarded()}catch(e){}};if(noAds()){closeModal();try{sfx.ok()}catch(e){}cb();return}return adShow0(cb,label,f)}
@@ -4680,7 +4683,7 @@ window.BP_NOTIF_PLAN=function(){const out=[],now=Date.now();if(!S||!S.shop)retur
   return out};
 /* ilk kez bildirim izni: önce oyunun içinden sor, sistem penceresini sonra aç */
 function notifAsk(why){const N=window.NATIVE;if(!N||!N.isNative||N.notifPerm!=='default'||modalEl)return;
-  const a=S.ntAsk||{};if((a.n||0)>=3||S.day<(a.next||2))return;
+  const a=S.ntAsk||{};if((a.n||0)>=3||S.day<(a.next||1))return;
   setTimeout(()=>{if(modalEl||N.notifPerm!=='default')return;S.ntAsk={n:(a.n||0)+1,next:S.day+3};save();T('notif_soft',{n:S.ntAsk.n,why});modal({icon:'🔔',title:'Dükkânına müşteri gelince haber verelim mi?',body:'Zengin koleksiyoncular, gizemli sandıklar ve günlük ödülün hazır olduğunda sana kısa bir bildirim gönderelim. Günde en fazla bir kez.',btns:[{t:'Şimdi değil',cls:'ghost',a:'closeModal'},{t:'🔔 Haber ver',cls:'brass',a:'notifYes'}]})},1200)}
 window.BP_PAUSE=function(p){try{if(AC){p?AC.suspend():AC.resume()}}catch(e){}if(p)save()};
 /* ---------- events ---------- */
@@ -4789,7 +4792,7 @@ document.addEventListener('click',e=>{
   if(a==='mapClose'){const v=$('#mapv');if(v)v.remove();sfx.tap();render();return}
   if(a.startsWith('mapSel:')){MAPSEL=a.slice(7);sfx.tap();mapRender();return}
   if(a.startsWith('mapBuy:')){mapBuy(a.slice(7));return}
-  if(a.startsWith('mapMove:')){mapMove(a.slice(8));setTimeout(()=>istMaybe(),900);return}
+  if(a.startsWith('mapMove:')){mapMove(a.slice(8));return}
   if(a.startsWith('pack:')){startPack(a.slice(5));return}
   if(a.startsWith('pkbox:')){pkAct('box',a.slice(6));return}
   if(a.startsWith('pkfirm:')){pkAct('firm',a.slice(7));return}
@@ -4809,7 +4812,7 @@ document.addEventListener('click',e=>{
   if(a==='goSkills'){b.remove&&b.classList.contains('lvlup')&&b.remove();closeModal();S.tab='skills';sfx.tap();render();return}
   if(a==='persuade'){persuade();return}
   if(a.startsWith('eve:')&&!unlocked(a.slice(4))){toast(UNL[a.slice(4)]+'. günde açılacak');sfx.bad();return}
-  if(a.startsWith('eve:')){if((AU&&!AU.done)||(HA&&!HA.done)||(MZ&&!MZ.done&&a!=='eve:mezat')){toast('Mezat bitene kadar bekle');return}if(AU&&AU.done&&istReady()){AU=null;const ev=a.slice(4);istMaybe(()=>{eve=ev;if(eve!=='kargo')PK=null;render();const m=$('#main');if(m)m.scrollTop=0});return}AU=null;eve=a.slice(4);if(eve!=='kargo')PK=null;sfx.tap();render();$('#main').scrollTop=0;return}
+  if(a.startsWith('eve:')){if((AU&&!AU.done)||(HA&&!HA.done)||(MZ&&!MZ.done&&a!=='eve:mezat')){toast('Mezat bitene kadar bekle');return}AU=null;eve=a.slice(4);if(eve!=='kargo')PK=null;sfx.tap();render();$('#main').scrollTop=0;return}
   if(a.startsWith('lot:')){startLot(a.slice(4));return}
   if(a.startsWith('sellLot:')){startSell(a.slice(8));return}
   if(a.startsWith('auBid:')){auBid(+a.slice(6));return}
