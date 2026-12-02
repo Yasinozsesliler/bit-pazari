@@ -1952,6 +1952,33 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:214748
 .m3-row button.off span{opacity:.5}
 .crest .ttl{overflow-wrap:normal!important;word-break:normal!important;hyphens:none;font-size:10px!important;letter-spacing:.02em!important}.crest .ctx{min-width:58px;flex:0 1 auto}
 .lvchip{white-space:nowrap}
+
+/* 1.13 uzmanlık, hüküm, hedef, vitrin */
+.judge{display:flex;align-items:center;gap:8px;margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(10,16,28,.55);border:1px solid rgba(236,194,107,.28)}
+.judge .jl{flex:1;font:800 12px var(--body);color:#e8d9bb}
+.judge .jb{border:1px solid rgba(236,194,107,.4);background:none;color:#f3e6cc;font:800 13px var(--body);padding:7px 12px;border-radius:9px}
+.judge .jb.on.good{background:#2f8a5e;border-color:#2f8a5e;color:#fff}.judge .jb.on.bad{background:#b8473a;border-color:#b8473a;color:#fff}
+.jh{margin:4px 2px 0;font:600 11.5px/1.35 var(--body);color:rgba(243,230,204,.65)}
+.goalc{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,rgba(236,194,107,.16),rgba(10,16,28,.5));border:1px solid rgba(236,194,107,.45)}
+.goalc .gh small,.goalc>small{font:800 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#ecc26b}
+.goalc .gh b,.goalc>b{display:block;font:800 19px var(--display);color:#f6e7c6;margin:2px 0}
+.goalc .gh p,.goalc>p{margin:0 0 8px;font:600 12.5px/1.35 var(--body);color:rgba(243,230,204,.75)}
+.greq{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:6px 0;font:700 12.5px var(--body);color:#efe2c4}
+.greq em{font-style:normal;color:rgba(243,230,204,.7);font-size:11.5px}.greq.ok span{color:#7fd1a4}
+.greq i{grid-column:1/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.greq i b{display:block;height:100%;background:#ecc26b}.greq.ok i b{background:#3fa476}
+.goalc .b{width:100%;margin-top:8px}.grw{display:block;margin-top:6px;font:700 12px var(--body);color:#ecc26b}
+.alhead{margin-bottom:10px}.alc{display:flex;gap:12px;align-items:center;padding:10px 12px;margin:0 0 8px;border-radius:14px;background:rgba(10,16,28,.5);border:1px solid rgba(236,194,107,.2)}
+.alic{font-size:28px;width:40px;text-align:center}.alb{flex:1;min-width:0}.alt{display:flex;justify-content:space-between;align-items:baseline}
+.alt b{font:800 15px var(--body);color:#f3e6cc}.alt em{font:800 12px var(--body);font-style:normal;color:var(--ac)}
+.albar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:5px 0;overflow:hidden}.albar b{display:block;height:100%;background:var(--ac)}
+.alb small{display:block;font:600 11.5px/1.35 var(--body);color:rgba(243,230,204,.7)}
+.vitg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;max-height:46vh;overflow:auto}
+.vitc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:1px solid rgba(236,194,107,.25);background:rgba(10,16,28,.5);color:#f3e6cc}
+.vitc span{width:44px;height:44px;display:flex;align-items:center;justify-content:center}.vitc span .tico{width:44px;height:44px}
+.vitc b{font:700 10.5px/1.2 var(--body);text-align:center}.vitc.on{border-color:#ecc26b;background:rgba(236,194,107,.16)}
+.vitc i{position:absolute;top:4px;right:6px;font-style:normal;color:#ecc26b;font-weight:900}
+.vrow.xt .xtt{white-space:normal!important;overflow:visible!important;line-height:1.3}
+.ustseg{flex-wrap:wrap}.ustseg button{flex:1 1 40%;font-size:12px}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -4499,7 +4526,7 @@ function renderScene(){
     const it=c.kind==='seller'?c.item:itemById(c.itemId);
     if(it&&!(c.done&&c.result==='deal'&&c.kind!=='seller'))h+=`<button class="onCounter${it.rar&&rarKnown(it)?' rare':''}${it.chest||(it.k==='kart'&&it.pl)?' flat':''}" style="--rcol:${RC[it.rar||0]}" data-act="view" aria-label="${it.n} ürününü yakından incele"><span class="big">${icon(it)}${SPARK}</span><span class="nm">${it.n}${rarTag(it)}${orderTag(it)}<span class="stars">${stars(it.cond)}</span></span>${has('z3')&&c.kind==='seller'&&it.fake&&!it.known.insp&&hashStr(it.id)%10<7?'<span class="susp">Bir şey tuhaf…</span>':''}</button>`}
   pulse=false;
-  if(S.up&&S.up.vitrin){const best=S.inv.filter(x=>!x.lab&&!x.chest).sort((a,b)=>val(b)-val(a)).slice(0,S.up.vitrin+1);h+=`<div class="vitrinCase" aria-label="Vitrin">${best.map(x=>icon(x)).join('')}</div>`}
+  if(S.up&&S.up.vitrin||(S.vit||[]).length){const vl0=vitList(),best=vl0.length?vl0:S.inv.filter(x=>!x.lab&&!x.chest).sort((a,b)=>val(b)-val(a)).slice(0,vitCap());h+=`<div class="vitrinCase" aria-label="Vitrin">${best.map(x=>icon(x)).join('')}</div>`}
   h+=dayFx()+plaque()+evBadge();h+=(s3Ok()?`<div class="s3f" id="s3f"></div>`:`<div class="counter"><div class="kilim"></div><i></i></div>`)+`${petHtml()}<div class="vig"></div>`;
   floats.forEach(f=>{h+=`<div class="float" style="color:${f.color}">${f.text}</div>`});floats=[];
   return h+'</div>'}
@@ -4704,6 +4731,7 @@ document.addEventListener('click',e=>{
   if(a==='wkList'){wikiHome();return}
   if(a.startsWith('wkser:')){wikiHome(a.slice(6));return}
   if(a==='wkHome'){wikiHome();return}
+  if(a==='vitOpen'){vitOpen();return}if(a.startsWith('vitT:')){vitToggle(a.slice(5));return}if(a.startsWith('judge:')){judgeSet(a.slice(6));return}if(a==='goalClaim'){goalClaim();return}
   if(a.startsWith('trz:')){S.offer=+a.slice(4);sfx.tap();trzUpd();reactPreview0();save();return}
   if(a.startsWith('og:')){ogSend(a.slice(3));return}
   if(a==='customOffer'){sfx.tap();customOffer();return}
@@ -7400,7 +7428,7 @@ function mahUI(){if(!MAH)return;const u=MAH.v.querySelector('.mahui');
 function mahEditor(){const g=MAH.tab||'tabela';
   return `<div class="mahsheet mahed"><div class="segtabs">${MAH_COS.map(k=>`<button class="${g===k?'on':''}" data-act="mah:tab:${k}">${COS[k].n}</button>`).join('')}</div>
    <div class="swatches">${COS[g].list.map(x=>{const id=g+':'+x[0],own=cosOwn(id),sel=S.cos[g]===x[0];const col=`repeating-linear-gradient(45deg,${x[2][0]} 0 8px,${x[2][1]} 8px 16px)`;
-     return `<button class="sw ${sel?'sel':''} ${own?'own':''}" data-act="mah:cos:${id}"><span class="swc" style="background:${col}"></span><b>${x[1]}</b><small>${sel?'Kullanılıyor':own?'Seç':fmt(cosPr(g,x))}</small></button>`}).join('')}</div>
+     return `<button class="sw ${sel?'sel':''} ${own?'own':''}" data-act="mah:cos:${id}"><span class="swc" style="background:${col}"></span><b>${x[1]}</b><small>${sel?'Kullanılıyor':own?'Seç':cosPr(g,x)<0?'🔒 Büyük Hedef':fmt(cosPr(g,x))}</small></button>`}).join('')}</div>
    <div class="mahbtns"><button class="b ghost" data-act="mah:done">${'Tamam'}</button></div></div>`}
 let MAHH=null;
 function mahHaggle(j){if(!MAH||!S.pz)return;const P=S.pz,s=P.stalls[MAH.sel],z=s.items[j];if(!z||z.st!=='open')return;MAHH={j};
@@ -7465,6 +7493,112 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="mah:
 
 /* ---------- boot ---------- */
 ensureEcon();ensureLive();if(S.cust&&S.cust.done){S.cust=null}
+/* ===================== 1.13: Uzmanlık, Sezgi, Büyük Hedef, Vitrin ===================== */
+const ALAN=[
+ {id:'saat',n:'Saat',ic:'⏱️',c:'#e8ab3c',ks:[...WATCH,'kapakcep','iskeletcep','osmanlicep','minelicep','subaycep','karesaat','pilot','ayevreli','fici','askeri','tasli','dijital','hesapsaat','ledsaat','renkli','yastik','yaris','somine','fanus','gemici','kulesaat','mermer','flipsaat','regulator','gunessaat','istasyon','okulsaat','dedesaati','baykus']},
+ {id:'taki',n:'Mücevher',ic:'💍',c:'#e05f8a',ks:[...JEWEL,'mucevher','nazarlik','yuzuk']},
+ {id:'osmanli',n:'Osmanlı ve Para',ic:'🪙',c:'#c8372d',ks:['sikke','fes','nargile','tavla','mecidiye','resat','besibir','ceyrek','banknot','jeton','hatira','denarius','solidus','lidya','ferman','tugra','muhur','divit','sancak','nisan','sorguc','hokka','hatlevha','tezhip','muteferrika','pala','yatagan','samsir','selcukilic','hancer','kama','gladius','osmkalkan','selkalkan','bizkalkan','scutum','zincirzirh','gogusluk','kolcak','osmmigfer','sipahimig','selmigfer','romamigfer','korint','bork','topuz','teber','mizrak','turkyayi','sadak','barutluk','gulle']},
+ {id:'sanat',n:'Sanat ve Zanaat',ic:'🏺',c:'#5fd1b8',ks:['tablo','vazo','tabak','ibrik','semaver','cezve','kandil','lamba','gravur','harita','ilkbaski','cicim','heybe','minder','seccade','kars','usak','hereke','amfora','romakandil','fibula','camsus','gulabdan','kurna','hamamtasi','nalin','pestamal','bohca','emaye','ayna','parfum','yelpaze']},
+ {id:'muzik',n:'Müzik ve Teknoloji',ic:'📻',c:'#a68bd6',ks:['radyo','plak','gramofon','kaset','baglama','muzikkutusu','walkman','telefon','daktilo','kamera','vhs','disket','kartus','cagri','tugla','anlik','sanal','yazarkasa']},
+ {id:'oyuncak',n:'Oyuncak',ic:'🧸',c:'#5fb0f0',ks:[...TOY,'ayi','topac']},
+ {id:'spor',n:'Spor Hatırası',ic:'🏅',c:'#2a8a5a',ks:['kart','forma','top','eldiven','basket','madalya','kupa','bilet','voleybol','krampon','program']}];
+const AL_MAP={};ALAN.forEach(a=>a.ks.forEach(k=>{if(!AL_MAP[k])AL_MAP[k]=a.id}));
+const alanOf=k=>AL_MAP[k]||null;
+const alanById=id=>ALAN.find(a=>a.id===id);
+const AL_T=[0,60,180,400,800];
+const AL_N=['Acemi','Kalfa','Usta','Üstat','Efsane'];
+const AL_P=['Henüz bir avantaj yok','İlk iki alet satıcıyı sabırsızlandırmaz','Uzman gözü: aletlerin sonucu Temiz / Şüpheli diye işaretlenir','Bu alandaki koleksiyoncular dükkâna daha sık uğrar','Bu alanda incelediğin her parçanın aslını hemen bilirsin'];
+function alXP(id){S.al=S.al||{};return id?(S.al[id]||0):0}
+function alLv(id){const x=alXP(id);let l=0;AL_T.forEach((t,i)=>{if(x>=t)l=i});return l}
+function alLvOf(it){return it?alLv(alanOf(it.k)):0}
+function alMax(){return ALAN.reduce((m,a)=>Math.max(m,alLv(a.id)),0)}
+function alTop(){let b=null;ALAN.forEach(a=>{if(!b||alXP(a.id)>alXP(b.id))b=a});return b&&alXP(b.id)>0?b:null}
+function alGain(id,n){if(!id||!(n>0))return;S.al=S.al||{};const l0=alLv(id);S.al[id]=(S.al[id]||0)+Math.round(n);const l1=alLv(id);
+  if(l1>l0){const a=alanById(id);T('alan_level',{alan:id,lv:l1});setTimeout(()=>{sfx.ok();toast(`${a.ic} ${a.n} ustalığın yükseldi: ${AL_N[l1]}! ${AL_P[l1]}.`)},900)}}
+/* fiyat avantajı: alanda her seviye satıcıdan %3 indirim, alıcıdan %4 fazla */
+const _mkSeller=mkSeller;mkSeller=function(item,type,extra){const c=_mkSeller(item,type,extra);const L=alLvOf(item);if(L&&c){c.ask=r10(c.ask*(1-.03*L));c.minAccept=r10(c.minAccept*(1-.03*L))}return c};
+/* ---- Vitrin: oyuncunun seçtiği eşyalar ---- */
+const vitCap=()=>((S.up&&S.up.vitrin)||0)+1;
+function vitList(){S.vit=(S.vit||[]).filter(id=>S.inv.some(x=>x.id===id&&!x.chest&&!x.lab)).slice(0,vitCap());return S.vit.map(id=>itemById(id)).filter(Boolean)}
+const _spawnBuyer=spawnBuyer;spawnBuyer=function(vip){const c=_spawnBuyer(vip);if(!c||vip)return c;
+  const swap=(it,why)=>{const old=itemById(c.itemId);if(!old||old.id===it.id)return;c.maxPay=r10(c.maxPay*val(it)/Math.max(1,val(old)));c.itemId=it.id;c.line=why};
+  const vl=vitList();
+  if(vl.length&&R()<.3){const it=pick(vl);swap(it,`Vitrindeki ${it.n} gözüme çarptı. Bir bakabilir miyim?`);c.maxPay=r10(c.maxPay*1.1);c.vit=1}
+  else{const top=alTop(),L=top?alLv(top.id):0;if(L>=3&&R()<.08*L){const its=S.inv.filter(x=>!x.chest&&!x.lab&&alanOf(x.k)===top.id);if(its.length){const it=pick(its);swap(it,`${top.n} konusunda bu dükkânı tavsiye ettiler. ${it.n} sende mi?`);c.tag='Koleksiyoncu'}}}
+  const it=itemById(c.itemId),L=alLvOf(it);if(L)c.maxPay=r10(c.maxPay*(1+.04*L));return c};
+function vitOpen(){const vl=vitList(),cap=vitCap();
+  const cand=S.inv.filter(x=>!x.chest&&!x.lab);
+  const grid=cand.length?cand.map(x=>{const on=S.vit.includes(x.id);return `<button class="vitc${on?' on':''}" data-act="vitT:${x.id}"><span>${icon(x)}</span><b>${esc(x.n)}</b>${on?'<i>✓</i>':''}</button>`}).join(''):`<p class="sub">Rafta vitrine koyacak eşya yok.</p>`;
+  modal({icon:'🏪',title:`Vitrin · ${vl.length}/${cap}`,body:`<p class="sub">Vitrine koyduğun eşyalar dışarıdan görünür. Gelen alıcıların bir kısmı doğrudan onları sorar ve <b>%10 fazla</b> öder. Cam Vitrin'i geliştirdikçe yer açılır.</p><div class="vitg">${grid}</div>`,btns:[{t:'Tamam',cls:'brass',a:'closeModal'}]})}
+function vitToggle(id){S.vit=S.vit||[];const i=S.vit.indexOf(id);if(i>=0)S.vit.splice(i,1);else{if(S.vit.length>=vitCap()){toast('Vitrin dolu. Önce birini çıkar ya da Cam Vitrin\'i geliştir.');sfx.bad();return}S.vit.push(id)}sfx.tap();save();closeModal();vitOpen()}
+/* ---- Sezgi: aletler eşyaya bağlı ipucu verir, kararı oyuncu verir ---- */
+const CLX={
+ saat:{mag:{ok:['Kadranda üreticinin adı ince ve keskin basılmış.','Arka kapaktaki ayar damgası derin, kenarları yıllar içinde aşınmış.'],bad:['Kadrandaki yazı hafif kaymış, harfler kalın ve dağınık.','Arka kapakta damga yok; yerine lazerle yazılmış bir seri numarası var.'],mid:['Kurma kolu sonradan değişmiş ama gövde eski.']},
+  uv:{ok:['Kadranın boyası UV altında mat kaldı: yıllanmış.','Akrep ve yelkovanın fosforu sönük, dönemine uygun.'],bad:['Kadran UV altında beyaz parladı: yeni basılmış.','Fosfor çizgileri neon gibi parlıyor: yeni malzeme.'],mid:['Camın kenarında yeni bir yapıştırıcı izi var.']},
+  w:{ok:['Gümüş kasa elde dolgun, beklenen ağırlıkta.','Mekanizma ağır ve sıkı; pirinç çarklar yerinde.'],bad:['Beklenenden çok hafif: içinde ucuz bir pil mekanizması var.','Kasa gümüş değil, kaplama; yoğunluk tutmuyor.'],mid:['Biraz hafif, kayış sonradan değişmiş olabilir.']}},
+ taki:{mag:{ok:['Ayar damgası net: "900" ve usta işareti yan yana.','Taşın yuvası elde dövülmüş, tırnaklar birbirinden farklı.'],bad:['Taşın içinde hiç kusur yok; bu kadar temizi camdır.','Damga yamuk ve sığ, sonradan çakılmış.'],mid:['Bir tırnak sonradan lehimlenmiş.']},
+  uv:{ok:['Taş UV altında doğal bir donukluk gösterdi.','Metal UV altında eşit; kaplama yok.'],bad:['Taş UV altında mavi parladı: sentetik.','Yüzeyde altın kaplamanın kenarı belli oluyor.'],mid:['Zincirin bir halkası yeni.']},
+  w:{ok:['Ağırlık tam altın ya da gümüşe uygun.','Elde ağır duruyor, içi dolu.'],bad:['Çok hafif: içi boş pirinç.','Ağırlık gümüş değil, nikel gibi.'],mid:['Gramı biraz eksik, aşınmış olabilir.']}},
+ osmanli:{mag:{ok:['Tuğranın çizgileri elde kazınmış, sağa sola hafif oynuyor.','Kenar tırtılları düzensiz ve yıpranmış: elde basılmış.'],bad:['Tuğra fazla kusursuz, kalıptan çıkmış gibi.','Kenarlar pürüzsüz; döküm izi ortada duruyor.'],mid:['Bir köşede sonradan temizlik izi var.']},
+  uv:{ok:['Patina UV altında koyu ve eşit: doğal yaşlanma.','Mürekkep UV altında sönük, kâğıt da sararmış.'],bad:['Patina UV altında lekeli parlıyor: kimyasalla eskitilmiş.','Kâğıt UV altında bembeyaz parladı: yeni kâğıt.'],mid:['Bir köşede rötuş parladı.']},
+  w:{ok:['Ağırlık dönemin ayarına tam uyuyor.','Metal yoğunluğu doğru, döküm değil.'],bad:['Çok hafif: alaşım döneme uymuyor.','Beklenenden ağır: içi kurşun dolgu.'],mid:['Ağırlık biraz düşük, aşınmadan olabilir.']}},
+ sanat:{mag:{ok:['Fırça izleri katman katman, elle yapılmış.','Sırın üstünde ince, doğal çatlaklar var.'],bad:['Yakından bakınca renkler minik noktalardan oluşuyor: baskı.','Desen her yerde birebir aynı, şablonla çıkmış.'],mid:['Kenarda küçük bir tamir izi var.']},
+  uv:{ok:['Vernik UV altında yeşilimsi ve eşit: eski.','Sır UV altında donuk kaldı.'],bad:['UV altında yüzey bembeyaz parladı: yeni vernik.','İmzanın etrafı UV altında farklı parladı: sonradan eklenmiş.'],mid:['Küçük bir rötuş bölgesi parladı.']},
+  w:{ok:['Seramik elde ağır, pişirimi sağlam.','Ahşap çerçeve eski ve kuru, ağırlığı doğru.'],bad:['Fazla hafif: reçine döküm.','Çerçeve yeni MDF, ağırlık tutmuyor.'],mid:['Biraz hafif ama tolerans içinde.']}}};
+function clGen(it){const tools=['mag','uv','w'],cl={};
+  if(it.fake){const dec=pick(tools);tools.forEach(t=>cl[t]=t===dec?(R()<.5?'ok':'mid'):'bad')}
+  else{const odd=R()<.4?pick(tools):null;tools.forEach(t=>cl[t]=t===odd?'mid':'ok')}return cl}
+function clTxt(it,k){const st=it.known.cl[k],a=alanOf(it.k),src=(CLX[a]&&CLX[a][k])||EKS_TX[k];const arr=src[st]||EKS_TX[k][st];return arr[hashStr(it.id+k)%arr.length]}
+xtVerdict=function(it,k,acc){it.known.cl=it.known.cl||clGen(it);const st=it.known.cl[k];const good=st!=='bad';it.known.tl[k]=good?1:-1;
+  it.known.tr=it.known.tr||{};setTimeout(()=>{if(it.known.cl)it.known.tr[k]=clTxt(it,k);xtRefresh()},0);
+  alGain(alanOf(it.k),2);gainXP(3);stat('tool');save();return good};
+const _xtUse=xtUse;xtUse=function(k){const it=VW&&VW.it,c=S.cust;const used=it&&it.known.tl?Object.keys(it.known.tl).length:0;const p0=c&&c.patience;
+  _xtUse(k);if(c&&it&&c.item===it&&alLvOf(it)>=1&&used<2&&p0!=null)c.patience=p0};
+xtRows=function(it){const tl=it.known.tl;if(!tl)return '';const r=it.known.tr||{};const eye=alLvOf(it)>=2;
+  return Object.keys(XTN).filter(k=>tl[k]).map(k=>`<div class="vrow xt"><span class="lbl">${XTN[k][1]}</span><span class="xtt">${r[k]||''}</span>${eye?(tl[k]>0?'<span class="chip good">Temiz</span>':'<span class="chip bad">Şüpheli</span>'):''}</div>`).join('')+judgeBar(it)};
+function judgeBar(it){const k=it.known;if(it.chest||k.expert||!k.tl||!Object.keys(k.tl).length)return '';
+  const j=k.judge;return `<div class="judge"><span class="jl">Senin hükmün</span><button class="jb ${j==='real'?'on good':''}" data-act="judge:real">Orijinal</button><button class="jb ${j==='fake'?'on bad':''}" data-act="judge:fake">Sahte</button></div>${j?'':'<p class="jh">İpuçlarını oku ve karar ver. Satınca ya da uzman bakınca hükmünün doğru çıkıp çıkmadığını öğrenirsin.</p>'}`}
+function judgeSet(v){if(!VW)return;const it=VW.it,k=it.known;k.judge=v;k.suspect=v==='fake';sfx.tap();save();xtRefresh();T('judge',{v,alan:alanOf(it.k)||'-'})}
+function judgeReveal(it,how){const k=it&&it.known;if(!k||!k.judge||k.judged)return;k.judged=1;const right=(k.judge==='fake')===!!it.fake,a=alanById(alanOf(it.k));
+  T('judge_reveal',{right:right?1:0,how});if(right){stat('sezgi');alGain(a&&a.id,15);setTimeout(()=>toast(`🎯 Sezgin doğru çıktı: ${it.n} ${it.fake?'sahteymiş':'orijinalmiş'}.${a?' '+a.ic+' '+a.n+' ustalığı +15':''}`),1200)}
+  else setTimeout(()=>toast(`🤔 Yanıldın: ${it.n} ${it.fake?'sahteymiş':'orijinalmiş'}. Bir dahakine ipuçlarına daha dikkatli bak.`),1200)}
+const _expert=expert;expert=function(mode){const c=S.cust,it=c&&c.item;const r=_expert(mode);if(it&&it.known.expert)judgeReveal(it,'expert');return r};
+const _inspectItem=inspectItem;inspectItem=function(it){const r=_inspectItem(it);if(r&&alLvOf(it)>=4&&!it.known.expert){it.known.expert=true;it.known.suspect=it.fake;it.known.lo=it.known.hi=it.fake?it.worth:val(it)}return r};
+/* alım-satım ustalık puanı ve hüküm sonucu */
+const _logT=logT;logT=function(t,it,amt){if(it&&it.k){const a=alanOf(it.k);if(t==='buy')alGain(a,4);if(t==='sell'||t==='aus'){alGain(a,6+Math.min(10,Math.max(0,(amt-(it.paid||0))/400)));judgeReveal(it,'sell')}}return _logT(t,it,amt)};
+/* ---- Büyük Hedef: Dükkândan Çarşıya ---- */
+const gst=k=>(S.st||{})[k]||0;
+const GOALS=[
+ {n:'Mahallenin Antikacısı',d:'Mahalle seni tanımaya başlasın.',rw:3000,req:[['25 satış yap',()=>S.stats.sells||0,25],['İtibarını 30\'a çıkar',()=>S.rep||0,30],['5 hükmün doğru çıksın',()=>gst('sezgi'),5]]},
+ {n:'Ustalık Yolu',d:'Bir alanda adın duyulsun.',rw:6000,req:[['Bir alanda Usta ol',()=>alMax(),2],['Bir koleksiyon serisi tamamla',()=>SERIES.filter(serDone).length,1],['15 hükmün doğru çıksın',()=>gst('sezgi'),15]]},
+ {n:'İkinci Dükkân',d:'İstanbul\'un başka bir semtinde de tezgâh aç.',rw:12000,req:[['İkinci bir dükkân aç',()=>(S.locs||['bit']).length,2],['Kasada 40.000 ₺ biriktir',()=>Math.max(0,Math.round(S.money)),40000],['100 satış yap',()=>S.stats.sells||0,100]]},
+ {n:'Kapalıçarşı Yolu',d:'Çarşının kalbinde bir dükkân.',rw:25000,req:[['Kapalıçarşı\'da dükkân aç',()=>(S.locs||[]).includes('kapali')?1:0,1],['İtibarını 70\'e çıkar',()=>S.rep||0,70],['Bir alanda Üstat ol',()=>alMax(),3]]},
+ {n:'Çarşının Efsanesi',d:'Herkesin bildiği antikacı ol.',rw:60000,req:[['Bir alanda Efsane ol',()=>alMax(),4],['Kurnaz Cemil\'i 5 kez yen',()=>(S.rival||{}).w||0,5],['250 satış yap',()=>S.stats.sells||0,250]],cos:'tabela:altin'}];
+function goalCh(){return Math.min((S.goal&&S.goal.ch)||0,GOALS.length)}
+function goalCard(){const i=goalCh();if(i>=GOALS.length)return `<section class="goalc done"><small>Büyük Hedef</small><b>🏆 Çarşının Efsanesi oldun!</b><p>Bütün bölümleri tamamladın. Efsane Altın Tabela dükkânının önünde.</p></section>`;
+  const g=GOALS[i],rows=g.req.map(([t,f,n])=>{const v=Math.min(n,f());return `<div class="greq${v>=n?' ok':''}"><span>${v>=n?'✓':'○'} ${t}</span><em>${v>=n?'Tamam':fmt0(v)+' / '+fmt0(n)}</em><i><b style="width:${Math.min(100,v/n*100)}%"></b></i></div>`}).join('');
+  const all=g.req.every(([t,f,n])=>f()>=n);
+  return `<section class="goalc"><div class="gh"><small>Büyük Hedef · ${i+1}/${GOALS.length}</small><b>${g.n}</b><p>${g.d}</p></div>${rows}${all?`<button class="b brass" data-act="goalClaim">Bölümü tamamla · ${fmt(g.rw)}</button>`:`<span class="grw">Ödül: ${fmt(g.rw)}${g.cos?' + Efsane Altın Tabela':''}</span>`}</section>`}
+const fmt0=n=>Math.round(n).toLocaleString('tr-TR');
+function goalClaim(){const i=goalCh(),g=GOALS[i];if(!g||!g.req.every(([t,f,n])=>f()>=n))return;S.goal=S.goal||{ch:0};S.goal.ch=i+1;S.money+=g.rw;logT('gift',{n:'Büyük Hedef: '+g.n,i:'🏆'},g.rw);
+  if(g.cos){S.cos.own.includes(g.cos)||S.cos.own.push(g.cos)}T('goal_done',{ch:i+1});sfx.ok();setTimeout(sfx.cash,200);try{burst(60)}catch(e){}
+  save();render();setTimeout(()=>modal({icon:'🏆',title:g.n+' tamamlandı!',body:`Kasana <b>${fmt(g.rw)}</b> eklendi.${g.cos?' Efsane Altın Tabela artık Dükkân Görünümü\'nde seni bekliyor.':''}${GOALS[i+1]?`<br><br>Sıradaki bölüm: <b>${GOALS[i+1].n}</b>. ${GOALS[i+1].d}`:''}`,btns:[{t:'Devam',cls:'brass',a:'closeModal'}]}),400)}
+COS.tabela.list.push(['altin','Efsane Altın Tabela',['#3a2410','#ffd56a'],-1]);
+const _mahCos=mahCos;mahCos=function(id){const [g,k]=id.split(':');const x=COS[g].list.find(y=>y[0]===k);if(x&&cosPr(g,x)<0&&!cosOwn(id)){toast('Bu tabela Büyük Hedef\'in son bölümüyle açılır.');sfx.bad();return}return _mahCos(id)};
+const _renderEveHub=renderEveHub;renderEveHub=function(){const h=_renderEveHub();const vl=vitList(),cap=vitCap();
+  const vit=`<button class="erow2" style="--tc:#9fd3ff" data-act="vitOpen"><span class="ri" style="font-size:22px">🏪</span><span class="rt"><b>Vitrin</b><small>${vl.length?vl.map(x=>esc(x.n)).join(', '):'Dışarıdan görünecek eşyaları seç'}</small></span><span class="rs">${vl.length}/${cap}</span><span class="chev">›</span></button>`;
+  return h.replace('<div class="kepenkWrap">',goalCard()+'<section class="grp">'+vit+'</section><div class="kepenkWrap">')};
+/* ---- Ustalık sekmesine Uzmanlık bölümü ---- */
+function renderAlan(){const top=alTop();
+  return `<div class="page ust alp"><div class="alhead"><span class="lbl">Uzmanlık</span><h2 class="h">${top?top.ic+' '+top.n+' · '+AL_N[alLv(top.id)]:'Henüz bir alanın yok'}</h2><p class="sub">Bir alanda alıp sattıkça, aletleri kullandıkça ve hükmün doğru çıktıkça ustalaşırsın. Her seviye o alanda daha ucuza alıp daha pahalıya satmanı sağlar.</p></div>
+   ${ALAN.map(a=>{const x=alXP(a.id),l=alLv(a.id),nx=AL_T[l+1];const pc=nx?Math.min(100,(x-AL_T[l])/(nx-AL_T[l])*100):100;
+     return `<div class="alc" style="--ac:${a.c}"><span class="alic">${a.ic}</span><div class="alb"><div class="alt"><b>${a.n}</b><em>${AL_N[l]}</em></div><i class="albar"><b style="width:${pc}%"></b></i>
+       <small>${l?`Alış −%${3*l} · Satış +%${4*l}`:'Bu alanda henüz avantajın yok'}${nx?` · Sıradaki: ${AL_P[l+1]}`:' · En üst seviye'}</small></div></div>`}).join('')}
+   ${goalCard()}</div>`}
+const _renderUst=renderUst;renderUst=function(){const h=_renderUst();const seg=h.match(/<div class="ustseg">[\s\S]*?<\/div>/);const btn=`<button class="${ustTab==='al'?'on':''}" data-act="ust:al">Uzmanlık</button>`;
+  if(ustTab==='al'&&seg)return `<div class="page ust">${seg[0].replace('</div>',btn+'</div>')}${renderAlan().replace('<div class="page ust alp">','<div class="alp">')}</div>`;
+  return h.replace(/(<div class="ustseg">[\s\S]*?)(<\/div>)/,'$1'+btn+'$2')};
+
 render();
 })();
 </script>
