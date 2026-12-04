@@ -165,12 +165,12 @@ if MODE=='v113geri':
         if not op:break
         print('iptal suruyor');time.sleep(15)
     MODE='v113gonder'
-if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder','v113','v113gonder'):
+if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder','v113','v113gonder','v114','v114gonder'):
     Q=P[MODE[:4]]
     vs=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':200})
     print('TUM SURUMLER',[(v['attributes']['versionString'],v['attributes']['appStoreState']) for v in vs][:8])
     live=[v for v in vs if v['attributes']['appStoreState']=='READY_FOR_SALE']
-    if live and MODE in('v191','v110','v111','v112','v113') and Q['promoLive']:
+    if live and MODE in('v191','v110','v111','v112','v113','v114') and Q['promoLive']:
         for l in allp(f"/v1/appStoreVersions/{live[0]['id']}/appStoreVersionLocalizations"):
             loc=l['attributes']['locale']
             if loc in Q['promoLive'] and not l['attributes'].get('promotionalText'):
@@ -182,7 +182,7 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
     print('VERSION',VID,get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
     locs={l['attributes']['locale']:l for l in allp(f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')}
     print('version locales',list(locs))
-    if MODE in('v191','v110','v111','v112','v113','v113gonder'):
+    if MODE in('v191','v110','v111','v112','v113','v113gonder','v114','v114gonder'):
         if 'en-GB' not in locs:
             us=locs['en-US']['attributes']
             r=req('POST','/v1/appStoreVersionLocalizations',{'data':{'type':'appStoreVersionLocalizations','attributes':{'locale':'en-GB','description':us['description'],'supportUrl':us.get('supportUrl'),'marketingUrl':us.get('marketingUrl')},'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
