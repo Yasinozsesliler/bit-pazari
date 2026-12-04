@@ -146,12 +146,31 @@ if MODE=='gonder':
     for i in iaps():
         if i['attributes']['productId'] in [x['pid'] for x in P['iap']]: print('IAP',i['attributes']['productId'],i['attributes']['state'])
 
-if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder'):
+if MODE=='v113geri':
+    import time
+    subs=get(f'/v1/apps/{AID}/reviewSubmissions',**{'filter[platform]':'IOS','filter[state]':'WAITING_FOR_REVIEW,IN_REVIEW','limit':5}).get('data',[])
+    for sb in subs:
+        print('IPTAL',sb['id'],sb['attributes']['state']);req('PATCH',f"/v1/reviewSubmissions/{sb['id']}",{'data':{'type':'reviewSubmissions','id':sb['id'],'attributes':{'canceled':True}}})
+    vs0=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':20})
+    v=[x for x in vs0 if x['attributes']['versionString']=='1.12.0']
+    if v:
+        VID0=v[0]['id']
+        for i in range(30):
+            st=get(f'/v1/appStoreVersions/{VID0}')['data']['attributes']['appStoreState'];print('durum',st)
+            if st in('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED'):break
+            time.sleep(20)
+        req('PATCH',f'/v1/appStoreVersions/{VID0}',{'data':{'type':'appStoreVersions','id':VID0,'attributes':{'versionString':'1.13.0'}}});print('SURUM 1.12.0 -> 1.13.0')
+    for i in range(20):
+        op=get(f'/v1/apps/{AID}/reviewSubmissions',**{'filter[platform]':'IOS','filter[state]':'CANCELING','limit':5}).get('data',[])
+        if not op:break
+        print('iptal suruyor');time.sleep(15)
+    MODE='v113gonder'
+if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder','v113','v113gonder'):
     Q=P[MODE[:4]]
     vs=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':200})
     print('TUM SURUMLER',[(v['attributes']['versionString'],v['attributes']['appStoreState']) for v in vs][:8])
     live=[v for v in vs if v['attributes']['appStoreState']=='READY_FOR_SALE']
-    if live and MODE in('v191','v110','v111') and Q['promoLive']:
+    if live and MODE in('v191','v110','v111','v112','v113') and Q['promoLive']:
         for l in allp(f"/v1/appStoreVersions/{live[0]['id']}/appStoreVersionLocalizations"):
             loc=l['attributes']['locale']
             if loc in Q['promoLive'] and not l['attributes'].get('promotionalText'):
@@ -163,7 +182,7 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
     print('VERSION',VID,get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
     locs={l['attributes']['locale']:l for l in allp(f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')}
     print('version locales',list(locs))
-    if MODE in('v191','v110','v111','v112'):
+    if MODE in('v191','v110','v111','v112','v113','v113gonder'):
         if 'en-GB' not in locs:
             us=locs['en-US']['attributes']
             r=req('POST','/v1/appStoreVersionLocalizations',{'data':{'type':'appStoreVersionLocalizations','attributes':{'locale':'en-GB','description':us['description'],'supportUrl':us.get('supportUrl'),'marketingUrl':us.get('marketingUrl')},'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})

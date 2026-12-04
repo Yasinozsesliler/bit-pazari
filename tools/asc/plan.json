@@ -190,5 +190,19 @@
    "de-DE": "• Flüssigere erste Tage: in den ersten 3 Tagen keine Zwischenwerbung, danach deutlich seltener\n• Dein allererster Kunde bringt dir ein gutes Geschäft\n• Am Ende des ersten Tages fragen wir nach Benachrichtigungen, damit du keine Tagesbelohnung verpasst\n• Kleine Korrekturen und Verbesserungen",
    "en-GB": "• Smoother first days: no interstitial ads during your first 3 days, and far fewer after that\n• Your very first customer brings you a great deal\n• We now ask about notifications at the end of day one, so you never miss your daily reward\n• Small fixes and improvements"
   }
+ },
+ "v113": {
+  "version": "1.13.0",
+  "promoLive": {},
+  "promo": {},
+  "keywords": {},
+  "info": {},
+  "desc": [],
+  "whatsNew": {
+   "tr": "• Yeni el çizimi görünüm: kâğıt, mürekkep ve sulu boya\n• Uzmanlık: 7 alanda Acemi'den Efsane'ye ustalaş, her seviye daha iyi fiyat\n• Sezgin konuşsun: aletlerin ipuçlarını oku, Orijinal mi Sahte mi kararını sen ver\n• Büyük Hedef: Mahallenin Antikacısı'ndan Çarşının Efsanesi'ne 5 bölüm\n• Vitrin: dışarıdan görünecek eşyaları sen seç, alıcılar %10 fazla ödesin\n• Dükkân daha sıcak: sarkıt lamba, kemerden İstanbul manzarası, tezgâhta çay\n• İlk günler daha akıcı: ilk 3 gün geçiş reklamı yok, sonrasında çok daha seyrek",
+   "en-US": "• A new hand-drawn look: paper, ink and watercolour\n• Expertise: master 7 fields from Novice to Legend, better prices at every level\n• Trust your instinct: read the clues from your tools and decide Genuine or Fake yourself\n• Grand Goal: 5 chapters from Neighbourhood Dealer to Legend of the Bazaar\n• Shop window: choose what passers-by see, buyers pay 10% more\n• A cosier shop: pendant lamp, an Istanbul view through the arch, tea on the counter\n• Smoother first days: no interstitial ads for the first 3 days, far fewer after",
+   "de-DE": "• Neuer handgezeichneter Look: Papier, Tinte und Aquarell\n• Expertise: meistere 7 Fächer vom Neuling bis zur Legende, bessere Preise auf jeder Stufe\n• Vertrau deinem Gespür: lies die Hinweise deiner Werkzeuge und entscheide selbst, ob echt oder gefälscht\n• Großes Ziel: 5 Kapitel vom Händler des Viertels zur Legende des Basars\n• Schaufenster: wähle, was Passanten sehen, Käufer zahlen 10 % mehr\n• Gemütlicherer Laden: Hängelampe, Istanbul-Blick durch den Bogen, Tee auf der Theke\n• Flüssigere erste Tage: 3 Tage keine Zwischenwerbung, danach deutlich seltener",
+   "en-GB": "• A new hand-drawn look: paper, ink and watercolour\n• Expertise: master 7 fields from Novice to Legend, better prices at every level\n• Trust your instinct: read the clues from your tools and decide Genuine or Fake yourself\n• Grand Goal: 5 chapters from Neighbourhood Dealer to Legend of the Bazaar\n• Shop window: choose what passers-by see, buyers pay 10% more\n• A cosier shop: pendant lamp, an Istanbul view through the arch, tea on the counter\n• Smoother first days: no interstitial ads for the first 3 days, far fewer after"
+  }
  }
 }
