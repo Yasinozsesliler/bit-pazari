@@ -194,6 +194,7 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
             if loc in Q['promo']: att['promotionalText']=Q['promo'][loc]
             d=a.get('description') or ''
             for o,n in Q['desc']: d=d.replace(o,n)
+            if loc in Q.get('descFull',{}): d=Q['descFull'][loc]
             if d and d!=a.get('description'): att['description']=d;print('  aciklama guncellendi',loc)
             if att: req('PATCH',f"/v1/appStoreVersionLocalizations/{l['id']}",{'data':{'type':'appStoreVersionLocalizations','id':l['id'],'attributes':att}});print('surum metni',loc,list(att))
         ai=[a for a in allp(f'/v1/apps/{AID}/appInfos') if a['attributes'].get('state')!='READY_FOR_DISTRIBUTION']
@@ -223,8 +224,8 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
         print('INCELEMEYE GONDERILDI',r['data']['attributes'])
     print('SURUM DURUMU',get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
 
-if MODE in('shots191','shots110'):
-    SV={'shots191':'1.9.1','shots110':'1.10.0'}[MODE]
+if MODE in('shots191','shots110','shots114'):
+    SV={'shots191':'1.9.1','shots110':'1.10.0','shots114':'1.14.0'}[MODE]
     import glob
     vs=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':20})
     VID=[v for v in vs if v['attributes']['versionString']==SV][0]['id']
@@ -233,7 +234,7 @@ if MODE in('shots191','shots110'):
         loc=l['attributes']['locale'];L={'tr':'tr','en-US':'en','en-GB':'en','de-DE':'de'}.get(loc)
         if not L: continue
         sets={ss['attributes']['screenshotDisplayType']:ss for ss in allp(f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets")}
-        if MODE=='shots110' and 'APP_IPHONE_61' in sets:
+        if MODE in('shots110','shots114') and 'APP_IPHONE_61' in sets:
             for sc in allp(f"/v1/appScreenshotSets/{sets['APP_IPHONE_61']['id']}/appScreenshots"): req('DELETE',f"/v1/appScreenshots/{sc['id']}")
             print('eski 6.1 gorseller silindi',loc)
         if 'APP_IPHONE_67' in sets:
