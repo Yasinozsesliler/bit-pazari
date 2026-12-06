@@ -33,7 +33,7 @@ function render(n) {
 let res = emit(0, src.length);
 // sayı/büyük harf biçimleri
 const LANG = process.argv[5] || 'en';
-const LOC = { en: ['en-US', "n+'%'", 'Tap to inspect'], de: ['de-DE', "n+'\u202f%'", 'Tippen, ansehen'] }[LANG];
+const LOC = { en: ['en-US', "n+'%'", 'Tap to inspect'], de: ['de-DE', "n+'\u202f%'", 'Tippen, ansehen'], es: ['es-ES', "n+'\u00a0%'", 'Toca para ver'], pt: ['pt-BR', "n+'%'", 'Toque para ver'] }[LANG];
 res = res.replace("const pct=n=>'%'+n;", "const pct=n=>" + LOC[1] + ";");
 res = res.replace('content:"Dokun, incele"', 'content:"' + LOC[2] + '"');
 res = res.replace(/'tr-TR'/g, "'" + LOC[0] + "'").replace(/"tr-TR"/g, '"' + LOC[0] + '"').replace('<html lang="tr">', '<html lang="' + LANG + '">');

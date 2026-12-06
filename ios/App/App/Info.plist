@@ -10,6 +10,9 @@
 	<array>
 		<string>tr</string>
 		<string>en</string>
+		<string>de</string>
+		<string>es</string>
+		<string>pt-BR</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Bit Pazarı</string>
