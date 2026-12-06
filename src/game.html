@@ -2125,6 +2125,22 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:214748
 .cemw{color:#a8261c!important;margin:0}
 .pkolw{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(58,36,16,.08);box-shadow:inset 0 0 0 1px rgba(58,36,16,.2);border-radius:12px;padding:8px}.pkolw .mahic{width:52px;height:52px;flex:none;display:grid;place-items:center}.pkolw .mahic img{width:52px;height:52px}
 .pkolw small{display:block;font-size:10px;color:#8a6a3a;text-transform:uppercase;letter-spacing:.05em}.pkolw b{display:block;color:#2a1a0e;font-size:15px}.pkolw em{font-style:normal;font-size:12px;color:#2a7a4a;font-weight:800}
+/* 1.15 */
+.gz3{text-align:left;background:#f1e6cc;color:#2a1a0e;border-radius:10px;padding:12px 12px 6px;box-shadow:inset 0 0 0 1px rgba(58,36,16,.25);font-family:Georgia,serif}
+.gz3 .gzm{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #2a1a0e;padding-bottom:6px;margin-bottom:8px}.gz3 .gzm b{font:900 18px var(--display,Georgia);letter-spacing:.06em}.gz3 .gzm span{font-size:10px;color:#6a4a2a}
+.gz3 small{display:block;font:800 9.5px/1 Nunito,sans-serif;letter-spacing:.12em;color:#a8261c;margin-bottom:3px}
+.gz3 .gzh h3{font:900 19px/1.15 var(--display,Georgia);margin:0 0 4px}.gz3 .gzh p{font-size:12.5px;margin:0 0 8px;color:#3a2a1a}
+.gz3 .gzc{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid rgba(42,26,14,.3);padding-top:8px;margin-bottom:8px}.gz3 .gzc>div{min-width:0}.gz3 .gzc b{font:800 12.5px/1.25 Georgia,serif}.gz3 .gzc p{margin:2px 0 0;font:900 12px Nunito,sans-serif;color:#2a7a4a}
+.gz3 .gzk{background:#2a1a0e;color:#f0c060;border-radius:8px;padding:8px 10px;font:700 12.5px/1.3 Georgia,serif;margin-bottom:8px}
+.gz3 .sub{color:#6a4a2a!important;font-size:11px}
+.cirl{display:flex;flex-direction:column;gap:6px;text-align:left;margin:8px 0}.cirl>div{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px;background:rgba(58,36,16,.07);border-radius:10px;padding:4px 8px}
+.cirl .mahic{width:40px;height:40px}.cirl .mahic img{width:40px;height:40px}.cirl b{font-size:13px}.cirl em{font-style:normal;font-weight:900;color:#2a7a4a}.cirl small{grid-column:2/4;color:#a8261c;font-weight:800;font-size:11px}.cirl .oops em{color:#a8261c}
+.eksc{display:flex;flex-direction:column;gap:6px;text-align:left;margin:8px 0}.eksc>div{border-radius:10px;padding:7px 10px;background:rgba(58,36,16,.07);box-shadow:inset 3px 0 0 #8a6a3a}.eksc>div.bad{box-shadow:inset 3px 0 0 #c8372d}.eksc>div.ok{box-shadow:inset 3px 0 0 #2a7a4a}.eksc>div.mid{box-shadow:inset 3px 0 0 #e8ab3c}
+.eksc small{display:block;font:800 10px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a6a3a}.eksc span{font-size:13px}
+.mz2 .mzsal{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0}.mz2 .mzsal span{font:800 11px Nunito,sans-serif;padding:4px 8px;border-radius:999px;background:rgba(58,36,16,.1);color:#8a6a3a}.mz2 .mzsal span.on{background:#c9973f;color:#2a1a0e}.mz2 .mzsal i{font-style:normal;color:#8a6a3a}
+.mzdon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.mzdon>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.mzdon .mahic{width:52px;height:52px}.mzdon .mahic img{width:52px;height:52px}.mzdon b{font-size:11px;line-height:1.15}.mzdon em{font-style:normal;font-size:11px;font-weight:900;color:#2a7a4a}
+.mzy{font:italic 600 13px/1.35 Georgia,serif;margin:6px 0;padding-left:10px;border-left:3px solid #c9973f}
+.erow2 .ri.mahic{width:40px;height:40px;display:grid;place-items:center}.erow2 .ri.mahic img{width:40px;height:40px}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2208,11 +2224,12 @@ function shutterSfx(up){if(!S||S.mute)return;try{AC=AC||new(window.AudioContext|
   g.gain.setValueAtTime(.06,t);g.gain.linearRampToValueAtTime(.05,t+D*.8);g.gain.linearRampToValueAtTime(0,t+D);src.connect(bp);bp.connect(g);g.connect(AC.destination);src.start(t);src.stop(t+D);am.start(t);am.stop(t+D);
   tone(140,.18,'square',.05,D-.05);buzz(30)}catch(e){}}
 /* 1.9.0 · Ayarlar */
-function langNow(){const l=document.documentElement.lang;return l==='en'||l==='de'?l:'tr'}
+const LANGF={en:'en.html',de:'de.html',es:'es.html',pt:'pt.html'};
+function langNow(){const l=document.documentElement.lang;return LANGF[l]?l:'tr'}
 function settingsOpen(){const row=(k,on,t,d)=>`<button class="setrow${on?' on':''}" data-act="set:${k}"><span class="st-t"><b>${t}</b><small>${d}</small></span><i class="tg"><i></i></i></button>`;
   const L=langNow(),lb=(c,n)=>`<button class="lgb${L===c?' on':''}" data-act="langSet:${c}">${n}</button>`;
   modal({icon:'⚙️',title:'Ayarlar',body:`<span class="setlist">${row('sfx',!S.mute,'Ses efektleri','Kasa, kapı zili, tıklamalar')}${row('music',!S.mute&&S.music!==false,'Müzik','Dükkândaki saz ezgisi')}${row('amb',!S.mute&&S.amb!==false,'Ortam sesi','Çarşı uğultusu, martılar, yağmur')}${row('vib',S.vib!==false,'Titreşim','Anlaşmada ve kötü sürprizlerde')}</span>
-    <span class="setlang"><small>Dil</small><span>${lb('tr','Türkçe')}${lb('en','English')}${lb('de','Deutsch')}</span></span>`+devRows(),btns:[{t:'Tamam',cls:'brass',a:'closeModal'}]})}
+    <span class="setlang"><small>Dil</small><span>${lb('tr','Türkçe')}${lb('en','English')}${lb('de','Deutsch')}${lb('es','Español')}${lb('pt','Português')}</span></span>`+devRows(),btns:[{t:'Tamam',cls:'brass',a:'closeModal'}]})}
 /* 1.9.2 · Yapımcıdan not: oyunun arkasında insanlar var, oyuncu önerileri görünür */
 function devRows(){const r=(act,t,d)=>`<button class="setrow link" data-act="${act}"><span class="st-t"><b>${t}</b><small>${d}</small></span><i class="chev">›</i></button>`;
   return `<span class="setlist devrows">${r('devNote','Yapımcıdan bir not','Oyunun arkasındakiler ve son değişiklikler')}${r('rateUs','Fikrini yaz','Mağazada puan ver, öneri bırak')}</span>`}
@@ -2224,7 +2241,7 @@ function settingsSet(k){if(k==='sfx'){S.mute=!S.mute;if(S.mute){musicStop();ambS
   if(k==='amb'){if(S.mute){S.mute=false;S.amb=true}else S.amb=S.amb===false}
   if(k==='vib'){S.vib=S.vib===false;if(S.vib!==false){const v=S.vib;buzz(30)}}
   save();try{ambSync()}catch(e){}sfx.tap();settingsOpen();T('setting',{k,v:k==='sfx'?!S.mute:k==='vib'?S.vib!==false:k==='amb'?S.amb!==false:S.music!==false})}
-function langSet(to){if(to===langNow()){return}try{localStorage.setItem('bitpazari.lang',to)}catch(e){}const N=window.NATIVE;if(N&&N.setLang){N.setLang(to)}else{location.href=(to==='en'?'en.html':to==='de'?'de.html':'index.html')+location.search}}
+function langSet(to){if(to===langNow()){return}try{localStorage.setItem('bitpazari.lang',to)}catch(e){}const N=window.NATIVE;if(N&&N.setLang){N.setLang(to)}else{location.href=(LANGF[to]||'index.html')+location.search}}
 
 /* ---------- data ---------- */
 const COND=[.4,.6,.8,1,1.25];
@@ -5017,7 +5034,7 @@ document.addEventListener('click',e=>{
   if(a==='menuBack'){screen='menu';sfx.tap();render();return}
   if(a==='nameGo'){startNamed();return}
   if(a==='toMenu'){screen='menu';sfx.tap();closeModal();render();return}
-  if(a==='lang'){const to=document.documentElement.lang!=='tr'?'tr':'en';try{localStorage.setItem('bitpazari.lang',to)}catch(e){}const N=window.NATIVE;if(N&&N.setLang){N.setLang(to)}else{location.href=(to==='en'?'en.html':to==='de'?'de.html':'index.html')+location.search}return}
+  if(a==='lang'){const to=document.documentElement.lang!=='tr'?'tr':'en';try{localStorage.setItem('bitpazari.lang',to)}catch(e){}const N=window.NATIVE;if(N&&N.setLang){N.setLang(to)}else{location.href=(LANGF[to]||'index.html')+location.search}return}
   if(a==='howto'){sfx.tap();modal({icon:'🧭',title:'Nasıl Oynanır',body:'Müşteri mal getirir: incele, arkasını çevirip damgaya bak, pazarlık yap, ucuza al.<br><br>Müşteri mal ister: fiyatını söyle, karşı teklifi kabul et ya da diren.<br><br>Teklifi değiştirdikçe müşterinin yüzünü izle, ne düşündüğü belli olur. Sahte mal satarsan zabıta gelebilir. Her gün Günün Eşyası\'nı tahmin et, ödül kazan.',btns:[{t:document.documentElement.lang!=='tr'?'🌐 Türkçe':'🌐 English',cls:'ghost',a:'lang'},{t:'Anladım',cls:'brass',a:'closeModal'}]});return}
   if(a.startsWith('viewInv:')){openViewer(itemById(a.slice(8)));return}
   if(a==='view'&&c){openViewer(c.kind==='seller'?c.item:itemById(c.itemId));return}
@@ -8775,6 +8792,108 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="xp:"
   if(a==='vbuy'){XPGO&&vapurBuy(XPGO.ask);return}
   if(a==='vbar'){const o=XPGO;if(!o)return;if(o.tried||R()<.45){closeModal();toast('Yolcu: “Olmaz, iskelede başkasına satarım.”');sfx.bad();const id=o.id;XPGO=null;setTimeout(()=>pzGo(id),500);return}o.tried=1;vapurBuy(r10(o.ask*.82));return}
   if(a==='vgo'){closeModal();const o=XPGO;XPGO=null;if(o)pzGo(o.id);return}},true);
+
+/* ---------- 1.15: sabah gazetesi, kulis, çırak kapalıyken satış, müze salonları ve bağış, ekspertiz masası, yeni süsler ---------- */
+/* ---- Piyasa 2.0 + Sabah Gazetesi ---- */
+const GZ_UP=['{s} çılgınlığı: koleksiyoncular kapış kapış!','Ünlü bir şarkıcı evini {s} parçalarıyla döşedi, talep patladı','Bir dizide {s} görününce fiyatlar uçtu','Müzede {s} sergisi açıldı, herkes aynı parçayı arıyor','Yabancı turistler {s} için çarşıyı talan ediyor'];
+const GZ_DN=['{s} piyasası durgun: depolar dolu, alıcı yok','Sahte {s} skandalı: alıcılar temkinli','{s} modası geçti mi? Fiyatlar geriliyor'];
+const GZ_KUL=['KULİS: {s} için büyük bir müzayede hazırlığı varmış…','KULİS: Bir film ekibi {s} topluyormuş, duyduk duymadık demeyin…','KULİS: Ünlü bir koleksiyoncu {s} peşindeymiş…'];
+const GZ_ART=['Galata Kulesi’nde yeni sezon: turist sayısı arttı','Vapur seferlerine kış tarifesi geldi','Kapalıçarşı’da esnaf dayanışması: kira zammına tepki','Hava yarın lodos, balıkçılar limanda','Sahaflar Çarşısı’nda imza günü yoğunluğu','Kuzguncuk’ta sokak festivali hazırlığı'];
+const serN=id=>(SERIES.find(s=>s.id===id)||{}).n||'';
+const _trendMulX=trendMul;trendMul=function(it){let m=_trendMulX(it);const t=S.trend;if(t&&t.up2&&it){const s=serOf(it);if(s&&s.id===t.up2)m=1.25}return m};
+const _liveMorningX=liveMorning;liveMorning=function(){const due=S.day>=3&&(!S.trend||S.day>=S.trend.until);
+  if(due&&S.trend&&S.trend.nx&&R()<.7){let b=pick(SERIES);while(b.id===S.trend.nx)b=pick(SERIES);S.trend={up:S.trend.nx,down:b.id,until:S.day+3,fromNx:1}}
+  const out=_liveMorningX();const t=S.trend;
+  if(t&&!t.g&&S.day>=3){let c=pick(SERIES);while(c.id===t.up||c.id===t.down)c=pick(SERIES);t.up2=c.id;t.g=1;const r=seeded(S.day*131+7);t.h=[Math.floor(r()*GZ_UP.length),Math.floor(r()*GZ_DN.length),Math.floor(r()*GZ_UP.length)];S.gz=S.gz||{};S.gz.unread=S.day;
+    if(t.fromNx)out.push('📰 Kulis doğru çıktı! Dün gazetede okuduğun seri bugün moda oldu.');
+    if(!out.some(x=>String(x).includes('📈')))out.push(tpl('📈 <b>Piyasa:</b> {a} moda oldu (+%40). {b} düşüşte (−%25).',{a:serN(t.up),b:serN(t.down)}))}
+  if(t&&S.day===t.until-1&&!t.nx){let n=pick(SERIES);while([t.up,t.down,t.up2].includes(n.id))n=pick(SERIES);t.nx=n.id;S.gz=S.gz||{};S.gz.unread=S.day;out.push(tpl('📰 Kulis: yarın {s} moda olabilir. Stok yapmak isteyen acele etsin!',{s:'<b>'+n.n+'</b>'}))}
+  if(t&&t.up2&&t.g)out.push(tpl('📰 Sabah gazetesi geldi! Yükselişteki bir seri daha: {s} (+%25). Gazeteyi akşam işlerinden okuyabilirsin.',{s:'<b>'+serN(t.up2)+'</b>'}));
+  return out};
+const _mkSellerX=mkSeller;mkSeller=function(it,type){const c=_mkSellerX(it,type);const m=trendMul(it);if(c&&m!==1){const f=1+(m-1)*.35;c.ask=r10(c.ask*f);c.minAccept=r10(c.minAccept*f)}return c};
+function gzOpen(){const t=S.trend||{},r=seeded(S.day*97+3),h=t.h||[0,0,0];S.gz=S.gz||{};S.gz.unread=0;save();
+  const up=t.up&&tpl(GZ_UP[h[0]%GZ_UP.length],{s:serN(t.up)}),dn=t.down&&tpl(GZ_DN[h[1]%GZ_DN.length],{s:serN(t.down)}),up2=t.up2&&tpl(GZ_UP[(h[2]+1)%GZ_UP.length],{s:serN(t.up2)});
+  const kul=t.nx?tpl(GZ_KUL[S.day%GZ_KUL.length],{s:serN(t.nx)}):'';const ilN=(XNOW().list||[]).filter(p=>p.il).length,cem=cemSemt&&cemSemt();
+  const art=GZ_ART[Math.floor(r()*GZ_ART.length)],mz=(S.muze&&Object.values(S.muze.ex||{}).filter(Boolean).length)||0;
+  modal({icon:'📜',title:'Bit Pazarı Postası',body:`<div class="gz3"><div class="gzm"><span>${tpl('Gün {d}',{d:S.day})}</span><b>${'BİT PAZARI POSTASI'}</b><span>${'25 Kuruş'}</span></div>
+   ${up?`<div class="gzh"><small>${'PİYASA'}</small><h3>${up}</h3><p>${tpl('{s} serisindeki parçalar %40 daha pahalıya satılıyor. Satıcılar da fiyatı biraz yükseltti.',{s:'<b>'+serN(t.up)+'</b>'})}</p></div>`:''}
+   <div class="gzc">${up2?`<div><small>${'YÜKSELİŞTE'}</small><b>${up2}</b><p>+${pct(25)}</p></div>`:''}${dn?`<div><small>${'DÜŞÜŞTE'}</small><b>${dn}</b><p>−${pct(25)}</p></div>`:''}</div>
+   ${kul?`<div class="gzk">🤫 ${kul}</div>`:''}
+   <div class="gzc">${ilN?`<div><small>${'İLANLAR'}</small><b>${tpl('Haritada {n} ilan var',{n:ilN})}</b></div>`:''}${cem?`<div><small>${'ÇARŞI'}</small><b>${tpl('Cemil {s} semtinde tabela astı',{s:LOCS.find(l=>l.id===cem).n})}</b></div>`:''}${mz?`<div><small>${'MÜZE'}</small><b>${tpl('Müze Katı’nda {n} sergi açık',{n:mz})}</b></div>`:''}<div><small>${'ŞEHİR'}</small><b>${art}</b></div></div>
+   <p class="sub">${tpl('Moda {n} gün daha sürecek.',{n:Math.max(0,(t.until||S.day)-S.day)})}</p></div>`,btns:[{t:'Gazeteyi Katla',cls:'brass',a:'closeModal'}]})}
+const _marketLineX=marketLine;marketLine=function(){const h=_marketLineX();if(S.day<3)return h;const un=S.gz&&S.gz.unread===S.day;
+  return h+`<button class="erow2 gzbtn" data-act="y3:gz"><span class="ri">📰</span><span class="rt"><b>${'Sabah Gazetesi'}</b><small>${un?'Yeni sayı geldi · piyasa haberleri ve kulis':'Piyasa haberleri ve kulis'}</small></span><span class="rs ${un?'ok':''}">${un?'Yeni':'Oku'}</span></button>`};
+
+/* ---- Çırak 2.0: oyun kapalıyken satış ---- */
+const CIR_T=[0,8,25,60],CIR_N=['Acemi','Kalfa','Usta','Esnaf'];
+const cirLv=()=>{const x=(S.cir||{}).xp||0;let l=0;CIR_T.forEach((t,i)=>{if(x>=t)l=i});return l};
+function cirAway(){if(!S||!S.shop||screen!=='game')return;ensureEcon();const now=Date.now(),last=S.seenAt||now;S.seenAt=now;const lv0=S.up.cirak||0;if(!lv0)return;
+  const hrs=(now-last)/3.6e6;if(hrs<1)return;S.cir=S.cir||{xp:0};const L=cirLv(),max=Math.min(Math.floor(hrs),lv0*2+L);if(max<1)return;
+  const its=S.inv.filter(x=>!x.lab&&!x.chest&&!x.web&&!(x.known&&x.known.expert&&x.fake)&&!(S.vit||[]).includes(x.id)).sort(()=>R()-.5).slice(0,max);if(!its.length)return;
+  let tot=0;const rows=its.map(it=>{let p=r10(val(it)*rf(.78+.05*L,.97+.03*L)),oops=R()<Math.max(.03,.16-.04*L);if(oops)p=r10(p*.55);S.money+=p;tot+=p;S.inv=S.inv.filter(x=>x.id!==it.id);logT('cirak',it,p);return {it,p,oops}});
+  const l0=L;S.cir.xp+=rows.length;S.cir.tot=(S.cir.tot||0)+tot;const l1=cirLv();save();renderTop&&renderTop();T('cirak_away',{n:rows.length,v:tot,h:Math.round(hrs)});
+  setTimeout(()=>modal({icon:'👤',title:'Sen yokken Necati dükkânı açtı',body:`<p>${tpl('{h} saattir yoktun. Necati kepengi kaldırdı ve {n} parça sattı.',{h:Math.min(99,Math.round(hrs)),n:rows.length})}</p>
+    <div class="cirl">${rows.map(r=>`<div class="${r.oops?'oops':''}"><span class="mahic">${icon(r.it)}</span><b>${esc(r.it.n)}</b><em>${fmt(r.p)}</em>${r.oops?`<small>${'Kazık yedi! Ucuza verdi.'}</small>`:''}</div>`).join('')}</div>
+    <p><b>${tpl('Kasaya giren: {p}',{p:fmt(tot)})}</b></p><p class="sub">${tpl('Necati: {l}',{l:CIR_N[l1]})}${l1>l0?' · '+'Necati işi öğreniyor! Artık daha iyi fiyata satacak.':''}</p>`,btns:[{t:'Aferin Necati',cls:'brass',a:'closeModal'}]}),900)}
+const _saveX=save;save=function(){try{if(S&&screen==='game')S.seenAt=Date.now()}catch(e){}return _saveX.apply(this,arguments)};
+const _loginCheckX=loginCheck;loginCheck=function(){try{cirAway()}catch(e){}return _loginCheckX.apply(this,arguments)};
+document.addEventListener('visibilitychange',()=>{try{if(document.visibilityState==='visible')cirAway();else if(S&&screen==='game'){S.seenAt=Date.now();_saveX()}}catch(e){}});
+
+/* ---- Müze 2.0: salonlar, bağış vitrini, ziyaretçi defteri ---- */
+const MZ_SAL=[{n:'Tek Oda',c:0,m:1},{n:'Aydınlık Salon',c:8000,m:1.25},{n:'Çift Salon',c:20000,m:1.5},{n:'Konak Müzesi',c:45000,m:2}];
+const MZ_YORUM=['“Dedemin saatinin aynısı burada! Gözlerim doldu.”','“Rehberimiz çok bilgiliydi, çocuklar bayıldı.”','“Bu kadar küçük bir yerde bu kadar hazine…”','“Vitrinler biraz tozluydu ama sergi harika.”','“Bir dahaki sefere arkadaşlarımı da getireceğim.”','“Kâğıt koleksiyonu müthiş, saatlerce baktım.”','“Bilet fiyatı tam yerinde, teşekkürler.”','“Kedinizi sevdim, sergi de fena değil.”'];
+const mzLv=()=>(S.muze&&S.muze.lv)||0;
+const mzDonOK=it=>it&&!it.chest&&!it.lab&&!it.web&&!it.fake&&(it.rar||val(it)>=2500);
+const mzDonInc=d=>r10(d.v*.012);
+const _muzeMorningX=muzeMorning;muzeMorning=function(){const out=_muzeMorningX();const m=muzeEx(),exs=muzeList().filter(s=>m.ex[s.id]);let ex=0;
+  if(exs.length&&mzLv()){exs.forEach(s=>ex+=muzeInc(s));ex=r10(ex*(MZ_SAL[mzLv()].m-1))}const don=(m.don||[]).reduce((a,d)=>a+mzDonInc(d),0);const add=ex+don;
+  if(add>0){S.money+=add;logT('gift',{n:'Müze: salon ve bağış geliri',i:'🏛️'},add);stat('muzeInc',add);out.push(tpl('🏛️ {s} ve bağış vitrini bugün ek {p} kazandırdı.',{s:MZ_SAL[mzLv()].n,p:'<b>'+fmt(add)+'</b>'}))}return out};
+const _renderMuzeX=renderMuze;renderMuze=function(){const h=_renderMuzeX(),m=muzeEx(),lv=mzLv(),nx=MZ_SAL[lv+1],don=m.don||[];const cand=S.inv.filter(mzDonOK).sort((a,b)=>val(b)-val(a)).slice(0,4);const r=seeded(S.day*17+5);
+  const ex=`<div class="ecard mz2"><h3 class="eh">${'Müze Salonu'}</h3><div class="mzsal">${MZ_SAL.map((s,i)=>`<span class="${i<=lv?'on':''}">${s.n}</span>`).join('<i>›</i>')}</div>
+    <p class="sub">${tpl('Sergi gelirleri ×{m}',{m:String(MZ_SAL[lv].m).replace('.',',')})}${nx?' · '+tpl('Sonraki salon: ×{m}',{m:String(nx.m).replace('.',',')}):''}</p>
+    ${nx?`<button class="b brass" data-act="y3:sal" ${S.money>=nx.c?'':'disabled'}>${tpl('{n} aç',{n:nx.n})}<small>${fmt(nx.c)}</small></button>`:`<p class="sub">${'Müzen şehrin en gözde müzesi oldu.'}</p>`}</div>
+   <div class="ecard mz2"><h3 class="eh">${'Bağış Vitrini'}</h3><p class="sub">${'Nadir ya da değerli bir parçayı müzeye bağışla: itibar +3 ve her sabah değerinin %1,2’si kadar bilet geliri. En fazla 6 parça.'}</p>
+    ${don.length?`<div class="mzdon">${don.map(d=>`<div><span class="mahic">${icon({k:d.k,i:d.i,cond:4,id:'mz'+d.k,known:{}})}</span><b>${esc(d.n)}</b><em>+${fmt(mzDonInc(d))}</em></div>`).join('')}</div>`:''}
+    ${don.length<6?(cand.length?cand.map(it=>`<button class="erow2" data-act="y3:don:${it.id}"><span class="ri mahic">${icon(it)}</span><span class="rt"><b>${esc(it.n)}</b><small>${tpl('Değer {v} · her sabah +{p}',{v:fmt(val(it)),p:fmt(r10(val(it)*.012))})}</small></span><span class="rs">${'Bağışla'}</span></button>`).join(''):`<p class="sub">${'Rafında bağışlanacak nadir ya da 2.500 ₺ üstü bir parça yok.'}</p>`):''}</div>
+   ${(muzeList().some(s=>m.ex[s.id])||don.length)?`<div class="ecard mz2"><h3 class="eh">${'Ziyaretçi Defteri'}</h3>${MZ_YORUM.map(y=>[r(),y]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(([,y])=>`<p class="mzy">${y}</p>`).join('')}</div>`:''}`;
+  const i=h.lastIndexOf('<button class="b ghost" data-act="eve:hub">');return i>0?h.slice(0,i)+ex+h.slice(i):h+ex};
+function mzSal(){const m=muzeEx(),nx=MZ_SAL[mzLv()+1];if(!nx||S.money<nx.c)return;S.money-=nx.c;m.lv=mzLv()+1;logT('fee',{n:nx.n,i:'🏛️'},-nx.c);addRep(3);T('muze_salon',{lv:m.lv});sfx.cash();burst(30);save();render();toast(tpl('🏛️ {n} açıldı! Sergi gelirleri ×{m}',{n:nx.n,m:String(nx.m).replace('.',',')}))}
+function mzDon(id){const m=muzeEx();m.don=m.don||[];const it=S.inv.find(x=>x.id===id);if(!mzDonOK(it)||m.don.length>=6)return;S.inv=S.inv.filter(x=>x.id!==id);S.vit=(S.vit||[]).filter(x=>x!==id);
+  m.don.push({k:it.k,n:it.n,i:it.i,v:val(it)});addRep(3);stat('muzeDon');T('muze_donate',{k:it.k,v:val(it)});sfx.ok();burst(24);save();render();toast(tpl('{i} müzeye bağışlandı. İtibar +3',{i:it.n}))}
+
+/* ---- Ekspertiz Masası: müşteri parçasını değerletmeye getirir ---- */
+const EKS_WHO=['Emekli bir öğretmen','Genç bir mimar','Yaşlı bir hanımefendi','Bir sigorta eksperi','Mirasçı iki kardeş','Bir dizi yapımcısı','Telaşlı bir gelin adayı'];
+function eksEnsure(){S.ek=S.ek||{};const E=S.ek;if(E.day!==S.day){E.day=S.day;E.done=0;E.it=null;if(S.day>=6&&R()<.6){const pool=catPool().filter(c=>!c.ev&&c.v>=400);const c=pick(pool);
+  const it=newItem(c,{fake:!!c.f&&R()<.4,cond:pick([2,3,3,4,4])});E.it=it;E.who=pick(EKS_WHO);const sp=[.55,1,1.6],base=val(it);
+  E.ops=sp.map(f=>r10(base*f));E.ok=it.fake?'fake':1}}return E}
+function eksHub(){const E=eksEnsure();if(!E.it||E.done)return'';return `<button class="erow2 eksbtn" data-act="y3:eks"><span class="ri mahic">${icon(E.it)}</span><span class="rt"><b>${'Ekspertiz Masası'}</b><small>${tpl('{w} bir {i} getirdi: “Bunun değeri ne?”',{w:E.who,i:esc(E.it.n)})}</small></span><span class="rs ok">${'Bak'}</span></button>`}
+function eksOpen(){const E=eksEnsure(),it=E.it;if(!it||E.done)return;it.known=it.known||{};it.known.cl=it.known.cl||clGen(it);const a=alanOf(it.k),lv=a?alLv(a):0;const tools=['mag','uv','w'].slice(0,2+(lv>=2?1:0));
+  const fmtR=v=>fmt(r10(v*.85))+' – '+fmt(r10(v*1.15));
+  modal({icon:'🔍',title:'Ekspertiz Masası',body:`<div class="mahhg"><span class="mahic">${icon(it)}</span><p>${tpl('{w} masana bir {i} koydu: “Satmayı düşünmüyorum, sadece değerini merak ediyorum. Ne dersiniz?”',{w:E.who,i:'<b>'+esc(it.n)+'</b>'})}</p></div>
+   <div class="eksc">${tools.map(t=>{const st=it.known.cl[t];return `<div class="${st}"><small>${{mag:'Büyüteç',uv:'UV Lamba',w:'Terazi'}[t]}</small><span>${clTxt(it,t)}</span></div>`}).join('')}</div>
+   <p class="sub">${lv>=2?'Uzmanlığın sayesinde terazi ipucunu da gördün.':'Uzmanlık alanın büyüdükçe daha çok ipucu görürsün.'}</p>`,
+   btns:E.ops.map((v,i)=>({t:tpl('Orijinal · {r}',{r:fmtR(v)}),cls:'ghost',a:'y3:ek:'+i})).concat([{t:'Bu parça sahte',cls:'ghost',a:'y3:ek:f'}])})}
+function eksAns(x){const E=eksEnsure(),it=E.it;if(!it||E.done)return;E.done=1;closeModal();const right=it.fake?x==='f':x==='1';const half=!it.fake&&x!=='f'&&x!=='1';const fee=r10(Math.max(150,val(it)*.08));
+  const a=alanOf(it.k);let body;if(right){S.money+=fee;addRep(2);a&&alGain&&alGain(a,6);gainXP(25);stat('eksOk');logT('gift',{n:'Ekspertiz ücreti',i:'🔍'},fee);sfx.cash();burst(26);body=`<p>${it.fake?'“Sahte mi?! İyi ki size gelmişim.”':'“Tam da tahmin ettiğim gibi. Çok teşekkürler!”'}</p><p>${tpl('Ekspertiz ücreti {p} · itibar +2',{p:'<b>'+fmt(fee)+'</b>'})}</p>`}
+  else if(half){const f2=r10(fee*.5);S.money+=f2;gainXP(8);logT('gift',{n:'Ekspertiz ücreti',i:'🔍'},f2);sfx.tap();body=`<p>${'“Hmm, başka bir dükkân farklı bir rakam söylemişti…” Orijinal dedin, doğru; ama fiyatta biraz yanıldın.'}</p><p>${tpl('Yarım ücret: {p}',{p:fmt(f2)})}</p>`}
+  else{addRep(-1);sfx.bad();body=`<p>${it.fake?tpl('Parça sahteydi. Müşteri sonra başka bir uzmandan öğrendi. İtibar −1.',{}):tpl('Parça orijinaldi! Gerçek değeri yaklaşık {v}. Müşteri hayal kırıklığıyla ayrıldı. İtibar −1.',{v:fmt(val(it))})}</p>`}
+  T('eks_answer',{ok:right?1:half?.5:0,k:it.k});save();render();modal({icon:right?'🏅':half?'🤝':'⚠️',title:'Ekspertiz sonucu',body,btns:[{t:'Tamam',cls:'brass',a:'closeModal'}]})}
+const _renderEveHubY=renderEveHub;renderEveHub=function(){const h=_renderEveHubY();const e=eksHub();if(!e)return h;const i=h.indexOf('<div class="kepenkWrap">');return i>0?h.slice(0,i)+e+h.slice(i):h+e};
+ACH.push(['eks1','🔍','Ekspertiz Masası','Bir müşterinin parçasını doğru değerle',()=>(S.st||{}).eksOk||0,1,800],['eks10','🎓','Şehrin Eksperi','10 ekspertizi doğru yap',()=>(S.st||{}).eksOk||0,10,4000],
+ ['muzedon','🖼️','Hayırsever','Müzeye bir parça bağışla',()=>(S.st||{}).muzeDon||0,1,1000]);
+
+/* ---- Yeni süsler ---- */
+COS.wall.list.push(['hardal','Kervan Hardalı',['#2a1e0a','#6a4a1a','#5a3e14','#22180a'],['#120c04','#2a1e0a','#36280e'],2200],['sinema','Sinema Kadifesi',['#2a0a10','#6a1424','#56101e','#22080c'],['#120406','#2a0a10','#360c14'],2800]);
+COS.lantern.list.push(['altin','Altın Işık',['#f4d03f','#c9973f'],1200],['kirmizi','Kırmızı Cam',['#e8574a','#a8261c'],1000]);
+COS.kilim.list.push(['kervan','Kervan Kilimi',['#c8862a','#5a1a14'],1100]);
+COS.desk.list.push(['maun','Maun',['#5a1a14','#3a0e0a','#a8483a','#7a2a1e'],1600]);
+COS.tabela.list.push(['yesilcam','Yeşilçam Afişi',['#8a1a1e','#f4d03f'],2200],['vapur','Vapur İskelesi',['#f2efe6','#16407a'],1800]);
+COS.tente.list.push(['kervan','Kervan Hardalı',['#c8862a','#f5e8cc'],900]);
+COS.saksi.list.push(['lavanta','Lavanta',['#9a7ad8','#4a6a4a'],900]);
+COS.cephe.list.push(['balat','Balat Turuncusu',['#c8642a','#6a2a14'],1400],['kuzguncuk','Kuzguncuk Sarısı',['#d8a840','#7a5a1a'],1400]);
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="y3:"]');if(!b||b.disabled)return;e.stopPropagation();e.preventDefault();const a=b.dataset.act.slice(3);
+  if(a==='gz'){gzOpen();return}if(a==='sal'){mzSal();return}if(a.startsWith('don:')){mzDon(a.slice(4));return}if(a==='eks'){eksOpen();return}if(a.startsWith('ek:')){eksAns(a.slice(3));return}},true);
 
 render();
 })();

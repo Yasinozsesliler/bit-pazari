@@ -27,17 +27,17 @@ const N = { isNative, platform, notifPerm: "default" };
 window.NATIVE = N;
 
 /* ---------- Kayıt: localStorage + Preferences yedeği (WebView verisi silinirse geri yükler) ---------- */
-/* Dil: ilk açılışta cihaz diline göre seçilir (Türkçe / Almanca, değilse İngilizce). Mevcut kaydı olan oyuncu Türkçe'de kalır. */
+/* Dil: ilk açılışta cihaz diline göre seçilir (Türkçe / Almanca / İspanyolca / Portekizce, değilse İngilizce). Mevcut kaydı olan oyuncu Türkçe'de kalır. */
 const LANG_KEY = "bitpazari.lang";
-const LANG_FILE = (l) => (l === "en" ? "en.html" : l === "de" ? "de.html" : "index.html");
-N.lang = ["en", "de"].includes(document.documentElement.lang) ? document.documentElement.lang : "tr";
+const LANG_FILE = (l) => ({ en: "en.html", de: "de.html", es: "es.html", pt: "pt.html" }[l] || "index.html");
+N.lang = ["en", "de", "es", "pt"].includes(document.documentElement.lang) ? document.documentElement.lang : "tr";
 async function wantLang() {
   let l = null;
   try { l = localStorage.getItem(LANG_KEY); } catch (e) {}
-  if (l === "tr" || l === "en" || l === "de") return l;
+  if (["tr", "en", "de", "es", "pt"].includes(l)) return l;
   let had = false; try { had = !!localStorage.getItem(KEY); } catch (e) {}
   if (had) l = "tr";
-  else { let code = ""; try { code = (await Device.getLanguageCode()).value || ""; } catch (e) { code = navigator.language || ""; } l = /^tr/i.test(code) ? "tr" : /^de/i.test(code) ? "de" : "en"; }
+  else { let code = ""; try { code = (await Device.getLanguageCode()).value || ""; } catch (e) { code = navigator.language || ""; } l = /^tr/i.test(code) ? "tr" : /^de/i.test(code) ? "de" : /^es/i.test(code) ? "es" : /^pt/i.test(code) ? "pt" : "en"; }
   try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
   return l;
 }
