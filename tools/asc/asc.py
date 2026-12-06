@@ -165,12 +165,19 @@ if MODE=='v113geri':
         if not op:break
         print('iptal suruyor');time.sleep(15)
     MODE='v113gonder'
-if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder','v113','v113gonder','v114','v114gonder'):
+OTO=False
+if MODE=='oto115':
+    vs0={v['attributes']['versionString']:v['attributes']['appStoreState'] for v in allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':20})}
+    print('OTO 1.14:',vs0.get('1.14.0'),'| 1.15:',vs0.get('1.15.0'))
+    if vs0.get('1.15.0') in('WAITING_FOR_REVIEW','IN_REVIEW','PENDING_DEVELOPER_RELEASE','READY_FOR_SALE'): raise SystemExit('1.15 zaten gonderilmis')
+    if vs0.get('1.14.0')!='READY_FOR_SALE': raise SystemExit('BEKLE: 1.14 henuz yayinda degil')
+    OTO=True;MODE='v115'
+if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder','v113','v113gonder','v114','v114gonder','v115','v115gonder'):
     Q=P[MODE[:4]]
     vs=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':200})
     print('TUM SURUMLER',[(v['attributes']['versionString'],v['attributes']['appStoreState']) for v in vs][:8])
     live=[v for v in vs if v['attributes']['appStoreState']=='READY_FOR_SALE']
-    if live and MODE in('v191','v110','v111','v112','v113','v114') and Q['promoLive']:
+    if live and MODE in('v191','v110','v111','v112','v113','v114','v115') and Q['promoLive']:
         for l in allp(f"/v1/appStoreVersions/{live[0]['id']}/appStoreVersionLocalizations"):
             loc=l['attributes']['locale']
             if loc in Q['promoLive'] and not l['attributes'].get('promotionalText'):
@@ -182,7 +189,12 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
     print('VERSION',VID,get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
     locs={l['attributes']['locale']:l for l in allp(f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')}
     print('version locales',list(locs))
-    if MODE in('v191','v110','v111','v112','v113','v113gonder','v114','v114gonder'):
+    if MODE in('v191','v110','v111','v112','v113','v113gonder','v114','v114gonder','v115','v115gonder'):
+        for nl in Q.get('newLocs',[]):
+            if nl in locs: continue
+            us=locs['en-US']['attributes']
+            r=req('POST','/v1/appStoreVersionLocalizations',{'data':{'type':'appStoreVersionLocalizations','attributes':{'locale':nl,'description':Q['descFull'][nl],'supportUrl':us.get('supportUrl'),'marketingUrl':us.get('marketingUrl')},'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
+            locs[nl]=r['data'];print('YENI DIL surum sayfasi',nl)
         if 'en-GB' not in locs:
             us=locs['en-US']['attributes']
             r=req('POST','/v1/appStoreVersionLocalizations',{'data':{'type':'appStoreVersionLocalizations','attributes':{'locale':'en-GB','description':us['description'],'supportUrl':us.get('supportUrl'),'marketingUrl':us.get('marketingUrl')},'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
@@ -224,17 +236,19 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
         print('INCELEMEYE GONDERILDI',r['data']['attributes'])
     print('SURUM DURUMU',get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
 
-if MODE in('shots191','shots110','shots114'):
-    SV={'shots191':'1.9.1','shots110':'1.10.0','shots114':'1.14.0'}[MODE]
+if OTO: MODE='shots115'
+if MODE in('shots191','shots110','shots114','shots115'):
+    SV={'shots191':'1.9.1','shots110':'1.10.0','shots114':'1.14.0','shots115':'1.15.0'}[MODE]
     import glob
     vs=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':20})
     VID=[v for v in vs if v['attributes']['versionString']==SV][0]['id']
     D=os.path.join(os.path.dirname(__file__),MODE)
     for l in allp(f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations'):
-        loc=l['attributes']['locale'];L={'tr':'tr','en-US':'en','en-GB':'en','de-DE':'de'}.get(loc)
+        loc=l['attributes']['locale'];L={'tr':'tr','en-US':'en','en-GB':'en','de-DE':'de','es-MX':'es','es-ES':'es','pt-BR':'pt'}.get(loc)
         if not L: continue
+        if MODE=='shots115' and L not in('es','pt'): continue
         sets={ss['attributes']['screenshotDisplayType']:ss for ss in allp(f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets")}
-        if MODE in('shots110','shots114') and 'APP_IPHONE_61' in sets:
+        if MODE in('shots110','shots114','shots115') and 'APP_IPHONE_61' in sets:
             for sc in allp(f"/v1/appScreenshotSets/{sets['APP_IPHONE_61']['id']}/appScreenshots"): req('DELETE',f"/v1/appScreenshots/{sc['id']}")
             print('eski 6.1 gorseller silindi',loc)
         if 'APP_IPHONE_67' in sets:
@@ -314,3 +328,16 @@ if MODE=='aso':
             print('SHOTSET',l['attributes']['locale'],ss['attributes']['screenshotDisplayType'],len(allp(f"/v1/appScreenshotSets/{ss['id']}/appScreenshots")))
         for ps in allp(f"/v1/appStoreVersionLocalizations/{l['id']}/appPreviewSets"):
             print('PREVIEWSET',l['attributes']['locale'],ps['attributes']['previewType'])
+
+if OTO:
+    vs=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':20})
+    VID=[v for v in vs if v['attributes']['versionString']=='1.15.0'][0]['id']
+    b=get(f'/v1/appStoreVersions/{VID}/build').get('data')
+    if not b: raise SystemExit('derleme bagli degil, gonderilmedi')
+    open_=get(f'/v1/apps/{AID}/reviewSubmissions',**{'filter[platform]':'IOS','filter[state]':'READY_FOR_REVIEW,UNRESOLVED_ISSUES','limit':5}).get('data',[])
+    RS=open_[0]['id'] if open_ else req('POST','/v1/reviewSubmissions',{'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})['data']['id']
+    if not get(f'/v1/reviewSubmissions/{RS}/items').get('data'):
+        req('POST','/v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
+    r=req('PATCH',f'/v1/reviewSubmissions/{RS}',{'data':{'type':'reviewSubmissions','id':RS,'attributes':{'submitted':True}}})
+    print('1.15 INCELEMEYE GONDERILDI',r['data']['attributes'].get('state'))
+    print('SURUM DURUMU',get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
