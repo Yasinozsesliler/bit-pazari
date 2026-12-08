@@ -2141,6 +2141,22 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:214748
 .mzdon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.mzdon>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.mzdon .mahic{width:52px;height:52px}.mzdon .mahic img{width:52px;height:52px}.mzdon b{font-size:11px;line-height:1.15}.mzdon em{font-style:normal;font-size:11px;font-weight:900;color:#2a7a4a}
 .mzy{font:italic 600 13px/1.35 Georgia,serif;margin:6px 0;padding-left:10px;border-left:3px solid #c9973f}
 .erow2 .ri.mahic{width:40px;height:40px;display:grid;place-items:center}.erow2 .ri.mahic img{width:40px;height:40px}
+/* 1.16 */
+.y4art{font-size:40px;line-height:1;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.y4zor{display:flex;flex-direction:column;gap:8px;text-align:left;margin:4px 0 8px}
+.y4cl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);margin-bottom:6px;border:1px dashed rgba(232,171,60,.25)}
+.y4cl small{opacity:.7;font-weight:800}.y4cl b{font-size:14px;opacity:.45}.y4cl.on{border-style:solid;border-color:rgba(95,176,240,.55);background:rgba(95,176,240,.1)}.y4cl.on b{opacity:1;color:#9fd3ff}
+.y4tkm{display:flex;flex-direction:column;gap:8px}.y4tkmh{display:flex;justify-content:space-between;align-items:center}.y4tkmh b{font-size:15px}.y4tkmh span{font-weight:900;color:var(--brass,#e8ab3c)}
+.y4tkmi{display:flex;gap:8px}.y4tkmi>span{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:rgba(0,0,0,.25);opacity:.35;filter:grayscale(1);overflow:hidden}
+.y4tkmi>span.on{opacity:1;filter:none;box-shadow:inset 0 0 0 2px rgba(232,171,60,.6)}.y4tkmi>span img{width:52px;height:52px;object-fit:contain}
+.y4letter{font:italic 600 15px/1.5 Georgia,serif;text-align:left;background:#f1e6cc;color:#2a1a0e;border-radius:10px;padding:12px 14px;box-shadow:inset 0 0 0 1px rgba(58,36,16,.25)}
+.st-card.y4kul{border-color:rgba(166,139,214,.6)}.st-card.y4ch{border-color:rgba(120,209,162,.6)}
+.st-card .st-legal a{color:inherit;text-decoration:underline}
+.y4fp{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(232,171,60,.25),rgba(232,171,60,.08));font-weight:900;text-align:center}
+.y4val{text-align:center;font-weight:800;opacity:.85;margin:6px 4px 10px;font-size:13px}
+.y4sez{margin-right:2px}
+.y4kmp .rivch span{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.y4kmp .rivch span small{opacity:.75;font-size:11.5px}
+.y4zor small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -8894,6 +8910,261 @@ COS.cephe.list.push(['balat','Balat Turuncusu',['#c8642a','#6a2a14'],1400],['kuz
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="y3:"]');if(!b||b.disabled)return;e.stopPropagation();e.preventDefault();const a=b.dataset.act.slice(3);
   if(a==='gz'){gzOpen();return}if(a==='sal'){mzSal();return}if(a.startsWith('don:')){mzDon(a.slice(4));return}if(a==='eks'){eksOpen();return}if(a.startsWith('ek:')){eksAns(a.slice(3));return}},true);
+
+/* ---------- 1.16: hikâye kampanyası, şebeke dosyası, Kemal'in yolu, Bit Pazarı Müzesi, belgeli parçalar, uzman sınavları, sigorta, göz hizası rafı, mevsimler, yeni rakipler, zorluk, takımlar, ses; satış: Esnaf Kulübü, paket zinciri, ilk alım hediyesi, kurtarma paketi ---------- */
+const y4Btn=(a,t,cls,dis)=>`<button class="b ${cls||'brass'}" data-act="y4:${a}" ${dis?'disabled':''}>${t}</button>`;
+const y4Back=()=>`<button class="b ghost" data-act="eve:hub">${'Akşama Dön'}</button>`;
+const y4Head=(ic,lbl,h,p)=>`<div class="rivhead"><span class="y4art">${ic}</span><div style="min-width:0"><span class="lbl">${lbl}</span><h2 class="h">${h}</h2><p class="sub" style="margin:0">${p}</p></div></div>`;
+const y4Cat=k=>CAT.find(c=>c.k===k);
+function y4Give(k,o){const c=y4Cat(k)||pick(catPool().filter(x=>!x.ev));const it=newItem(c,Object.assign({cond:4},o||{}));it.paid=0;it.isNew=true;S.inv.push(it);try{colAdd(it)}catch(e){}return it}
+const y4Sold=()=>(S.stats&&S.stats.sells)||0;
+
+/* ================= MEVSİMLER (her 7 oyun günü bir mevsim) ve yeni hava olayları ================= */
+const SEZ=[{id:'ilk',n:'İlkbahar',ic:'🌷',ks:['vazo','tabak','cicim','seccade','minder','kars','usak','hereke','heybe'],m:1.15,d:'Halı, kilim ve çini talebi arttı'},
+ {id:'yaz',n:'Yaz',ic:'☀️',ks:['nazarlik','tespih','hatira','fes','pestamal','nalin','kartpostal','durbun','pusula','gulabdan'],m:1.2,d:'Turist sezonu: hediyelik parçalar daha pahalı'},
+ {id:'son',n:'Sonbahar',ic:'🍂',ks:['ilkbaski','gravur','harita','pulalbum','tezhip','hatlevha','hokka','daktilo','kalem','muteferrika'],m:1.15,d:'Okullar açıldı: kitap, harita ve kâğıt rağbette'},
+ {id:'kis',n:'Kış',ic:'❄️',ks:['semaver','cezve','lamba','kandil','utu','ibrik','sifon','gemifener','biskuvi','karkuresi'],m:1.2,d:'Soğuklar geldi: semaver, lamba ve mutfak eşyası aranıyor'}];
+const sezNow=()=>SEZ[Math.floor(Math.max(0,S.day-1)/7)%4];
+EVENTS.push({id:'kar',ic:'🌨️',n:'Kar Yağışı',d:'Yollar kapalı: 3 müşteri az, ama gelen alıcılar %10 fazla ödüyor.',day:-3,buy:1.1},
+ {id:'lodos',ic:'🌬️',n:'Lodos',d:'Vapurlar seferleri iptal etti, çarşı kalabalık: 1 müşteri fazla, satıcılar %5 ucuz.',day:1,ask:.95},
+ {id:'sis',ic:'🌫️',n:'Sisli Sabah',d:'Göz gözü görmüyor: satıcılar dikkatsiz, %10 ucuz satıyor.',ask:.9});
+function sezFix(){const e=S.ev;if(!e||e.day!==S.day)return;const z=sezNow().id;if(e.id==='kar'&&z!=='kis')e.id='yagmur';if(e.id==='sicak'&&z!=='yaz')e.id='turist'}
+
+/* ================= ZORLUK ================= */
+const ZOR={rahat:{n:'Rahat',ic:'🍵',d:'Satıcılar sahte mal getirmez, müşteriler sabırlı. Sakin oyun.'},normal:{n:'Normal',ic:'⚖️',d:'Bit Pazarı’nın olağan hâli.'},usta:{n:'Usta',ic:'🔥',d:'Sahteler bol, alıcılar %10 fazla öder. Kasa eksiye düşüp rafın boşalırsa dükkân batar.'}};
+const zor=()=>S.zor||'normal';
+function zorAsk(){if(S.zor||S.day>1)return;modal({icon:'⚖️',title:'Zorluk seç',body:`<div class="y4zor">${Object.entries(ZOR).map(([k,z])=>`<button class="erow2" data-act="y4:zor:${k}"><span class="ri">${z.ic}</span><span class="rt"><b>${z.n}</b><small>${z.d}</small></span></button>`).join('')}</div><p class="sub">${'Rahat ve Normal arasında ayarlardan sonra da geçebilirsin. Usta yalnızca yeni oyunda seçilir.'}</p>`,btns:[]})}
+function zorSet(k){if(!ZOR[k])return;if(k==='usta'&&S.day>1)return;S.zor=k;T('difficulty',{k});save();closeModal();toast(tpl('Zorluk: {z}',{z:ZOR[k].n}))}
+function zorBust(){return zor()==='usta'&&S.money<0&&S.inv.filter(x=>!x.chest).length===0}
+
+/* ================= BELGELİ PARÇALAR (provenance) ================= */
+const DOC_TAG='Belgeli';
+function docRoll(it){if(!it||it.chest||it.story||it.doc||it.appear<700||R()>.12)return;if(it.fake){it.doc='fake';it.appear=r10(it.appear*1.4)}else it.doc='ok';it.n=it.n+' · '+DOC_TAG}
+const _valY4=val;val=function(it){const v=_valY4(it);return it&&it.doc==='ok'&&!it.fake?r10(v*1.4):v};
+
+/* ================= UZMAN LİSANSI SINAVI ================= */
+function snvOK(a){return alLv(a)>=2}
+function snvStart(aid){const a=alanById(aid);if(!a||!snvOK(aid))return;S.snv=S.snv||{};const L=S.snv[aid]||{};if(L.ok)return;if(L.day===S.day){toast('Bugün bu sınava zaten girdin. Yarın tekrar dene.');return}
+  const pool=catPool().filter(c=>a.ks.includes(c.k)&&!c.ev);if(pool.length<2){toast('Bu alanda sınav için yeterli parça yok');return}
+  const qs=[];for(let i=0;i<5;i++){const c=pick(pool);const it=newItem(c,{fake:R()<.5,cond:pick([2,3,4])});it.known={};it.known.cl=clGen(it);qs.push(it)}
+  SNV={a:aid,qs,i:0,ok:0};L.day=S.day;S.snv[aid]=L;save();snvQ()}
+let SNV=null;
+function snvQ(){const s=SNV;if(!s)return;const it=s.qs[s.i],a=alanById(s.a);
+  modal({icon:a.ic,title:tpl('{a} Lisans Sınavı · {i}/5',{a:a.n,i:s.i+1}),body:`<div class="mahhg"><span class="mahic">${icon(it)}</span><p><b>${esc(it.n)}</b></p></div>
+   <div class="eksc">${['mag','uv','w'].map(t=>`<div><small>${{mag:'Büyüteç',uv:'UV Lamba',w:'Terazi'}[t]}</small><span>${clTxt(it,t)}</span></div>`).join('')}</div><p class="sub">${tpl('Doğru: {n} · geçmek için 5’te 4',{n:s.ok})}</p>`,
+   btns:[{t:'Orijinal',cls:'mint',a:'y4:snvA:r'},{t:'Sahte',cls:'pom',a:'y4:snvA:f'}]})}
+function snvA(v){const s=SNV;if(!s)return;const it=s.qs[s.i];if((v==='f')===!!it.fake){s.ok++;sfx.ok()}else sfx.bad();s.i++;
+  if(s.i<5)return snvQ();const a=alanById(s.a),pass=s.ok>=4;SNV=null;S.snv[a.id].ok=pass?S.day:0;if(pass){addRep(5);stat('license');alGain(a.id,40);T('license',{a:a.id});burst(40);happyMoment('license')}save();
+  modal({icon:pass?'🏅':'📕',title:pass?tpl('{a} Lisanslı Eksper',{a:a.n}):'Sınavı geçemedin',body:pass?tpl('{n}/5 doğru! Artık bu alanın lisanslı eksperisin: bu alandaki satışların %5 daha değerli, itibar +5.',{n:s.ok}):tpl('{n}/5 doğru. Yarın tekrar deneyebilirsin.',{n:s.ok}),btns:[{t:'Tamam',cls:'brass',a:'closeModal'}]});render()}
+const licOf=k=>{const a=alanOf(k);return a&&S.snv&&S.snv[a]&&S.snv[a].ok}
+function renderSnv(){const rows=ALAN.map(a=>{const L=(S.snv||{})[a.id]||{},lv=alLv(a.id);return `<div class="erow2${lv<2?' locked':''}"><span class="ri">${a.ic}</span><span class="rt"><b>${a.n}</b><small>${L.ok?'🎓 '+'Lisanslı':lv<2?tpl('Kalfa seviyesinde açılır ({l})',{l:AL_N[lv]}):L.day===S.day?'Yarın tekrar dene':'5 parça · 4 doğru gerekli'}</small></span>${L.ok?'<span class="rs ok">✓</span>':lv>=2&&L.day!==S.day?`<button class="b brass sm" data-act="y4:snv:${a.id}">${'Sınava gir'}</button>`:''}</div>`}).join('');
+  return `<div class="eve">${y4Head('🎓','USTALIK','Uzman Lisans Sınavları','Bir alanda Kalfa olunca sınava girebilirsin. Önüne 5 parça gelir; ipuçlarına bakıp orijinal mi sahte mi karar verirsin. Geçersen lisans alırsın: o alandaki satışlar kalıcı olarak %5 daha değerli.')}<div class="ecard">${rows}</div>${y4Back()}</div>`}
+
+/* ================= SİGORTA ================= */
+const sigFee=()=>r10(Math.max(60,invValue()*.004));
+function sigOn(){return S.sig&&S.sig.on}
+function sigPay(lost,why){if(!sigOn()||lost<=0)return '';const p=r10(lost*.8);S.money+=p;S.sig.paid=(S.sig.paid||0)+p;logT('gift',{n:'Sigorta tazminatı',i:'🛡️'},p);return tpl('🛡️ Sigorta {w} için {p} tazminat ödedi.',{w:why,p:'<b>'+fmt(p)+'</b>'})}
+function renderSig(){const s=S.sig||{};return `<div class="eve">${y4Head('🛡️','DÜKKÂN','Sigorta','Hırsızlık ve yangın gibi kazalarda kaybettiğin malın %80’ini öder. Prim her sabah rafındaki malın değerine göre kasadan kesilir.')}
+  <div class="ecard rivst"><div><small>${'Günlük prim'}</small><b>${fmt(sigFee())}</b></div><div><small>${'Kapsam'}</small><b>%80</b></div><div><small>${'Ödenen tazminat'}</small><b>${fmt(s.paid||0)}</b></div></div>
+  ${s.on?y4Btn('sig:0','Poliçeyi iptal et','ghost'):y4Btn('sig:1',tpl('Sigorta yaptır · günlük {p}',{p:fmt(sigFee())}))}${y4Back()}</div>`}
+
+/* ================= GÖZ HİZASI RAFI ================= */
+const GOZ_N=4;
+const gozList=()=>(S.goz||[]).map(id=>S.inv.find(x=>x.id===id)).filter(Boolean);
+function gozTheme(){const g=gozList();if(g.length<3)return null;const a=alanOf(g[0].k);return a&&g.every(x=>alanOf(x.k)===a)?a:null}
+function renderGoz(){const g=gozList(),th=gozTheme(),cand=S.inv.filter(x=>!x.chest&&!x.lab&&!(S.goz||[]).includes(x.id)).sort((a,b)=>val(b)-val(a)).slice(0,12);
+  return `<div class="eve">${y4Head('🏪','DÜKKÂN','Göz Hizası Rafı',tpl('Müşterinin ilk baktığı raf. Buradaki {n} parçayı alıcılar daha sık sorar ve %5 fazla öder. Hepsi aynı alandansa “temalı raf” olur: %8.',{n:GOZ_N}))}
+  <div class="ecard"><h3 class="eh">${tpl('Göz hizası · {a}/{b}',{a:g.length,b:GOZ_N})}${th?' · '+'Temalı raf'+': '+alanById(th).n:''}</h3>${g.length?g.map(it=>`<div class="erow2"><span class="ri mahic">${icon(it)}</span><span class="rt"><b>${esc(it.n)}</b><small>${fmt(val(it))}</small></span><button class="b ghost sm" data-act="y4:gozOut:${it.id}">${'İndir'}</button></div>`).join(''):`<p class="sub">${'Raf boş.'}</p>`}</div>
+  <div class="ecard"><h3 class="eh">${'Rafından seç'}</h3>${cand.map(it=>`<div class="erow2"><span class="ri mahic">${icon(it)}</span><span class="rt"><b>${esc(it.n)}</b><small>${fmt(val(it))}</small></span><button class="b brass sm" data-act="y4:gozIn:${it.id}" ${g.length>=GOZ_N?'disabled':''}>${'Göz hizasına koy'}</button></div>`).join('')||`<p class="sub">${'Rafında uygun parça yok.'}</p>`}</div>${y4Back()}</div>`}
+
+/* ================= TAKIMLAR (set bonusu) ================= */
+const TKM=[{id:'bey',n:'Beyefendi Takımı',ks:['cepsaati','baston','fotr','koldugme']},{id:'kahve',n:'Kahvehane Takımı',ks:['tavla','nargile','tespih']},{id:'hamam',n:'Hamam Takımı',ks:['pirinctas','nalin','pestamal']},
+ {id:'yazi',n:'Yazı Takımı',ks:['divit','hokka','kalem']},{id:'deniz',n:'Denizci Takımı',ks:['pusula','durbun','gemifener']},{id:'gelin',n:'Gelin Takımı',ks:['tac','gerdanlik','kupe']},
+ {id:'muzik',n:'Gramofon Köşesi',ks:['gramofon','plak']},{id:'sultan',n:'Divan Takımı',ks:['ferman','tugra','muhur']},{id:'bakkal',n:'Bakkal Tezgâhı',ks:['kantar','yazarkasa','emaye']},
+ {id:'cay',n:'Çay-Kahve Sofrası',ks:['semaver','cezve','tabak']},{id:'seksen',n:'80’ler Odası',ks:['konsol','kartus','vhs']},{id:'sava',n:'Akıncı Takımı',ks:['pala','osmkalkan','osmmigfer']}];
+const tkmAvail=t=>t.ks.every(k=>y4Cat(k)&&catPool().some(c=>c.k===k));
+function tkmItems(t){const used=new Set();return t.ks.map(k=>{const it=S.inv.filter(x=>x.k===k&&!x.chest&&!x.lab&&!used.has(x.id)).sort((a,b)=>(a.fake?1:0)-(b.fake?1:0)||val(b)-val(a))[0];if(it)used.add(it.id);return it})}
+function tkmPrice(t){const its=tkmItems(t);if(its.some(x=>!x))return 0;return r10(its.reduce((a,x)=>a+(x.fake?x.worth:val(x)),0)*1.35)}
+function tkmSell(id){const t=TKM.find(x=>x.id===id);if(!t||S.tkmDay===S.day)return;const its=tkmItems(t);if(its.some(x=>!x))return;const p=tkmPrice(t),fk=its.some(x=>x.fake);
+  if(fk){addRep(-6);toast('Koleksiyoncu takımda sahte parça yakaladı ve vazgeçti! İtibar −6');S.tkmDay=S.day;save();render();return}
+  its.forEach(x=>{S.inv=S.inv.filter(y=>y.id!==x.id);S.goz=(S.goz||[]).filter(y=>y!==x.id);S.vit=(S.vit||[]).filter(y=>y!==x.id)});S.money+=p;S.tkmDay=S.day;stat('takim');logT('sell',{n:t.n,i:'🧰'},p);sfx.cash();burst(36);T('set_sell',{id,p});happyMoment('takim');save();render();
+  toast(tpl('{t} bir koleksiyoncuya {p} karşılığında satıldı!',{t:t.n,p:fmt(p)}))}
+function renderTkm(){const done=S.tkmDay===S.day;const rows=TKM.filter(tkmAvail).map(t=>{const its=tkmItems(t),have=its.filter(Boolean).length,p=tkmPrice(t);
+  return `<div class="ecard y4tkm"><div class="y4tkmh"><b>${t.n}</b><span>${have}/${t.ks.length}</span></div><div class="y4tkmi">${t.ks.map((k,i)=>`<span class="${its[i]?'on':''}" title="${esc((y4Cat(k)||{}).n||k)}">${its[i]?icon(its[i]):(y4Cat(k)||{}).i||'?'}</span>`).join('')}</div>
+   <small class="sub">${t.ks.map(k=>esc((y4Cat(k)||{}).n||k)).join(' · ')}</small>${p?y4Btn('tkm:'+t.id,tpl('Takım olarak sat · {p}',{p:fmt(p)}),'brass',done):''}</div>`}).join('');
+  return `<div class="eve">${y4Head('🧰','KOLEKSİYONCULAR','Takımlar','Bir takımın bütün parçaları rafındaysa bir koleksiyoncu hepsini birden, toplam değerin %35 fazlasına alır. Günde bir takım satılabilir. Takımda sahte parça varsa koleksiyoncu fark eder!')}
+   ${done?`<p class="sub" style="text-align:center">${'Bugün bir takım sattın. Yarın yeni koleksiyoncu gelir.'}</p>`:''}${rows}${y4Back()}</div>`}
+
+/* ================= YENİ RAKİPLER ================= */
+const RK=[{id:'rozet',n:'Mücevherci Rozet Hanım',ic:'💎',al:'taki',from:8,line:'Nişantaşı’ndan Rozet Hanım bu parçaya {p} verdi. Sen üstüne çıkar mısın?'},
+ {id:'nuri',n:'Sahaf Nuri Efendi',ic:'📚',al:'sanat',from:6,line:'Sahaf Nuri Efendi {p} teklif etti, “kâğıttan anlarım” diyor. Ne dersin?'},
+ {id:'tayfun',n:'Plakçı Tayfun',ic:'🎸',al:'muzik',from:10,line:'Kadıköylü Plakçı Tayfun {p} dedi. Daha iyisini verirsen senin.'}];
+const _rivJumpY4=rivJump;rivJump=function(c){c=_rivJumpY4(c);if(!c||c.cemil||c.kind!=='seller'||c.story||c.item.chest)return c;const al=alanOf(c.item.k);const r=RK.find(x=>x.al===al&&S.day>=x.from);
+  if(!r||c.item.appear<300||R()>.3)return c;const bid=r10(c.ask*rf(1.05,1.2));c.rk=r.id;c.rkBid=bid;c.ask=r10(bid*1.08);c.minAccept=Math.min(c.ask,r10(bid*1.02));c.line=tpl(r.line,{p:fmt(bid)});return c};
+const _rivAfterY4=rivAfter;rivAfter=function(c){_rivAfterY4(c);if(!c||!c.rk||c.rkDone)return;c.rkDone=1;S.rk=S.rk||{};const s=S.rk[c.rk]=S.rk[c.rk]||{w:0,l:0};const r=RK.find(x=>x.id===c.rk);
+  if(c.result==='deal'){s.w++;stat('rkBeat');setTimeout(()=>toast(tpl('{i} {n} elinden kaçırdı!',{i:r.ic,n:r.n})),900)}else{s.l++;setTimeout(()=>toast(tpl('{i} {n} malı kaptı.',{i:r.ic,n:r.n})),500)}};
+
+/* ================= KEMAL'İN YOLU (ahlak seçimi, iki son) ================= */
+function kmlEnsure(){S.kml=S.kml||{st:'none',risk:0};return S.kml}
+function kmlMorning(){const k=kmlEnsure(),sf=stEnsure(),out=[];
+  if(k.st==='none'&&sf.sah){k.hd=k.hd||S.day;if(S.day>=k.hd+3){k.st='teklif';out.push('🎭 Kalpazan Kemal seninle baş başa konuşmak istiyor. Akşam işlerinden “Kemal’in teklifi”ne bak.')}}
+  if(k.st==='ortak'){const pay=r10(600+S.day*60);S.money+=pay;logT('gift',{n:'Kemal’in atölyesinden pay',i:'🎭'},pay);k.risk=Math.min(95,k.risk+rf(6,11));out.push(tpl('🎭 Kemal’in atölyesinden payın geldi: {p}. Ama çarşıda fısıltılar artıyor (risk %{r}).',{p:'<b>'+fmt(pay)+'</b>',r:Math.round(k.risk)}));
+    if(R()*100<k.risk*.35){const fn=r10(Math.max(2000,S.money*.3));S.money-=fn;addRep(-25);k.st='kara';delete sf.sah;stat('kmlBust');T('kemal_end',{e:'kara'});
+      setTimeout(()=>modal({icon:'⚠',title:'Baskın!',body:tpl('Polis Kemal’in atölyesini bastı. Kemal tutuklandı, adın gazetelere çıktı. Ceza {p}, itibar −25.<br><br><b>Son: Kara Defter.</b> Çarşı seni artık “Kemal’in ortağı” diye anıyor. İtibarını yeniden kazanmak senin elinde.',{p:fmt(fn)}),btns:[{t:'Başımı eğerim',cls:'ghost',a:'closeModal'}]}),900)}}
+  if(k.st==='cikis'&&k.risk>0)k.risk=Math.max(0,k.risk-8);return out}
+function kmlDec(v){const k=kmlEnsure();if(k.st!=='teklif'&&!(k.st==='ortak'&&v==='cik'))return;const sf=stEnsure();
+  if(v==='evet'){k.st='ortak';k.risk=10;T('kemal_choice',{v:'ortak'});toast('Kemal ile ortak oldun. Her sabah pay gelecek… ama dikkat.')}
+  else if(v==='hayir'){k.st='red';delete sf.sah;addRep(4);T('kemal_choice',{v:'red'});toast('Kemal’i kapı dışarı ettin. İtibar +4. Ama Kemal bu işi bırakmayacak gibi…')}
+  else if(v==='cik'){k.st='cikis';T('kemal_choice',{v:'cikis'});toast('Ortaklığı bozdun. Fısıltılar zamanla diner.')}save();render()}
+function renderKml(){const k=kmlEnsure();const body=k.st==='teklif'?`<div class="ecard"><p>${'“Usta, senin dükkânın vitrini, benim ellerim… Ben atölyede kopyalarım, sen “orijinal” diye satarsın. Kârı yarı yarıya bölüşürüz. Kimse anlamaz.”'}</p><p class="sub">${'Ortak olursan her sabah iyi para gelir ama yakalanma riski her gün büyür. Reddedersen Kemal dükkândan ayrılır.'}</p>${y4Btn('kml:evet','Ortak ol','pom')}${y4Btn('kml:hayir','Reddet ve kov','mint')}</div>`
+  :k.st==='ortak'?`<div class="ecard"><p>${tpl('Ortaklık sürüyor. Yakalanma riski: %{r}',{r:Math.round(k.risk)})}</p>${y4Btn('kml:cik','Ortaklığı boz','mint')}</div>`
+  :`<div class="ecard"><p>${k.st==='red'?'Kemal’i reddettin. Şebeke dosyasında adı geçebilir…':k.st==='kara'?'Kemal tutuklandı. Kara Defter kapandı ama unutulmadı.':k.st==='temiz'?'Kemal’in şebekesini çökerttin. Çarşı sana “Temiz Esnaf” diyor.':'Ortaklıktan çıktın.'}</p></div>`;
+  return `<div class="eve">${y4Head('🎭','ÇALIŞANLAR','Kemal’in teklifi','Kalpazan Kemal’in ellerinden her şey çıkar. Asıl soru, senin vicdanından ne çıkacağı.')}${body}${y4Back()}</div>`}
+
+/* ================= ŞEBEKE DOSYASI (dedektiflik) ================= */
+const SB_SEMT=['Tahtakale','Balat','Kasımpaşa','Feriköy','Kumkapı'],SB_MUR=['demir oksit mürekkebi','fabrika boyası','çay ile eskitilmiş kâğıt','kahve lekesiyle patina','sentetik vernik'],SB_KUR=['bisikletli kurye','dolmuş şoförü','simitçi çocuk','hamal','taksici'];
+const SB_ADLAR=['Kel Hüsnü','Topal Ferit','Sarı Cemal','Gözlüklü Nedim','Tombul Rasim','Kalpazan Kemal'];
+function sbEnsure(){S.seb=S.seb||{n:0,cl:[],solved:0};const s=S.seb;if(!s.case){const r=seeded(s.n*977+31);const pk=a=>a[Math.floor(r()*a.length)];const kemal=s.n>=2&&kmlEnsure().st==='red';
+  const sus=[];const names=SB_ADLAR.slice(0,5).sort(()=>r()-.5);for(let i=0;i<3;i++)sus.push({n:names[i],semt:pk(SB_SEMT),mur:pk(SB_MUR),kur:pk(SB_KUR)});
+  const c=Math.floor(r()*3);if(kemal)sus[c].n='Kalpazan Kemal';
+  sus.forEach((x,i)=>{if(i!==c){if(x.semt===sus[c].semt&&x.mur===sus[c].mur&&x.kur===sus[c].kur)x.kur=SB_KUR[(SB_KUR.indexOf(x.kur)+1)%SB_KUR.length]}});s.case={sus,c,kemal};s.cl=[]}return s}
+function sbClue(why){if(S.day<5)return;const s=sbEnsure();if(s.cl.length>=3)return;const left=['semt','mur','kur'].filter(k=>!s.cl.includes(k));const k=pick(left);s.cl.push(k);save();
+  const cul=s.case.sus[s.case.c],v=cul[k];setTimeout(()=>toast(tpl('🗂️ Şebeke dosyasına ipucu: {t}',{t:{semt:tpl('atölye {v} semtinde',{v}),mur:tpl('sahteler {v} ile yapılıyor',{v}),kur:tpl('mallar {v} ile taşınıyor',{v})}[k]})),1400)}
+function sbAccuse(i){const s=sbEnsure();if(s.cl.length<2)return;const ok=+i===s.case.c,sus=s.case.sus[+i];
+  if(ok){const rw=r10(3000+S.day*150);S.money+=rw;addRep(6);s.solved++;s.calm=S.day+7;stat('sebeke');T('case_solved',{n:s.solved});logT('gift',{n:'Şebeke ödülü',i:'🗂️'},rw);burst(40);happyMoment('case');
+    const kem=s.case.kemal;if(kem){kmlEnsure().st='temiz';T('kemal_end',{e:'temiz'})}
+    s.n++;s.case=null;s.cl=[];save();render();
+    modal({icon:'🏅',title:'Şebeke çökertildi!',body:tpl('{n} yakalandı. Ödül {p}, itibar +6. Önümüzdeki 7 gün çarşıda sahte mal azalacak.',{n:'<b>'+sus.n+'</b>',p:fmt(rw)})+(kem?'<br><br><b>'+'Son: Temiz Esnaf.'+'</b> '+'Kemal’in teklifini reddetmiştin; şimdi onu adalete teslim ettin. Çarşı seni dürüstlüğünle anacak.':''),btns:[{t:'Harika',cls:'brass',a:'closeModal'}]})}
+  else{addRep(-3);s.cl=s.cl.slice(0,1);save();render();modal({icon:'⚠',title:'Yanlış kişi!',body:tpl('{n} masum çıktı. İtibar −3 ve ipuçlarının bir kısmı boşa gitti.',{n:'<b>'+sus.n+'</b>'}),btns:[{t:'Tamam',cls:'ghost',a:'closeModal'}]})}}
+function renderSeb(){const s=sbEnsure(),cs=s.case,cul=cs.sus[cs.c];const lbl={semt:'Atölye semti',mur:'Malzeme',kur:'Taşıyan'};
+  return `<div class="eve">${y4Head('🔎','DEDEKTİFLİK',tpl('Şebeke Dosyası · {n}. vaka',{n:s.n+1}),'Çarşıya sahte mal süren bir şebeke var. Sahte bir parçayı yakaladıkça dosyaya bir ipucu düşer. En az 2 ipucu topla, şüpheliler arasından suçluyu bul.')}
+  <div class="ecard"><h3 class="eh">${tpl('İpuçları · {a}/3',{a:s.cl.length})}</h3>${['semt','mur','kur'].map(k=>`<div class="y4cl ${s.cl.includes(k)?'on':''}"><small>${lbl[k]}</small><b>${s.cl.includes(k)?cul[k]:'?'}</b></div>`).join('')}</div>
+  <div class="ecard"><h3 class="eh">${'Şüpheliler'}</h3>${cs.sus.map((x,i)=>`<div class="erow2"><span class="ri">🕵️</span><span class="rt"><b>${x.n}</b><small>${x.semt} · ${x.mur} · ${x.kur}</small></span>${s.cl.length>=2?`<button class="b pom sm" data-act="y4:sbA:${i}">${'Suçla'}</button>`:''}</div>`).join('')}</div>
+  <p class="sub">${tpl('Çözülen vaka: {n}',{n:s.solved})}</p>${y4Back()}</div>`}
+
+/* ================= DEDEMİN DEFTERİ (hikâye kampanyası) ================= */
+const KMP=[
+ {n:'Kepenk',g:'3 satış yap',f:()=>y4Sold()>=3,rw:500,l:'Torunum, bu dükkânı kırk yıl açık tuttum. Kepenk her sabah aynı gıcırtıyla kalkar; o ses sana alışınca dükkân da sana alışmış demektir.'},
+ {n:'İlk Sahte',g:'Bir sahteyi yakala',f:()=>((S.st||{}).fakeSpot||0)>=1,rw:800,l:'İlk sahteni yakaladın mı? Ben ilk sahtemi kırk liraya almıştım, hâlâ çekmecede durur. Ders pahalıdır ama unutulmaz.'},
+ {n:'Esnaf Sözü',g:'İtibarını 30’a çıkar',f:()=>(S.rep||0)>=30,rw:1200,l:'Bu çarşıda sermaye para değil, sözdür. Bir kere “olur” dediğin fiyattan dönme.'},
+ {n:'Koleksiyoncu',g:'Bir seri tamamla',f:()=>Object.keys(S.colDone||{}).length>=1,rw:1800,l:'Bir seriyi tamamlamak, dağınık bir aileyi bir araya getirmek gibidir. Koleksiyoncular bunu bilir, iyi para öder.'},
+ {n:'Kayıp Defter',g:'10. güne ulaş',f:()=>S.day>=10,rw:2500,l:'Arka odadaki sandıkta bir defter bıraktım. Kırk yılın bütün alım satımları orada… ve bir de çok sevdiğim bir saatin hikâyesi.'},
+ {n:'Ustanın Dostu',g:'Müzende bir sergi aç',f:()=>((S.st||{}).muzeEx||0)>=1||muzeList().some(s=>muzeEx().ex[s.id]),rw:3000,l:'Müzeci Selin Hanım’ın babası benim en eski dostumdu. Ona bir sergi aç, dostluğumuz sende devam etsin.'},
+ {n:'Kervan Yolu',g:'Mezatta 3 parça kazan',f:()=>((S.st||{}).aucWin||0)>=3,rw:4000,l:'Gençken Anadolu’yu kervanla gezdim. Mezatlarda sabırlı olan kazanır; acele eden fazla öder.'},
+ {n:'Usta Göz',g:'15 sahte yakala',f:()=>((S.st||{}).fakeSpot||0)>=15,rw:6000,l:'On beş sahte mi? Artık gözün benimki gibi oldu. Ama unutma: en iyi sahteci, en iyi ustadan öğrenmiştir.'},
+ {n:'Çarşının Yıldızı',g:'İtibarını 70’e çıkar',f:()=>(S.rep||0)>=70,rw:9000,l:'Çarşıda adını herkes biliyor artık. Ben de böyle başlamıştım… Defterin son sayfasına bak.'},
+ {n:'Dedenin Saati',g:'Kasanda 100.000 ₺ olsun',f:()=>S.money>=100000,rw:15000,l:'Saati sana bırakıyorum. Kırk yıl önce bir Rum saatçiden aldım, hiç satmadım. Bu dükkânı da onun gibi koru: satmak için değil, yaşatmak için.'}];
+function kmpEnsure(){S.kmp=S.kmp||{ch:0,day:0};return S.kmp}
+function kmpCheck(){const k=kmpEnsure();if(k.ch>=KMP.length)return null;const c=KMP[k.ch];return c.f()?c:null}
+function kmpClaim(){const k=kmpEnsure(),c=kmpCheck();if(!c)return;S.money+=c.rw;logT('gift',{n:'Dedemin Defteri',i:'📔'},c.rw);k.ch++;stat('kmp');T('campaign_ch',{ch:k.ch});let extra='';
+  if(k.ch>=KMP.length){const it=y4Give('cepsaati',{rar:3,cond:5});it.n='Dedenin Cep Saati';it.story='dede';extra='<br><br>'+'🎁 <b>Dedenin Cep Saati</b> rafına kondu. Efsanevi ve satılık değil… ama sen bilirsin.'}
+  burst(40);happyMoment('kmp');save();render();
+  modal({icon:'📖',title:tpl('Bölüm {n}: {t}',{n:k.ch,t:c.n}),body:`<p class="y4letter">“${c.l}”</p><p>${tpl('Ödül: {p}',{p:'<b>'+fmt(c.rw)+'</b>'})}${extra}</p>`,btns:[{t:'Defteri kapat',cls:'brass',a:'closeModal'}]})}
+function renderKmp(){const k=kmpEnsure();return `<div class="eve">${y4Head('📖','HİKÂYE','Dedemin Defteri','Deden dükkânı sana bırakırken bir defter de bıraktı. Her bölümde bir hedef ve bir mektup var. Sonunda dedenin en değerli hatırası seni bekliyor.')}
+  <div class="ecard y4kmp"><div class="rivch">${KMP.map((c,i)=>`<div class="${i<k.ch?'done':i===k.ch?'cur':''}"><i>${i<k.ch?'✓':i+1}</i><span><b>${c.n}</b><small>${c.g}</small></span><b class="panorw">${fmt(c.rw)}</b></div>`).join('')}</div>
+  ${k.ch>=KMP.length?`<p class="sub">${'Defterin bütün sayfalarını okudun. Deden seninle gurur duyardı.'}</p>`:kmpCheck()?y4Btn('kmp','Bölümü tamamla ve mektubu oku'):''}</div>${y4Back()}</div>`}
+
+/* ================= BİT PAZARI MÜZESİ (oyun sonu hedefi) ================= */
+const BPM=[{n:'Arsa',c:25000,s:3},{n:'Temel',c:40000,s:5},{n:'Duvarlar',c:60000,s:8},{n:'Çatı ve Kubbe',c:90000,s:12},{n:'Büyük Açılış',c:150000,s:16}];
+const bpmLv=()=>(S.bpm||0);const bpmDone=()=>bpmLv()>=BPM.length;
+function bpmBuild(){const i=bpmLv(),b=BPM[i];if(!b)return;const ser=Object.keys(S.colDone||{}).length;if(S.money<b.c||ser<b.s)return;S.money-=b.c;S.bpm=i+1;logT('fee',{n:'Bit Pazarı Müzesi: '+b.n,i:'🏛️'},-b.c);addRep(4);T('bpm_stage',{lv:S.bpm});burst(40);
+  if(bpmDone()){stat('bpm');happyMoment('bpm');setTimeout(()=>modal({icon:'🏛',title:'Bit Pazarı Müzesi açıldı!',body:'Kurdeleyi sen kestin. Kırk yıllık bir dükkândan şehrin müzesine… Bütün satışların artık kalıcı olarak %10 daha değerli ve müze gelirin %50 arttı.<br><br><b>Bu bir son değil, yeni bir başlangıç.</b>',btns:[{t:'Kurdeleyi kes',cls:'brass',a:'closeModal'}]}),400)}
+  save();render()}
+function renderBpm(){const i=bpmLv(),ser=Object.keys(S.colDone||{}).length,b=BPM[i];return `<div class="eve">${y4Head('🏛️','OYUN SONU','Bit Pazarı Müzesi','Kendi müze binanı inşa et. Her aşama para ve tamamlanmış seri ister. Müze açılınca bütün satışların kalıcı olarak %10 daha değerli olur.')}
+  <div class="ecard"><div class="mzsal">${BPM.map((x,j)=>`<span class="${j<i?'on':''}">${x.n}</span>`).join('<i>›</i>')}</div>
+  ${b?`<p class="sub">${tpl('Sıradaki aşama: {n} · {p} · {s} tamamlanmış seri (sende {h})',{n:'<b>'+b.n+'</b>',p:fmt(b.c),s:b.s,h:ser})}</p>${y4Btn('bpm',tpl('{n} inşa et',{n:b.n}),'brass',S.money<b.c||ser<b.s)}`:`<p class="sub">${'Müzen açık. Şehrin gururu oldun.'}</p>`}</div>${y4Back()}</div>`}
+
+/* ================= FİYAT ETKİLERİ ================= */
+const _trendMulY4=trendMul;trendMul=function(it){let m=_trendMulY4(it);if(!it)return m;const z=sezNow();if(z.ks.includes(it.k))m*=z.m;
+  if((S.goz||[]).includes(it.id))m*=gozTheme()?1.08:1.05;if(licOf(it.k))m*=1.05;if(zor()==='usta')m*=1.1;if(bpmDone())m*=1.1;return m};
+const _mkSellerY4=mkSeller;mkSeller=function(it,type){if(it)docRoll(it);const c=_mkSellerY4(it,type);if(!c||!c.item)return c;const x=c.item;
+  if(x.fake&&!x.story&&(zor()==='rahat'||(S.seb&&S.seb.calm>S.day&&R()<.5))){x.fake=false;x.worth=x.appear;if(x.doc==='fake')x.doc='ok'}
+  if(!x.fake&&zor()==='usta'&&!x.story&&!x.chest&&y4Cat(x.k)&&y4Cat(x.k).f&&R()<.15){x.fake=true;x.worth=r10(x.appear*.08)}
+  if(zor()==='rahat'){c.patience+=1;c.maxPat+=1}return c};
+const _spawnBuyerY4=spawnBuyer;spawnBuyer=function(vip){let c=_spawnBuyerY4(vip);const g=S.goz||[];if(vip||!g.length||!c)return c;for(let i=0;i<3&&!g.includes(c.itemId)&&R()<.35;i++){const d=_spawnBuyerY4(vip);if(d&&g.includes(d.itemId)){c=d;break}}return c};
+
+/* ================= SABAH OLAYLARI ================= */
+const _liveMorningY4=liveMorning;liveMorning=function(){const out=_liveMorningY4();try{sezFix()}catch(e){}const z=sezNow();
+  if(S.day>1&&(S.day-1)%7===0)out.push(tpl('{i} <b>{n} geldi.</b> {d} (+%{m}).',{i:z.ic,n:z.n,d:z.d,m:Math.round((z.m-1)*100)}));
+  if(sigOn()){const f=sigFee();S.money-=f;logT('fee',{n:'Sigorta primi',i:'🛡️'},-f)}
+  if(sigOn()&&S.day>=5&&R()<.015){const pool=S.inv.filter(x=>!x.chest&&!x.lab).sort(()=>R()-.5).slice(0,1+Math.floor(R()*2));if(pool.length){let lost=0;pool.forEach(x=>{lost+=val(x);S.inv=S.inv.filter(y=>y.id!==x.id)});out.push(tpl('🔥 Gece arka odada küçük bir yangın çıktı! {n} parça yandı.',{n:pool.length})+' '+sigPay(lost,'yangın'))}}
+  else if(!sigOn()&&S.day>=12&&R()<.01){const x=S.inv.filter(y=>!y.chest&&!y.lab).sort(()=>R()-.5)[0];if(x){S.inv=S.inv.filter(y=>y.id!==x.id);out.push(tpl('🔥 Gece arka odada küçük bir yangın çıktı, {n} yandı. Sigortan olsaydı zararın karşılanırdı.',{n:'<b>'+esc(x.n)+'</b>'}))}}
+  try{out.push(...kmlMorning())}catch(e){}if(kmpCheck())out.push('📔 Dedemin Defteri’nde yeni bir bölüm açılmaya hazır.');return out};
+const _secMorningY4=secMorning;secMorning=function(){const before=S.inv.slice();const out=_secMorningY4();const gone=before.filter(x=>!S.inv.some(y=>y.id===x.id));if(gone.length&&sigOn()){const m=sigPay(gone.reduce((a,x)=>a+val(x),0),'hırsızlık');if(m)out.push(m)}return out};
+const _startDayY4=startDay;startDay=function(){const r=_startDayY4.apply(this,arguments);if(zorBust())setTimeout(()=>modal({icon:'🏚',title:'Dükkân battı',body:'Usta zorlukta kasa eksiye düştü ve rafında satacak bir şey kalmadı. Kepenk son kez indi.<br><br>Yeni bir dükkânla baştan başlayabilirsin.',btns:[{t:'Baştan başla',cls:'brass',a:'y4:bust'}]}),900);
+  try{y4Rescue()}catch(e){}return r};
+
+/* ================= SAHTE YAKALAMA → İPUCU, PUAN ANLARI ================= */
+const _inspectY4=inspectItem;inspectItem=function(it){const r=_inspectY4(it);try{if(r!==false&&it&&it.fake&&it.known&&it.known.suspect&&!it.sb4){it.sb4=1;if(R()<.5)sbClue('insp');if(it.doc==='fake')setTimeout(()=>toast('📜 Belgesi de sahte görünüyor!'),1800);if(it.appear>=1500)happyMoment('fake')}}catch(e){}return r};
+const _judgeRevealY4=judgeReveal;judgeReveal=function(it,how){const k=it&&it.known,was=k&&k.judged;_judgeRevealY4(it,how);try{if(!was&&k&&k.judged&&it.fake&&k.judge==='fake')sbClue('judge')}catch(e){}};
+const _legendY4=legendReveal;legendReveal=function(it){_legendY4(it);happyMoment('legend')};
+const _colCheckY4=colCheck;colCheck=function(){const n0=Object.keys(S.colDone||{}).length;const out=_colCheckY4();if(Object.keys(S.colDone||{}).length>n0)happyMoment('series');return out};
+
+/* ================= SES: müşteri nidası, semte göre martı, hava ================= */
+const _ambWantY4=ambWant;ambWant=function(){const w=_ambWantY4();if(w){const e=(evNow()||{}).id;if(e==='kar'||e==='lodos')w.rain=w.rain||e==='lodos';w.gull=/karakoy|kadikoy|vapur|iskele/.test(String((S.loc||'')))}return w};
+let Y4G=null;function y4GullLoop(){clearInterval(Y4G);Y4G=setInterval(()=>{try{const w=ambWant();if(w&&w.gull&&AMB&&AC&&R()<.35)ambGull()}catch(e){}},9000)}
+function y4Nida(kind){try{if(!AC||S.mute)return;const t=AC.currentTime+.02,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(),b=kind==='hi'?180+R()*60:130+R()*40;o.type='sawtooth';
+  o.frequency.setValueAtTime(b,t);o.frequency.linearRampToValueAtTime(kind==='ok'?b*1.35:kind==='no'?b*.7:b*1.15,t+.22);f.type='bandpass';f.frequency.value=900;f.Q.value=4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.03);g.gain.linearRampToValueAtTime(0,t+.3);
+  o.connect(f);f.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+const _nextCustY4=nextCustomer;nextCustomer=function(){const r=_nextCustY4.apply(this,arguments);if(S.cust&&!S.cust.n4){S.cust.n4=1;setTimeout(()=>y4Nida('hi'),350)}return r};
+const _dayFxY4=dayFx;dayFx=function(){const h=_dayFxY4(),z=sezNow();return h.replace('<div class="dclock">',`<div class="dclock"><span class="y4sez">${z.ic}</span> `)};
+
+/* ================= SATIŞ: Esnaf Kulübü, paket zinciri, ilk alım, kurtarma ================= */
+Object.assign(IAP,{kulup:'com.ozsstudio.bitpazari.kulup_aylik',tarih_ind:'com.ozsstudio.bitpazari.tarih_indirim',dekor_ind:'com.ozsstudio.bitpazari.dekor_indirim',kurtar:'com.ozsstudio.bitpazari.kurtarma'});
+CONS.kurtar=1;Object.keys(IAP).forEach(k=>IAP_K[IAP[k]]=k);
+const kulupOn=()=>!!ENT.kulup;
+const IND_MAP={tarih_ind:'tarih',dekor_ind:'dekor'};
+const _entApplyY4=entApply;entApply=function(ids){ids=(ids||[]).slice();Object.entries(IND_MAP).forEach(([a,b])=>{if(ids.includes(IAP[a])&&!ids.includes(IAP[b]))ids.push(IAP[b])});return _entApplyY4(ids)};
+const _iapUpdY4=window.BP_IAP_UPDATE;window.BP_IAP_UPDATE=(pid,ok)=>{const k=IAP_K[pid];if(ok&&IND_MAP[k]&&!ENT[IND_MAP[k]]){ENT[IND_MAP[k]]=1;entSave()}return _iapUpdY4(pid,ok)};
+const _iapThanksY4=iapThanks;iapThanks=function(k){if(IND_MAP[k]){ENT[IND_MAP[k]]=1;entSave()}_iapThanksY4(IND_MAP[k]||k);if(k==='kulup')toast('Esnaf Kulübü’ne hoş geldin! Günlük sandığın ve uzman raporun hazır.');y4First()};
+const _consGrantY4=consGrant;consGrant=function(k){if(k==='kurtar'){const v=r10(Math.max(3000,S.day*400));S.money+=v;logT('gift',{n:'Kurtarma Paketi',i:'🛟'},v);MON.kurtA=Date.now();monSave();toast(tpl('Kurtarma Paketi: {p} kasana geçti. Yeniden ayağa kalk!',{p:fmt(v)}));save();render()}else _consGrantY4(k);y4First()};
+function y4First(){if(MON.fpb)return;MON.fpb=1;monSave();try{const pool=catPool().filter(c=>!c.ev&&!c.pack);const it=y4Give(pick(pool).k,{rar:3,cond:5});save();setTimeout(()=>modal({icon:'🎁',title:'İlk alım hediyesi',body:tpl('Desteğin için teşekkürler! Rafına efsanevi bir {n} kondu.',{n:'<b>'+esc(it.n)+'</b>'}),btns:[{t:'Teşekkürler',cls:'brass',a:'closeModal'}]}),1600)}catch(e){}}
+function kulupDaily(){if(!kulupOn()||!S||S.kulD===S.day||S.day<1)return;S.kulD=S.day;const it=S.inv.find(x=>!x.chest&&!(x.known&&x.known.expert));if(it){it.known=it.known||{};Object.assign(it.known,{expert:true,insp:true,suspect:!!it.fake,lo:it.fake?it.worth:it.appear,hi:it.fake?it.worth:it.appear})}
+  const g=r10(Math.max(500,S.day*60));S.money+=g;logT('gift',{n:'Esnaf Kulübü sandığı',i:'🎩'},g);if(!MON.kulM||Date.now()-MON.kulM>30*24*MON_H){MON.kulM=Date.now();monSave();const x=y4Give(pick(catPool().filter(c=>!c.ev&&c.v>=600)).k,{rar:2,cond:5});toast(tpl('🎩 Kulübün bu ayki özel parçası: {n}',{n:x.n}))}
+  save();setTimeout(()=>toast(tpl('🎩 Esnaf Kulübü: günlük sandık {p}{e}',{p:fmt(g),e:it?' · '+tpl('{n} için ücretsiz uzman raporu',{n:it.n}):''})),1200)}
+const _szSyncY4=szSync;szSync=function(){const z=_szSyncY4.apply(this,arguments);if(kulupOn()&&z&&!z.gold)z.gold=1;return z};
+const _noAdsY4=noAds;noAds=function(){return _noAdsY4()||kulupOn()};
+function y4Rescue(){if(!iapLive()||MON_S.shown)return;const sellable=S.inv.filter(x=>!x.chest&&!x.lab).reduce((a,x)=>a+(x.fake?x.worth:val(x)),0);
+  if(S.money<300&&sellable<1500&&S.day>=3&&(!MON.kurtS||Date.now()-MON.kurtS>7*24*MON_H)){MON.kurtS=Date.now();MON_S.shown=true;monSave();T('offer_show',{r:'kurtar'});
+    setTimeout(()=>modal({icon:'💰',title:'Kasa boşaldı',body:tpl('Zor günler herkesin başına gelir. Kurtarma Paketi ile hemen {p} sermaye: yeniden mal al, yeniden kazan.',{p:'<b>'+fmt(r10(Math.max(3000,S.day*400)))+'</b>'}),btns:[{t:'Kendim toparlarım',cls:'ghost',a:'closeModal'},{t:tpl('Kurtarma Paketi · {p}',{p:priceOf('kurtar')||'₺49,99'}),cls:'brass',a:'y4:buy:kurtar'}]}),1800)}}
+function y4FakeLoss(it){if(!it||!iapLive()||MON_S.shown||kulupOn()||(it.paid||0)<800||(MON.flS&&Date.now()-MON.flS<5*24*MON_H))return;MON.flS=Date.now();MON_S.shown=true;monSave();T('offer_show',{r:'fakeloss'});
+  setTimeout(()=>modal({icon:'👑',title:'Sahte mal can yaktı',body:tpl('{n} için {p} ödedin ama sahte çıktı. Esnaf Kulübü üyeleri her gün bir parçayı ücretsiz uzmana gösterir, üstüne her gün sandık ve reklamsız oyun.',{n:'<b>'+esc(it.n)+'</b>',p:fmt(it.paid)}),btns:[{t:'Şimdi değil',cls:'ghost',a:'closeModal'},{t:'Kulübe bak',cls:'brass',a:'store'}]}),1500)}
+const _openViewerY4=openViewer;openViewer=function(it,...a){const r=_openViewerY4(it,...a);try{if(it&&it.fake&&it.paid&&it.known&&it.known.expert&&S.inv.includes(it))y4FakeLoss(it)}catch(e){}return r};
+function storeKulupCard(){const p=priceOf('kulup');if(!iapLive()&&!IAP_SIM)return '';
+  return `<section class="st-card y4kul">${kulupOn()?'<span class="st-flag">✓ '+'Üyesin'+'</span>':''}<div class="st-ic">👑</div><h2>${'Esnaf Kulübü'}</h2><p class="st-lead">${tpl('Aylık {p} · istediğin zaman iptal',{p:p||'₺79,99'})}</p>
+   <ul><li>🎁 ${'Her gün sermaye sandığı'}</li><li>🔎 ${'Her gün bir parçaya ücretsiz uzman raporu'}</li><li>🎟️ ${'Sezon Kartı Altın Yol dahil'}</li><li>💎 ${'Her ay özel bir nadir parça'}</li><li>🚫 ${'Geçiş reklamı yok'}</li></ul>
+   ${kulupOn()?'':`<button class="st-buy" data-act="buy:kulup" ${storeBusy?'disabled':''}>${tpl('Kulübe katıl · {p}/ay',{p:p||'₺79,99'})}</button>`}
+   <p class="st-legal">${'Abonelik her ay otomatik yenilenir; dönem bitmeden en az 24 saat önce App Store ayarlarından iptal etmezsen ücret Apple Kimliği’nden alınır.'} <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">${'Kullanım Koşulları'}</a> · <a href="https://yasinozsesliler.github.io/bit-pazari/" target="_blank" rel="noopener">${'Gizlilik'}</a></p></section>`}
+function storeChainCard(){if(isPrem())return '';const t=packOwned('tarih'),d=packOwned('dekor');const k=t&&!d?'dekor_ind':d&&!t?'tarih_ind':null;if(!k)return '';const base=IND_MAP[k],p=priceOf(k),p0=priceOf(base);if(!p&&!IAP_SIM)return '';
+  return `<section class="st-card y4ch"><span class="st-flag">%40 ${'İNDİRİM'}</span><div class="st-ic">${base==='dekor'?'🎨':'⚔️'}</div><h2>${base==='dekor'?'Dekor Paketi':'Tarih Paketi'}</h2><p class="st-lead">${'Diğer paketin sahibi olduğun için sana özel fiyat'}</p><div class="st-px">${p0?`<s>${p0}</s>`:''}<b>${p||'—'}</b></div><button class="st-buy gold" data-act="buy:${k}" ${storeBusy?'disabled':''}>${tpl('İndirimli al · {p}',{p:p||''})}</button></section>`}
+const _renderStoreY4=renderStore;renderStore=function(){let h=_renderStoreY4();const fp=!MON.fpb&&!isPrem()?`<div class="y4fp">🎁 ${'İlk alımına efsanevi bir parça hediye!'}</div>`:'';const val25=!isPrem()?`<p class="y4val">${'Bir kahve fiyatına değil, bir kerelik: Premium bir kere alınır, sonsuza dek senin.'}</p>`:'';
+  h=h.replace(/(<button class="st-restore"[^>]*>[^<]*<\/button>\s*)<p class="st-legal">[\s\S]*?<\/p>/,'$1<p class="st-legal">'+'Esnaf Kulübü dışındaki ürünler abonelik değildir. Premium ve Tarih, Çırak, Dekor paketleri tek seferlik alımdır; Kumbara, Esnaf Kesesi, Kurtarma Paketi ve Sezon Kartı her seferinde ayrı satın alınır. Ödeme Apple Kimliğinden alınır. Satın almalar aynı Apple Kimliğiyle giriş yapılan cihazlarda da geçerlidir.'+'</p>');h=h.replace('<section class="st-card prem">',fp+storeChainCard()+'<section class="st-card prem">').replace('<button class="st-restore"',val25+storeKulupCard()+'<button class="st-restore"');return h};
+
+/* ================= AKŞAM MENÜSÜ ================= */
+const _hubExtra4Y4=hubExtra4;hubExtra4=function(){const h=_hubExtra4Y4();const k=kmpEnsure(),kp=!!kmpCheck(),s=S.day>=5?sbEnsure():null,km=kmlEnsure();
+  const row=(act,ic,c,b,sm,rs)=>`<button class="erow2" style="--tc:${c}" data-act="eve:${act}"><span class="ri" style="font-size:22px">${ic}</span><span class="rt"><b>${b}</b><small>${sm}</small></span>${rs||''}<span class="chev">›</span></button>`;
+  const lock=(ic,b,d)=>`<div class="erow2 locked"><span class="ri" style="font-size:22px">${ic}</span><span class="rt"><b>${b}</b><small>${tpl('{d}. günde açılır',{d})}</small></span><span class="lk">🔒</span></div>`;
+  return h+`<section class="grp"><h3>${'Hikâye ve Ustalık'}</h3>
+   ${row('kmp','📖','#c8925a','Dedemin Defteri',k.ch>=KMP.length?'Bütün bölümler okundu':tpl('Bölüm {n}/{t}: {g}',{n:k.ch+1,t:KMP.length,g:KMP[k.ch].g}),kp?'<span class="rs ok">'+'Hazır'+'</span>':'')}
+   ${s?row('seb','🔎','#5fb0f0','Şebeke Dosyası',tpl('{n}. vaka · {c}/3 ipucu',{n:s.n+1,c:s.cl.length}),s.cl.length>=2?'<span class="rs info">'+'Suçla'+'</span>':''):lock('🔎','Şebeke Dosyası',5)}
+   ${km.st!=='none'?row('kml','🎭','#d9473e','Kemal’in teklifi',km.st==='teklif'?'Kemal cevabını bekliyor':km.st==='ortak'?tpl('Ortaklık · risk %{r}',{r:Math.round(km.risk)}):'Hikâye kapandı',km.st==='teklif'?'<span class="rs warn">!</span>':''):''}
+   ${row('snv','🎓','#a68bd6','Uzman Lisans Sınavları',tpl('{n} lisans',{n:Object.values(S.snv||{}).filter(x=>x.ok).length}))}
+   ${row('tkm','🧰','#e8ab3c','Takımlar','Tam takımı koleksiyoncuya sat',TKM.some(t=>tkmAvail(t)&&tkmPrice(t))&&S.tkmDay!==S.day?'<span class="rs ok">'+'Hazır'+'</span>':'')}
+   ${row('goz','🏪','#78d1a2','Göz Hizası Rafı',tpl('{a}/{b} parça',{a:gozList().length,b:GOZ_N})+(gozTheme()?' · '+'Temalı':''))}
+   ${row('sig','🛡️','#5fd1b8','Sigorta',sigOn()?tpl('Aktif · günlük {p}',{p:fmt(sigFee())}):'Hırsızlık ve yangına karşı')}
+   ${S.day>=15?row('bpm','🏛️','#e8ab3c','Bit Pazarı Müzesi',bpmDone()?'Açık':tpl('Aşama {a}/{b}',{a:bpmLv(),b:BPM.length})):lock('🏛️','Bit Pazarı Müzesi',15)}</section>`};
+const _renderEveningY4=renderEvening;renderEvening=function(){ensureEcon();const m={kmp:renderKmp,seb:renderSeb,kml:renderKml,snv:renderSnv,tkm:renderTkm,goz:renderGoz,sig:renderSig,bpm:renderBpm};if(m[eve]&&(eve!=='seb'||S.day>=5)&&(eve!=='bpm'||S.day>=15))return m[eve]();return _renderEveningY4()};
+
+/* ================= GİRİŞ ================= */
+const _loginCheckY4=loginCheck;loginCheck=function(){const r=_loginCheckY4.apply(this,arguments);try{kulupDaily()}catch(e){}return r};
+const _startNamedY4=startNamed;startNamed=function(){const s0=S;_startNamedY4.apply(this,arguments);if(S!==s0)setTimeout(()=>{if(!S.zor&&!modalEl)zorAsk();else if(!S.zor){const w=setInterval(()=>{if(!modalEl&&screen==='game'){clearInterval(w);if(!S.zor)zorAsk()}},800)}},600)};
+y4GullLoop();
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="y4:"]');if(!b||b.disabled)return;e.stopPropagation();e.preventDefault();const p=b.dataset.act.slice(3).split(':');const a=p[0],v=p.slice(1).join(':');
+  try{if(a==='zor')zorSet(v);else if(a==='snv')snvStart(v);else if(a==='snvA')snvA(v);else if(a==='sig'){S.sig=S.sig||{};S.sig.on=v==='1';T('insurance',{on:S.sig.on?1:0});save();render();toast(S.sig.on?'Dükkânın sigortalandı.':'Poliçe iptal edildi.')}
+  else if(a==='gozIn'){S.goz=S.goz||[];if(S.goz.length<GOZ_N&&!S.goz.includes(v))S.goz.push(v);save();render()}else if(a==='gozOut'){S.goz=(S.goz||[]).filter(x=>x!==v);save();render()}
+  else if(a==='tkm')tkmSell(v);else if(a==='kml')kmlDec(v);else if(a==='sbA')sbAccuse(v);else if(a==='kmp')kmpClaim();else if(a==='bpm')bpmBuild();
+  else if(a==='buy'){closeModal();iapBuy(v)}else if(a==='bust'){closeModal();try{localStorage.removeItem(KEY)}catch(x){}const m=S.mute;S=fresh();S.mute=m;screen='menu';render()}}catch(err){console.error(err)}},true);
 
 render();
 })();

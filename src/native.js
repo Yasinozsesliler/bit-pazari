@@ -143,24 +143,30 @@ N.interstitial = async () => {
 
 /* ---------- Uygulama içi satın alma (StoreKit 2, şimdilik yalnızca iOS) ---------- */
 const INAPP = PURCHASE_TYPE.INAPP;
+const SUBS = PURCHASE_TYPE.SUBS;
+const isSub = (id) => /kulup/.test(String(id));
 const okTx = (t) => t && !t.revocationDate;
 N.iapOn = isIOS;
 N.iap = {
   async products(ids) {
     if (!N.iapOn) return [];
-    const r = await NativePurchases.getProducts({ productIdentifiers: ids, productType: INAPP });
-    return r.products || [];
+    const sub = ids.filter(isSub), one = ids.filter((i) => !isSub(i));
+    const a = one.length ? await NativePurchases.getProducts({ productIdentifiers: one, productType: INAPP }).catch(() => ({})) : {};
+    const b = sub.length ? await NativePurchases.getProducts({ productIdentifiers: sub, productType: SUBS }).catch(() => ({})) : {};
+    return [...(a.products || []), ...(b.products || [])];
   },
   async owned() {
     if (!N.iapOn) return [];
     const r = await NativePurchases.getPurchases({ productType: INAPP, onlyCurrentEntitlements: true });
-    return (r.purchases || []).filter(okTx).map((p) => p.productIdentifier);
+    const q = await NativePurchases.getPurchases({ productType: SUBS, onlyCurrentEntitlements: true }).catch(() => ({}));
+    const all = [...(r.purchases || []), ...(q.purchases || [])].filter(okTx).filter((p) => !p.expirationDate || new Date(p.expirationDate).getTime() > Date.now());
+    return [...new Set(all.map((p) => p.productIdentifier))];
   },
   /* sonuç: "ok" | "cancel" | "pending" | "error" */
   async buy(id) {
     if (!N.iapOn) return "error";
     try {
-      const t = await NativePurchases.purchaseProduct({ productIdentifier: id, productType: INAPP, quantity: 1 });
+      const t = await NativePurchases.purchaseProduct({ productIdentifier: id, productType: isSub(id) ? SUBS : INAPP, quantity: 1 });
       if (okTx(t)) rcRecord(id);
       return okTx(t) ? "ok" : "error";
     } catch (e) {
