@@ -166,6 +166,11 @@ if MODE=='v113geri':
         print('iptal suruyor');time.sleep(15)
     MODE='v113gonder'
 OTO=False
+if MODE=='gizlilik':
+    ai=allp(f'/v1/apps/{AID}/appInfos')
+    for a in ai:
+        for l in allp(f"/v1/appInfos/{a['id']}/appInfoLocalizations"): print('GIZLILIK',l['attributes']['locale'],l['attributes'].get('privacyPolicyUrl'))
+    raise SystemExit(0)
 if MODE=='oto115':
     vs0={v['attributes']['versionString']:v['attributes']['appStoreState'] for v in allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':20})}
     print('OTO 1.14:',vs0.get('1.14.0'),'| 1.15:',vs0.get('1.15.0'))
