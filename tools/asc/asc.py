@@ -177,12 +177,12 @@ if MODE=='oto115':
     if vs0.get('1.15.0') in('WAITING_FOR_REVIEW','IN_REVIEW','PENDING_DEVELOPER_RELEASE','READY_FOR_SALE'): raise SystemExit('1.15 zaten gonderilmis')
     if vs0.get('1.14.0')!='READY_FOR_SALE': raise SystemExit('BEKLE: 1.14 henuz yayinda degil')
     OTO=True;MODE='v115'
-if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder','v113','v113gonder','v114','v114gonder','v115','v115gonder'):
+if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v112gonder','v113','v113gonder','v114','v114gonder','v115','v115gonder','v116','v116gonder'):
     Q=P[MODE[:4]]
     vs=allp(f'/v1/apps/{AID}/appStoreVersions',**{'filter[platform]':'IOS','limit':200})
     print('TUM SURUMLER',[(v['attributes']['versionString'],v['attributes']['appStoreState']) for v in vs][:8])
     live=[v for v in vs if v['attributes']['appStoreState']=='READY_FOR_SALE']
-    if live and MODE in('v191','v110','v111','v112','v113','v114','v115') and Q['promoLive']:
+    if live and MODE in('v191','v110','v111','v112','v113','v114','v115','v116') and Q.get('promoLive'):
         for l in allp(f"/v1/appStoreVersions/{live[0]['id']}/appStoreVersionLocalizations"):
             loc=l['attributes']['locale']
             if loc in Q['promoLive'] and not l['attributes'].get('promotionalText'):
@@ -194,7 +194,7 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
     print('VERSION',VID,get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
     locs={l['attributes']['locale']:l for l in allp(f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')}
     print('version locales',list(locs))
-    if MODE in('v191','v110','v111','v112','v113','v113gonder','v114','v114gonder','v115','v115gonder'):
+    if MODE in('v191','v110','v111','v112','v113','v113gonder','v114','v114gonder','v115','v115gonder','v116','v116gonder'):
         for nl in Q.get('newLocs',[]):
             if nl in locs: continue
             us=locs['en-US']['attributes']
@@ -210,7 +210,9 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
             if loc in Q['keywords']: att['keywords']=Q['keywords'][loc]
             if loc in Q['promo']: att['promotionalText']=Q['promo'][loc]
             d=a.get('description') or ''
-            for o,n in Q['desc']: d=d.replace(o,n)
+            for o,n in Q.get('desc',[]): d=d.replace(o,n)
+            ap=Q.get('descAppend',{}).get(loc)
+            if ap and ap.split('\n')[0] not in d: d=d.rstrip()+'\n\n'+ap
             if loc in Q.get('descFull',{}): d=Q['descFull'][loc]
             if d and d!=a.get('description'): att['description']=d;print('  aciklama guncellendi',loc)
             if att: req('PATCH',f"/v1/appStoreVersionLocalizations/{l['id']}",{'data':{'type':'appStoreVersionLocalizations','id':l['id'],'attributes':att}});print('surum metni',loc,list(att))
@@ -235,8 +237,23 @@ if MODE in('v191','v191gonder','v110','v110gonder','v111','v111gonder','v112','v
         if not ok: raise SystemExit('derleme yok, gonderilmedi')
         open_=get(f'/v1/apps/{AID}/reviewSubmissions',**{'filter[platform]':'IOS','filter[state]':'READY_FOR_REVIEW,UNRESOLVED_ISSUES','limit':5}).get('data',[])
         RS=open_[0]['id'] if open_ else req('POST','/v1/reviewSubmissions',{'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})['data']['id']
-        if not get(f'/v1/reviewSubmissions/{RS}/items').get('data'):
+        if MODE=='v116gonder':
+            ex={i['attributes']['productId']:i for i in iaps()}
+            for x in P['u116']['iap']:
+                i=ex.get(x['pid'])
+                if i and i['attributes']['state']=='READY_TO_SUBMIT':
+                    req('POST','/v1/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':i['id']}}}}},ok=(200,201,409));print('IAP gonderildi',x['k'])
+            for g in allp(f'/v1/apps/{AID}/subscriptionGroups'):
+                for sb in allp(f"/v1/subscriptionGroups/{g['id']}/subscriptions"):
+                    if sb['attributes'].get('state')=='READY_TO_SUBMIT':
+                        req('POST','/v1/subscriptionSubmissions',{'data':{'type':'subscriptionSubmissions','relationships':{'subscription':{'data':{'type':'subscriptions','id':sb['id']}}}}},ok=(200,201,409));print('abonelik gonderildi',sb['attributes']['productId'])
+        items=get(f'/v1/reviewSubmissions/{RS}/items').get('data',[])
+        if not items:
             req('POST','/v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
+        if MODE=='v116gonder':
+            for e in allp(f'/v1/apps/{AID}/appEvents'):
+                if e['attributes'].get('eventState')=='READY_FOR_REVIEW' or e['attributes'].get('eventState')=='DRAFT':
+                    req('POST','/v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appEvent':{'data':{'type':'appEvents','id':e['id']}}}}},ok=(200,201,409));print('etkinlik eklendi',e['attributes']['referenceName'])
         r=req('PATCH',f'/v1/reviewSubmissions/{RS}',{'data':{'type':'reviewSubmissions','id':RS,'attributes':{'submitted':True}}})
         print('INCELEMEYE GONDERILDI',r['data']['attributes'])
     print('SURUM DURUMU',get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
