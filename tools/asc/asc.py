@@ -347,13 +347,15 @@ if OTO:
     print('1.15 INCELEMEYE GONDERILDI',r['data']['attributes'].get('state'))
     print('SURUM DURUMU',get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
 
-def upload_asset(create_path,typ,rel,fp,extra_attr=None):
+def upload_asset(create_path,typ,rel,fp,extra_attr=None,cks=True):
     data=open(os.path.join(os.path.dirname(__file__),fp),'rb').read();attr={'fileName':fp,'fileSize':len(data)};attr.update(extra_attr or {})
     r=req('POST',create_path,{'data':{'type':typ,'attributes':attr,'relationships':rel}})['data']
     for op in r['attributes']['uploadOperations']:
         h={k['name']:k['value'] for k in op.get('requestHeaders',[])}
         requests.request(op['method'],op['url'],headers=h,data=data[op['offset']:op['offset']+op['length']],timeout=120)
-    req('PATCH',f"{create_path}/{r['id']}",{'data':{'type':typ,'id':r['id'],'attributes':{'uploaded':True,'sourceFileChecksum':hashlib.md5(data).hexdigest()}}})
+    at={'uploaded':True}
+    if cks: at['sourceFileChecksum']=hashlib.md5(data).hexdigest()
+    req('PATCH',f"{create_path}/{r['id']}",{'data':{'type':typ,'id':r['id'],'attributes':at}})
     return r['id']
 if MODE=='urun116':
     U=P['u116'];ex={i['attributes']['productId']:i for i in iaps()};fails=[]
@@ -440,9 +442,24 @@ if MODE=='urun116':
         for loc,(n,sd,ld) in E_['loc'].items():
             if loc not in locs: locs[loc]=req('POST','/v1/appEventLocalizations',{'data':{'type':'appEventLocalizations','attributes':{'locale':loc,'name':n,'shortDescription':sd,'longDescription':ld},'relationships':{'appEvent':{'data':{'type':'appEvents','id':EID}}}}})['data']['id']
         for loc,lid in locs.items():
-            got={x['attributes'].get('appEventAssetType') for x in allp(f'/v1/appEventLocalizations/{lid}/appEventScreenshots')}
+            got=set()
+            for x in allp(f'/v1/appEventLocalizations/{lid}/appEventScreenshots'):
+                st=((x['attributes'].get('assetDeliveryState') or {}).get('state'))
+                if st in('AWAITING_UPLOAD','FAILED'): req('DELETE',f"/v1/appEventScreenshots/{x['id']}");print('  silindi',loc,st)
+                else: got.add(x['attributes'].get('appEventAssetType'))
             for typ,fp in (('EVENT_CARD',E_['card']),('EVENT_DETAILS_PAGE',E_['page'])):
-                if typ not in got: upload_asset('/v1/appEventScreenshots','appEventScreenshots',{'appEventLocalization':{'data':{'type':'appEventLocalizations','id':lid}}},fp,{'appEventAssetType':typ})
+                if typ not in got: upload_asset('/v1/appEventScreenshots','appEventScreenshots',{'appEventLocalization':{'data':{'type':'appEventLocalizations','id':lid}}},fp,{'appEventAssetType':typ},cks=False)
         print('  etkinlik durum',get(f'/v1/appEvents/{EID}')['data']['attributes'].get('eventState'))
     except SystemExit: fails.append('etkinlik')
     print('URUN116 BITTI hatalar:',fails)
+
+if MODE=='durum116':
+    U=P['u116'];ex={i['attributes']['productId']:i for i in iaps()}
+    for x in U['iap']:
+        i=ex.get(x['pid']);print('IAP',x['k'],i['attributes']['state'] if i else 'YOK')
+    for g in allp(f'/v1/apps/{AID}/subscriptionGroups'):
+        for sb in allp(f"/v1/subscriptionGroups/{g['id']}/subscriptions"): print('SUB',sb['attributes']['productId'],sb['attributes'].get('state'))
+    for e in allp(f'/v1/apps/{AID}/appEvents'):
+        print('EVENT',e['attributes']['referenceName'],e['attributes'].get('eventState'))
+        for l in allp(f"/v1/appEvents/{e['id']}/localizations"):
+            print('  ',l['attributes']['locale'],[(x['attributes'].get('appEventAssetType'),(x['attributes'].get('assetDeliveryState') or {}).get('state')) for x in allp(f"/v1/appEventLocalizations/{l['id']}/appEventScreenshots")])
