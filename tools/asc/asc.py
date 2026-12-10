@@ -346,3 +346,103 @@ if OTO:
     r=req('PATCH',f'/v1/reviewSubmissions/{RS}',{'data':{'type':'reviewSubmissions','id':RS,'attributes':{'submitted':True}}})
     print('1.15 INCELEMEYE GONDERILDI',r['data']['attributes'].get('state'))
     print('SURUM DURUMU',get(f'/v1/appStoreVersions/{VID}')['data']['attributes']['appStoreState'])
+
+def upload_asset(create_path,typ,rel,fp,extra_attr=None):
+    data=open(os.path.join(os.path.dirname(__file__),fp),'rb').read();attr={'fileName':fp,'fileSize':len(data)};attr.update(extra_attr or {})
+    r=req('POST',create_path,{'data':{'type':typ,'attributes':attr,'relationships':rel}})['data']
+    for op in r['attributes']['uploadOperations']:
+        h={k['name']:k['value'] for k in op.get('requestHeaders',[])}
+        requests.request(op['method'],op['url'],headers=h,data=data[op['offset']:op['offset']+op['length']],timeout=120)
+    req('PATCH',f"{create_path}/{r['id']}",{'data':{'type':typ,'id':r['id'],'attributes':{'uploaded':True,'sourceFileChecksum':hashlib.md5(data).hexdigest()}}})
+    return r['id']
+if MODE=='urun116':
+    U=P['u116'];ex={i['attributes']['productId']:i for i in iaps()};fails=[]
+    kese=ex['com.ozsstudio.bitpazari.kese']['id']
+    av=get(f'/v2/inAppPurchases/{kese}/inAppPurchaseAvailability')['data']
+    terr=[{'type':'territories','id':t['id']} for t in allp(f"/v1/inAppPurchaseAvailabilities/{av['id']}/availableTerritories",limit=200)]
+    print('territories',len(terr))
+    def cur_price(pid):
+        iid=ex[pid]['id'];ps=get(f'/v2/inAppPurchases/{iid}/iapPriceSchedule')['data']
+        mp=get(f"/v1/inAppPurchasePriceSchedules/{ps['id']}/manualPrices",**{'include':'inAppPurchasePricePoint','filter[territory]':'TUR'})
+        for inc in mp.get('included',[]):
+            if inc['type']=='inAppPurchasePricePoints':return float(inc['attributes']['customerPrice'])
+    for x in U['iap']:
+        try:
+            if x['pid'] in ex: iid=ex[x['pid']]['id'];print('var',x['pid'],ex[x['pid']]['attributes']['state'])
+            else:
+                iid=req('POST','/v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':x['ref'],'productId':x['pid'],'inAppPurchaseType':x['type'],'reviewNote':x['note'],'familySharable':False},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})['data']['id']
+                print('olusturuldu',x['pid'])
+            have={l['attributes']['locale'] for l in allp(f'/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations')}
+            for loc,(n,d) in x['loc'].items():
+                if loc in have: continue
+                req('POST','/v1/inAppPurchaseLocalizations',{'data':{'type':'inAppPurchaseLocalizations','attributes':{'locale':loc,'name':n,'description':d},'relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}}}})
+            has_price=False
+            ps=req('GET',f'/v2/inAppPurchases/{iid}/iapPriceSchedule',params={'include':'manualPrices'},ok=(200,404))
+            has_price=any(i['type']=='inAppPurchasePrices' for i in ps.get('included',[]))
+            if not has_price:
+                pts=allp(f'/v2/inAppPurchases/{iid}/pricePoints',**{'filter[territory]':'TUR','limit':200})
+                if x['price'].startswith('auto40:'):
+                    base=cur_price('com.ozsstudio.bitpazari.'+x['price'][7:]);tgt=base*.6
+                    cand=sorted([p for p in pts if float(p['attributes']['customerPrice'])<=tgt+.01],key=lambda p:-float(p['attributes']['customerPrice']))
+                    pp=cand[:1];print('  taban',base,'hedef',round(tgt,2),'secilen',pp[0]['attributes']['customerPrice'] if pp else None)
+                else: pp=[p for p in pts if p['attributes']['customerPrice']==x['price']]
+                if not pp: print('!! fiyat noktasi yok',x['price'],sorted({p['attributes']['customerPrice'] for p in pts},key=float)[:120]);raise SystemExit(1)
+                req('POST','/v1/inAppPurchasePriceSchedules',{'data':{'type':'inAppPurchasePriceSchedules','relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':iid}},'baseTerritory':{'data':{'type':'territories','id':'TUR'}},'manualPrices':{'data':[{'type':'inAppPurchasePrices','id':'${p0}'}]}}},
+                   'included':[{'type':'inAppPurchasePrices','id':'${p0}','attributes':{'startDate':None},'relationships':{'inAppPurchasePricePoint':{'data':{'type':'inAppPurchasePricePoints','id':pp[0]['id']}}}}]})
+                print('  fiyat',pp[0]['attributes']['customerPrice'])
+            a=req('GET',f'/v2/inAppPurchases/{iid}/inAppPurchaseAvailability',ok=(200,404))
+            if not a.get('data'):
+                req('POST','/v1/inAppPurchaseAvailabilities',{'data':{'type':'inAppPurchaseAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'inAppPurchase':{'data':{'type':'inAppPurchases','id':iid}},'availableTerritories':{'data':terr}}}})
+            s=req('GET',f'/v2/inAppPurchases/{iid}/appStoreReviewScreenshot',ok=(200,404))
+            if not s.get('data'): upload_asset('/v1/inAppPurchaseAppStoreReviewScreenshots','inAppPurchaseAppStoreReviewScreenshots',{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':iid}}},x['shot'])
+            print('  durum',x['k'],iap_state(iid))
+        except SystemExit: fails.append(x['pid'])
+    # ---- abonelik ----
+    try:
+        S_=U['sub'];gs=allp(f'/v1/apps/{AID}/subscriptionGroups')
+        g=[x for x in gs if x['attributes']['referenceName']==S_['group']]
+        GID=g[0]['id'] if g else req('POST','/v1/subscriptionGroups',{'data':{'type':'subscriptionGroups','attributes':{'referenceName':S_['group']},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})['data']['id']
+        have={l['attributes']['locale'] for l in allp(f'/v1/subscriptionGroups/{GID}/subscriptionGroupLocalizations')}
+        for loc,n in S_['groupLoc'].items():
+            if loc not in have: req('POST','/v1/subscriptionGroupLocalizations',{'data':{'type':'subscriptionGroupLocalizations','attributes':{'locale':loc,'name':n},'relationships':{'subscriptionGroup':{'data':{'type':'subscriptionGroups','id':GID}}}}})
+        subs=allp(f'/v1/subscriptionGroups/{GID}/subscriptions');sb=[x for x in subs if x['attributes']['productId']==S_['pid']]
+        SID=sb[0]['id'] if sb else req('POST','/v1/subscriptions',{'data':{'type':'subscriptions','attributes':{'name':S_['ref'],'productId':S_['pid'],'subscriptionPeriod':S_['period'],'familySharable':False,'reviewNote':S_['note'],'groupLevel':1},'relationships':{'group':{'data':{'type':'subscriptionGroups','id':GID}}}}})['data']['id']
+        print('abonelik',SID)
+        have={l['attributes']['locale'] for l in allp(f'/v1/subscriptions/{SID}/subscriptionLocalizations')}
+        for loc,(n,d) in S_['loc'].items():
+            if loc not in have: req('POST','/v1/subscriptionLocalizations',{'data':{'type':'subscriptionLocalizations','attributes':{'locale':loc,'name':n,'description':d},'relationships':{'subscription':{'data':{'type':'subscriptions','id':SID}}}}})
+        pr=allp(f'/v1/subscriptions/{SID}/prices',limit=200)
+        if len(pr)<10:
+            pts=allp(f'/v1/subscriptions/{SID}/pricePoints',**{'filter[territory]':'TUR','limit':200});pp=[p for p in pts if p['attributes']['customerPrice']==S_['price']]
+            if not pp: print('!! abonelik fiyat noktasi yok',sorted({p['attributes']['customerPrice'] for p in pts},key=float)[:150]);raise SystemExit(1)
+            eq=allp(f"/v1/subscriptionPricePoints/{pp[0]['id']}/equalizations",**{'limit':200,'include':'territory'})
+            allpp=[(pp[0]['id'],'TUR')]+[(e['id'],e['relationships']['territory']['data']['id']) for e in eq]
+            n=0
+            for ppid,t in allpp:
+                r=req('POST','/v1/subscriptionPrices',{'data':{'type':'subscriptionPrices','attributes':{'startDate':None,'preserveCurrentPrice':False},'relationships':{'subscription':{'data':{'type':'subscriptions','id':SID}},'subscriptionPricePoint':{'data':{'type':'subscriptionPricePoints','id':ppid}},'territory':{'data':{'type':'territories','id':t}}}}},ok=(201,409))
+                n+=1
+            print('  abonelik fiyatlari',n)
+        a=req('GET',f'/v1/subscriptions/{SID}/subscriptionAvailability',ok=(200,404))
+        if not a.get('data'): req('POST','/v1/subscriptionAvailabilities',{'data':{'type':'subscriptionAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{'subscription':{'data':{'type':'subscriptions','id':SID}},'availableTerritories':{'data':terr}}}})
+        s=req('GET',f'/v1/subscriptions/{SID}/appStoreReviewScreenshot',ok=(200,404))
+        if not s.get('data'): upload_asset('/v1/subscriptionAppStoreReviewScreenshots','subscriptionAppStoreReviewScreenshots',{'subscription':{'data':{'type':'subscriptions','id':SID}}},S_['shot'])
+        print('  abonelik durum',get(f'/v1/subscriptions/{SID}')['data']['attributes'].get('state'))
+    except SystemExit: fails.append('abonelik')
+    # ---- uygulama içi etkinlik ----
+    try:
+        E_=U['event'];evs=allp(f'/v1/apps/{AID}/appEvents');e=[x for x in evs if x['attributes']['referenceName']==E_['ref']]
+        if e: EID=e[0]['id']
+        else:
+            sch=[{'territories':[t['id'] for t in terr],'publishStart':E_['publish'],'eventStart':E_['start'],'eventEnd':E_['end']}]
+            EID=req('POST','/v1/appEvents',{'data':{'type':'appEvents','attributes':{'referenceName':E_['ref'],'badge':E_['badge'],'primaryLocale':'tr','priority':'NORMAL','purpose':'APPROPRIATE_FOR_ALL_USERS','purchaseRequirement':'NO_COST_ASSOCIATED','territorySchedules':sch},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})['data']['id']
+        print('etkinlik',EID)
+        locs={l['attributes']['locale']:l['id'] for l in allp(f'/v1/appEvents/{EID}/localizations')}
+        for loc,(n,sd,ld) in E_['loc'].items():
+            if loc not in locs: locs[loc]=req('POST','/v1/appEventLocalizations',{'data':{'type':'appEventLocalizations','attributes':{'locale':loc,'name':n,'shortDescription':sd,'longDescription':ld},'relationships':{'appEvent':{'data':{'type':'appEvents','id':EID}}}}})['data']['id']
+        for loc,lid in locs.items():
+            got={x['attributes'].get('appEventAssetType') for x in allp(f'/v1/appEventLocalizations/{lid}/appEventScreenshots')}
+            for typ,fp in (('EVENT_CARD',E_['card']),('EVENT_DETAILS_PAGE',E_['page'])):
+                if typ not in got: upload_asset('/v1/appEventScreenshots','appEventScreenshots',{'appEventLocalization':{'data':{'type':'appEventLocalizations','id':lid}}},fp,{'appEventAssetType':typ})
+        print('  etkinlik durum',get(f'/v1/appEvents/{EID}')['data']['attributes'].get('eventState'))
+    except SystemExit: fails.append('etkinlik')
+    print('URUN116 BITTI hatalar:',fails)

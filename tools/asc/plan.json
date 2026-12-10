@@ -286,5 +286,739 @@
     "Pechinche e ache falsificações"
    ]
   }
+ },
+ "v116": {
+  "version": "1.16.0",
+  "info": {
+   "tr": [
+    "Bit Pazarı: Antika Simülatörü",
+    "Pazarlık, Dükkan İşletme Oyunu"
+   ],
+   "en-US": [
+    "Bit Pazari: Antique Shop Sim",
+    "Pawn Store Tycoon & Auctions"
+   ],
+   "en-GB": [
+    "Bit Pazari: Pawn Shop Tycoon",
+    "Antique Haggle & Auction Sim"
+   ],
+   "de-DE": [
+    "Bit Pazarı: Antiquitätenladen",
+    "Pfandhaus Simulator: Feilschen"
+   ],
+   "es-MX": [
+    "Bit Pazarı: Anticuario",
+    "Simulador de tienda y regateo"
+   ],
+   "es-ES": [
+    "Bit Pazarı: Anticuario",
+    "Simulador de tienda y regateo"
+   ],
+   "pt-BR": [
+    "Bit Pazarı: Antiquário",
+    "Simulador de loja e pechincha"
+   ]
+  },
+  "keywords": {
+   "tr": "rehinci,mezat,market,tycoon,simulator,tüccar,esnaf,koleksiyon,sahte,eskici,antikacı,ticaret,müze",
+   "en-US": "flea,market,haggle,bargain,dealer,collector,fake,merchant,thrift,appraise,treasure,storage,flip",
+   "en-GB": "dealer,flea,market,bargain,trade,collector,fake,merchant,store,restore,treasure,thrift,simulator",
+   "de-DE": "antiquitäten,flohmarkt,händler,trödel,auktion,sammler,fälschung,laden,spiel,tycoon,schatz,handel",
+   "es-MX": "antigüedades,mercadillo,tianguis,casa de empeño,coleccionista,falso,comercio,subasta,negocio,tesoro",
+   "es-ES": "antigüedades,rastro,mercadillo,casa de empeño,coleccionista,falso,comercio,subasta,negocio,tesoro",
+   "pt-BR": "antiguidades,brechó,feira,penhores,colecionador,falsificação,comércio,leilão,negócio,tesouro,tycoon"
+  },
+  "promo": {
+   "tr": "Yeni: Dedemin Defteri hikâyesi, şebeke dosyası, mevsimler ve Usta zorluk! Sahteyi yakala, takımları tamamla, kendi müzeni inşa et.",
+   "en-US": "New: Grandfather’s Notebook story, a forgery ring to bust, seasons and Master mode! Spot fakes, complete sets and build your own museum.",
+   "de-DE": "Neu: Großvaters Notizbuch, eine Fälscherbande, Jahreszeiten und Meister-Modus! Entlarve Fälschungen, sammle Sets, bau dein Museum.",
+   "es-MX": "Nuevo: la historia del cuaderno del abuelo, una banda de falsificadores, estaciones y modo Maestro. ¡Construye tu propio museo!",
+   "pt-BR": "Novo: a história do caderno do avô, uma quadrilha de falsificadores, estações e modo Mestre. Construa seu próprio museu!",
+   "en-GB": "New: Grandfather’s Notebook story, a forgery ring to bust, seasons and Master mode! Spot fakes, complete sets and build your own museum.",
+   "es-ES": "Nuevo: la historia del cuaderno del abuelo, una banda de falsificadores, estaciones y modo Maestro. ¡Construye tu propio museo!"
+  }
+ },
+ "u116": {
+  "iap": [
+   {
+    "k": "tarih_ind",
+    "pid": "com.ozsstudio.bitpazari.tarih_indirim",
+    "type": "NON_CONSUMABLE",
+    "price": "auto40:tarih",
+    "ref": "Tarih Paketi Indirimli",
+    "loc": {
+     "tr": [
+      "Tarih Paketi (İndirimli)",
+      "Dekor sahiplerine özel fiyatla Tarih Paketi"
+     ],
+     "en-US": [
+      "History Pack (Discounted)",
+      "History Pack at a price for Decor owners"
+     ],
+     "de-DE": [
+      "Geschichtspaket (Rabatt)",
+      "Geschichtspaket zum Sonderpreis"
+     ],
+     "es-MX": [
+      "Paquete Historia (Oferta)",
+      "Paquete Historia a precio especial"
+     ],
+     "pt-BR": [
+      "Pacote História (Desconto)",
+      "Pacote História com preço especial"
+     ],
+     "en-GB": [
+      "History Pack (Discounted)",
+      "History Pack at a price for Decor owners"
+     ],
+     "es-ES": [
+      "Paquete Historia (Oferta)",
+      "Paquete Historia a precio especial"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_116.jpg"
+   },
+   {
+    "k": "dekor_ind",
+    "pid": "com.ozsstudio.bitpazari.dekor_indirim",
+    "type": "NON_CONSUMABLE",
+    "price": "auto40:dekor",
+    "ref": "Dekor Paketi Indirimli",
+    "loc": {
+     "tr": [
+      "Dekor Paketi (İndirimli)",
+      "Tarih sahiplerine özel fiyatla Dekor Paketi"
+     ],
+     "en-US": [
+      "Decor Pack (Discounted)",
+      "Decor Pack at a price for History owners"
+     ],
+     "de-DE": [
+      "Deko-Paket (Rabatt)",
+      "Deko-Paket zum Sonderpreis"
+     ],
+     "es-MX": [
+      "Paquete Decoración (Oferta)",
+      "Paquete Decoración a precio especial"
+     ],
+     "pt-BR": [
+      "Pacote Decoração (Desconto)",
+      "Pacote Decoração com preço especial"
+     ],
+     "en-GB": [
+      "Decor Pack (Discounted)",
+      "Decor Pack at a price for History owners"
+     ],
+     "es-ES": [
+      "Paquete Decoración (Oferta)",
+      "Paquete Decoración a precio especial"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_116.jpg"
+   },
+   {
+    "k": "hosgeldin",
+    "pid": "com.ozsstudio.bitpazari.premium_hosgeldin",
+    "type": "NON_CONSUMABLE",
+    "price": "199.99",
+    "ref": "Premium Hosgeldin",
+    "loc": {
+     "tr": [
+      "Premium (Hoş Geldin)",
+      "Yeni oyunculara 48 saat %20 indirimli Premium"
+     ],
+     "en-US": [
+      "Premium (Welcome)",
+      "Premium 20% off for new players for 48h"
+     ],
+     "de-DE": [
+      "Premium (Willkommen)",
+      "Premium 20 % günstiger für neue Spieler"
+     ],
+     "es-MX": [
+      "Premium (Bienvenida)",
+      "Premium con 20 % para nuevos jugadores"
+     ],
+     "pt-BR": [
+      "Premium (Boas-vindas)",
+      "Premium 20% off para novos jogadores"
+     ],
+     "en-GB": [
+      "Premium (Welcome)",
+      "Premium 20% off for new players for 48h"
+     ],
+     "es-ES": [
+      "Premium (Bienvenida)",
+      "Premium con 20 % para nuevos jugadores"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_116.jpg"
+   },
+   {
+    "k": "kurtar",
+    "pid": "com.ozsstudio.bitpazari.kurtarma",
+    "type": "CONSUMABLE",
+    "price": "49.99",
+    "ref": "Kurtarma Paketi",
+    "loc": {
+     "tr": [
+      "Kurtarma Paketi",
+      "Kasan boşaldığında hemen sermaye"
+     ],
+     "en-US": [
+      "Rescue Pack",
+      "Instant capital when your till runs dry"
+     ],
+     "de-DE": [
+      "Rettungspaket",
+      "Sofort Kapital bei leerer Kasse"
+     ],
+     "es-MX": [
+      "Paquete de rescate",
+      "Capital al instante si la caja se vacía"
+     ],
+     "pt-BR": [
+      "Pacote de resgate",
+      "Capital na hora quando o caixa zera"
+     ],
+     "en-GB": [
+      "Rescue Pack",
+      "Instant capital when your till runs dry"
+     ],
+     "es-ES": [
+      "Paquete de rescate",
+      "Capital al instante si la caja se vacía"
+     ]
+    },
+    "note": "Tüketilebilir (consumable). Mağaza ekranındaki kartından satın alınır, tekrar tekrar alınabilir. Oyun içi para ya da eşya verir; gerçek paraya çevrilemez.",
+    "shot": "review_116.jpg"
+   },
+   {
+    "k": "kasa",
+    "pid": "com.ozsstudio.bitpazari.koleksiyoncu_kasasi",
+    "type": "CONSUMABLE",
+    "price": "59.99",
+    "ref": "Koleksiyoncu Kasasi",
+    "loc": {
+     "tr": [
+      "Koleksiyoncu Kasası",
+      "Serinden eksik bir parça, garantili orijinal"
+     ],
+     "en-US": [
+      "Collector’s Chest",
+      "A missing series piece, guaranteed genuine"
+     ],
+     "de-DE": [
+      "Sammlertruhe",
+      "Ein fehlendes Serienstück, garantiert echt"
+     ],
+     "es-MX": [
+      "Cofre del coleccionista",
+      "Una pieza que falta, auténtica garantizada"
+     ],
+     "pt-BR": [
+      "Baú do colecionador",
+      "Uma peça que falta, original garantida"
+     ],
+     "en-GB": [
+      "Collector’s Chest",
+      "A missing series piece, guaranteed genuine"
+     ],
+     "es-ES": [
+      "Cofre del coleccionista",
+      "Una pieza que falta, auténtica garantizada"
+     ]
+    },
+    "note": "Tüketilebilir (consumable). Mağaza ekranındaki kartından satın alınır, tekrar tekrar alınabilir. Oyun içi para ya da eşya verir; gerçek paraya çevrilemez.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "mezat",
+    "pid": "com.ozsstudio.bitpazari.mezat_bileti",
+    "type": "CONSUMABLE",
+    "price": "39.99",
+    "ref": "Mezat Bileti",
+    "loc": {
+     "tr": [
+      "Mezat Bileti",
+      "Kapalı Salon’da nadir, orijinal bir parça"
+     ],
+     "en-US": [
+      "Auction Ticket",
+      "A rare genuine piece in the Private Salon"
+     ],
+     "de-DE": [
+      "Auktionsticket",
+      "Seltenes echtes Stück im Privatsalon"
+     ],
+     "es-MX": [
+      "Entrada de subasta",
+      "Pieza rara auténtica en el Salón Privado"
+     ],
+     "pt-BR": [
+      "Ingresso de leilão",
+      "Peça rara original no Salão Privado"
+     ],
+     "en-GB": [
+      "Auction Ticket",
+      "A rare genuine piece in the Private Salon"
+     ],
+     "es-ES": [
+      "Entrada de subasta",
+      "Pieza rara auténtica en el Salón Privado"
+     ]
+    },
+    "note": "Tüketilebilir (consumable). Mağaza ekranındaki kartından satın alınır, tekrar tekrar alınabilir. Oyun içi para ya da eşya verir; gerçek paraya çevrilemez.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "lupa",
+    "pid": "com.ozsstudio.bitpazari.usta_lupa",
+    "type": "NON_CONSUMABLE",
+    "price": "99.99",
+    "ref": "Usta Lupa",
+    "loc": {
+     "tr": [
+      "Usta Lupa",
+      "İncelemede sahteyi neredeyse hiç kaçırma"
+     ],
+     "en-US": [
+      "Master Loupe",
+      "Almost never miss a fake when inspecting"
+     ],
+     "de-DE": [
+      "Meisterlupe",
+      "Fast keine Fälschung entgeht dir mehr"
+     ],
+     "es-MX": [
+      "Lupa de maestro",
+      "Casi nunca se te escapa una falsificación"
+     ],
+     "pt-BR": [
+      "Lupa de mestre",
+      "Quase nunca deixe passar uma falsificação"
+     ],
+     "en-GB": [
+      "Master Loupe",
+      "Almost never miss a fake when inspecting"
+     ],
+     "es-ES": [
+      "Lupa de maestro",
+      "Casi nunca se te escapa una falsificación"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "raf",
+    "pid": "com.ozsstudio.bitpazari.dukkan_genisletme",
+    "type": "NON_CONSUMABLE",
+    "price": "79.99",
+    "ref": "Dukkan Genisletme",
+    "loc": {
+     "tr": [
+      "Dükkân Genişletme",
+      "Kalıcı olarak +4 raf"
+     ],
+     "en-US": [
+      "Shop Extension",
+      "+4 shelves, permanently"
+     ],
+     "de-DE": [
+      "Ladenerweiterung",
+      "Dauerhaft +4 Regale"
+     ],
+     "es-MX": [
+      "Ampliación de la tienda",
+      "+4 estantes para siempre"
+     ],
+     "pt-BR": [
+      "Ampliação da loja",
+      "+4 prateleiras para sempre"
+     ],
+     "en-GB": [
+      "Shop Extension",
+      "+4 shelves, permanently"
+     ],
+     "es-ES": [
+      "Ampliación de la tienda",
+      "+4 estantes para siempre"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "depo",
+    "pid": "com.ozsstudio.bitpazari.arka_oda_deposu",
+    "type": "NON_CONSUMABLE",
+    "price": "119.99",
+    "ref": "Arka Oda Deposu",
+    "loc": {
+     "tr": [
+      "Arka Oda Deposu",
+      "Kalıcı olarak +8 raf kapasitesi"
+     ],
+     "en-US": [
+      "Back Room Storage",
+      "+8 shelf capacity, permanently"
+     ],
+     "de-DE": [
+      "Lager im Hinterzimmer",
+      "Dauerhaft +8 Regalplätze"
+     ],
+     "es-MX": [
+      "Almacén de la trastienda",
+      "+8 de capacidad para siempre"
+     ],
+     "pt-BR": [
+      "Depósito dos fundos",
+      "+8 de capacidade para sempre"
+     ],
+     "en-GB": [
+      "Back Room Storage",
+      "+8 shelf capacity, permanently"
+     ],
+     "es-ES": [
+      "Almacén de la trastienda",
+      "+8 de capacidad para siempre"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "semt",
+    "pid": "com.ozsstudio.bitpazari.semt_anahtari",
+    "type": "NON_CONSUMABLE",
+    "price": "79.99",
+    "ref": "Semt Anahtari",
+    "loc": {
+     "tr": [
+      "Semt Anahtarı",
+      "Semt ve şehirlerde itibar şartı kalkar"
+     ],
+     "en-US": [
+      "District Key",
+      "No reputation needed for districts, cities"
+     ],
+     "de-DE": [
+      "Viertelschlüssel",
+      "Keine Ansehensgrenze für Viertel, Städte"
+     ],
+     "es-MX": [
+      "Llave de barrios",
+      "Sin reputación para barrios y ciudades"
+     ],
+     "pt-BR": [
+      "Chave dos bairros",
+      "Sem reputação para bairros e cidades"
+     ],
+     "en-GB": [
+      "District Key",
+      "No reputation needed for districts, cities"
+     ],
+     "es-ES": [
+      "Llave de barrios",
+      "Sin reputación para barrios y ciudades"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "tema",
+    "pid": "com.ozsstudio.bitpazari.tema_paketi",
+    "type": "NON_CONSUMABLE",
+    "price": "59.99",
+    "ref": "Tema Paketi",
+    "loc": {
+     "tr": [
+      "Tema Paketi",
+      "3 dükkân teması ve yeni renkler"
+     ],
+     "en-US": [
+      "Theme Pack",
+      "3 shop themes and new colours"
+     ],
+     "de-DE": [
+      "Themenpaket",
+      "3 Ladenthemen und neue Farben"
+     ],
+     "es-MX": [
+      "Paquete de temas",
+      "3 temas de tienda y nuevos colores"
+     ],
+     "pt-BR": [
+      "Pacote de temas",
+      "3 temas de loja e novas cores"
+     ],
+     "en-GB": [
+      "Theme Pack",
+      "3 shop themes and new colours"
+     ],
+     "es-ES": [
+      "Paquete de temas",
+      "3 temas de tienda y nuevos colores"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "nostalji",
+    "pid": "com.ozsstudio.bitpazari.nostalji_80",
+    "type": "NON_CONSUMABLE",
+    "price": "49.99",
+    "ref": "Nostalji 80",
+    "loc": {
+     "tr": [
+      "80’ler Nostalji Paketi",
+      "7 yeni parça ve Atari Kuşağı serisi"
+     ],
+     "en-US": [
+      "’80s Nostalgia Pack",
+      "7 new pieces and the Atari Generation set"
+     ],
+     "de-DE": [
+      "80er-Nostalgiepaket",
+      "7 neue Stücke und eine Atari-Serie"
+     ],
+     "es-MX": [
+      "Paquete nostalgia 80",
+      "7 piezas nuevas y la serie Generación Atari"
+     ],
+     "pt-BR": [
+      "Pacote nostalgia anos 80",
+      "7 peças novas e a série Geração Atari"
+     ],
+     "en-GB": [
+      "’80s Nostalgia Pack",
+      "7 new pieces and the Atari Generation set"
+     ],
+     "es-ES": [
+      "Paquete nostalgia 80",
+      "7 piezas nuevas y la serie Generación Atari"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "hatira",
+    "pid": "com.ozsstudio.bitpazari.savas_hatiralari",
+    "type": "NON_CONSUMABLE",
+    "price": "49.99",
+    "ref": "Savas Hatiralari",
+    "loc": {
+     "tr": [
+      "Savaş Hatıraları Paketi",
+      "7 yeni parça ve Cephe Hatıraları serisi"
+     ],
+     "en-US": [
+      "War Memorabilia Pack",
+      "7 new pieces and a front line set"
+     ],
+     "de-DE": [
+      "Kriegserinnerungs-Paket",
+      "7 neue Stücke und eine Front-Serie"
+     ],
+     "es-MX": [
+      "Recuerdos de guerra",
+      "7 piezas nuevas y la serie del frente"
+     ],
+     "pt-BR": [
+      "Memórias de guerra",
+      "7 peças novas e a série do front"
+     ],
+     "en-GB": [
+      "War Memorabilia Pack",
+      "7 new pieces and a front line set"
+     ],
+     "es-ES": [
+      "Recuerdos de guerra",
+      "7 piezas nuevas y la serie del frente"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "anadolu",
+    "pid": "com.ozsstudio.bitpazari.anadolu_turu",
+    "type": "NON_CONSUMABLE",
+    "price": "69.99",
+    "ref": "Anadolu Turu",
+    "loc": {
+     "tr": [
+      "Anadolu Turu Paketi",
+      "Kervan yoluna 4 yeni şehir"
+     ],
+     "en-US": [
+      "Anatolian Tour Pack",
+      "4 new cities on the caravan road"
+     ],
+     "de-DE": [
+      "Anatolien-Reise-Paket",
+      "4 neue Städte an der Karawanenstraße"
+     ],
+     "es-MX": [
+      "Paquete gira por Anatolia",
+      "4 ciudades nuevas en la ruta"
+     ],
+     "pt-BR": [
+      "Pacote turnê pela Anatólia",
+      "4 cidades novas na rota"
+     ],
+     "en-GB": [
+      "Anatolian Tour Pack",
+      "4 new cities on the caravan road"
+     ],
+     "es-ES": [
+      "Paquete gira por Anatolia",
+      "4 ciudades nuevas en la ruta"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   },
+   {
+    "k": "araclar",
+    "pid": "com.ozsstudio.bitpazari.usta_araclari",
+    "type": "NON_CONSUMABLE",
+    "price": "69.99",
+    "ref": "Usta Araclari",
+    "loc": {
+     "tr": [
+      "Usta Araçları",
+      "Fiyat danışmanı, toplu rapor, kâr grafiği"
+     ],
+     "en-US": [
+      "Master’s Tools",
+      "Price advisor, bulk appraisal, profit chart"
+     ],
+     "de-DE": [
+      "Meisterwerkzeuge",
+      "Preisberater, Sammelgutachten, Gewinne"
+     ],
+     "es-MX": [
+      "Herramientas de maestro",
+      "Asesor de precios, tasación, ganancias"
+     ],
+     "pt-BR": [
+      "Ferramentas de mestre",
+      "Consultor de preços, laudo, lucro"
+     ],
+     "en-GB": [
+      "Master’s Tools",
+      "Price advisor, bulk appraisal, profit chart"
+     ],
+     "es-ES": [
+      "Herramientas de maestro",
+      "Asesor de precios, tasación, ganancias"
+     ]
+    },
+    "note": "Tüketilemez (non-consumable), tek seferlik. Mağaza ekranındaki kartından satın alınır ve kalıcı olarak açılır. Premium sahiplerine zaten dahildir. Satın Alımları Geri Yükle ile geri yüklenir.",
+    "shot": "review_y6.jpg"
+   }
+  ],
+  "sub": {
+   "group": "Esnaf Kulubu",
+   "groupLoc": {
+    "tr": "Esnaf Kulübü",
+    "en-US": "Merchants’ Club",
+    "en-GB": "Merchants’ Club",
+    "de-DE": "Händlerklub",
+    "es-MX": "Club de Comerciantes",
+    "es-ES": "Club de Comerciantes",
+    "pt-BR": "Clube dos Comerciantes"
+   },
+   "pid": "com.ozsstudio.bitpazari.kulup_aylik",
+   "ref": "Esnaf Kulubu Aylik",
+   "price": "79.99",
+   "period": "ONE_MONTH",
+   "loc": {
+    "tr": [
+     "Esnaf Kulübü",
+     "Günlük sandık, ücretsiz uzman, reklamsız"
+    ],
+    "en-US": [
+     "Merchants’ Club",
+     "Daily chest, free appraisal, no ads"
+    ],
+    "en-GB": [
+     "Merchants’ Club",
+     "Daily chest, free appraisal, no ads"
+    ],
+    "de-DE": [
+     "Händlerklub",
+     "Tägliche Truhe, Gutachten, keine Werbung"
+    ],
+    "es-MX": [
+     "Club de Comerciantes",
+     "Cofre diario, tasación gratis, sin anuncios"
+    ],
+    "es-ES": [
+     "Club de Comerciantes",
+     "Cofre diario, tasación gratis, sin anuncios"
+    ],
+    "pt-BR": [
+     "Clube dos Comerciantes",
+     "Baú diário, laudo grátis, sem anúncios"
+    ]
+   },
+   "note": "Otomatik yenilenen aylık abonelik. Mağaza ekranında “Esnaf Kulübü” kartından alınır. Her gün oyun içi sermaye sandığı, günde bir ücretsiz uzman raporu, Sezon Kartı Altın Yol, her ay bir nadir parça ve geçiş reklamı yok. Kartın altında otomatik yenileme metni, Kullanım Koşulları (Apple standart EULA) ve Gizlilik bağlantıları var.",
+   "shot": "review_kulup.jpg"
+  },
+  "event": {
+   "ref": "Yilbasi Bit Pazari 2026",
+   "start": "2026-12-20T07:00:00Z",
+   "end": "2027-01-06T20:00:00Z",
+   "publish": "2026-12-13T07:00:00Z",
+   "badge": "SPECIAL_EVENT",
+   "loc": {
+    "tr": [
+     "Yılbaşı Bit Pazarı",
+     "Kar küresi, cam süs ve Yılbaşı fırsatı",
+     "Çarşıya yılbaşı geldi: kar küreleri, el boyaması cam süsler, eski piyango biletleri ve Premium’da Yılbaşı indirimi."
+    ],
+    "en-US": [
+     "New Year Flea Market",
+     "Snow globes, glass ornaments, a holiday deal",
+     "New Year comes to the bazaar: snow globes, hand-painted ornaments, vintage lottery tickets and a Premium holiday deal."
+    ],
+    "en-GB": [
+     "New Year Flea Market",
+     "Snow globes, glass ornaments, a holiday deal",
+     "New Year comes to the bazaar: snow globes, hand-painted ornaments, vintage lottery tickets and a Premium holiday deal."
+    ],
+    "de-DE": [
+     "Neujahrs-Flohmarkt",
+     "Schneekugeln, Glasschmuck und ein Angebot",
+     "Neujahr im Basar: Schneekugeln, handbemalter Glasschmuck, alte Lotterielose und ein Premium-Festtagsangebot."
+    ],
+    "es-MX": [
+     "Mercadillo de Año Nuevo",
+     "Bolas de nieve, adornos y una oferta",
+     "Llega el Año Nuevo: bolas de nieve, adornos de vidrio pintados a mano, billetes de lotería antiguos y oferta Premium."
+    ],
+    "es-ES": [
+     "Mercadillo de Año Nuevo",
+     "Bolas de nieve, adornos y una oferta",
+     "Llega el Año Nuevo: bolas de nieve, adornos de vidrio pintados a mano, billetes de lotería antiguos y oferta Premium."
+    ],
+    "pt-BR": [
+     "Feira de Ano-Novo",
+     "Globos de neve, enfeites e uma oferta",
+     "O Ano-Novo chegou à feira: globos de neve, enfeites pintados à mão, bilhetes antigos de loteria e oferta Premium."
+    ]
+   },
+   "card": "event_card.jpg",
+   "page": "event_page.jpg"
+  }
  }
 }
