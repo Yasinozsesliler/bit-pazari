@@ -23,6 +23,9 @@ for w in (600,800):
 open(f"{W}/fonts/fonts.css","w").write("\n".join(css))
 if miss: raise SystemExit("eksik font: "+str(miss))
 shutil.copy("node_modules/three/build/three.min.js",f"{W}/lib/three.min.js")
+# ---- elle çizilmiş müşteri ve eşya görselleri ----
+for _d in ("cust","esya"):
+  if os.path.isdir("src/"+_d): shutil.copytree("src/"+_d,f"{W}/{_d}")
 # ---- native köprü ----
 subprocess.check_call(["npx","esbuild","src/native.js","--bundle","--minify","--format=iife","--target=chrome90",f"--outfile={W}/native.js"])
 # ---- oyun HTML ----
