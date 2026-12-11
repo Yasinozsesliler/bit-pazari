@@ -21,3 +21,15 @@ AdMob iOS uygulama: ca-app-pub-6387108639379747~9117814750
 - AdMob'da uygulama App Store'a bağlandı (6829169123); app-ads.txt doğrulaması bekleniyor.
 
 app-ads.txt (yasinozsesliler.github.io): google + vungle + unity satırları.
+
+# Android (1.16.1'den itibaren)
+
+AdMob Android uygulama: ca-app-pub-6387108639379747~4479780293 ("Bit Pazarı: Antika Simülatörü", Android)
+- Ödüllü birim "Bit Pazari Android Odullu": /7334329293
+- Geçiş birimi "Bit Pazari Android Gecis": /1431265926
+
+Unity Ads, AdMob aracılığıyla gelir: uygulamada `com.unity3d.ads:unity-ads:4.21.0` + `com.google.ads.mediation:unity:4.21.0.0`.
+Kalan panel işleri (kod gerektirmez):
+- Unity panelinde Android placement'ları: BP_Rewarded_Android, BP_Interstitial_Android
+- AdMob › Uyumlulaştırma: "Bit Pazari Android Odullu" ve "Bit Pazari Android Gecis" grupları (AdMob Network + Unity Ads teklif verme)
+- Uygulama Play'de herkese açılınca AdMob'da mağazaya bağla (Uygulama ayarları › Mağaza ekle)
