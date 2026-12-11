@@ -1,6 +1,6 @@
 Dededen kalma küçük bir antika dükkânı, kasada bir avuç para ve İstanbul'un en renkli bit pazarı… Ucuza al, pahalıya sat, pazarlıkta ustalaş. Ama dikkat: her parlayan altın değil!
 
-Bit Pazarı, İstanbul'da geçen hikâyeli bir antika al-sat ve dükkân işletme simülasyonu. İkinci el eşya topla, rehinci masasında borç ver, mezatta kapış, sahteyi yakala ve İstanbul'un en büyük antikacısı ol.
+Bit Pazarı, İstanbul'da geçen hikâyeli bir antika al-sat, rehinci ve dükkân işletme simülasyonu. İkinci el eşya topla, rehinci masasında borç ver, mezatta kapış, sahteyi yakala ve İstanbul'un en büyük antikacısı ol.
 
 🤝 GERÇEK PAZARLIK
 Her müşterinin bir huyu var. Kurnaz Cevdet Dayı fiyatı şişirir, emekli öğretmen pazarlıktan hoşlanmaz, koleksiyoncu sahteyi bir bakışta anlar. Teklifini ver, çay ikram et, kusuru göster ya da takas öner. Fazla sıkıştırırsan müşteri kapıyı çarpıp gider.
@@ -23,14 +23,17 @@ Sıkışan mahalleliye eşyası karşılığında borç ver. Ya faizini al ya da
 📦 E-MEZAT VE KARGO
 Akşamları e-Mezat'ta canlı açık artırmalara katıl, kendi ürünlerini müzayedeye çıkar. Satılan ürünü kendi elinle paketle, kargoya ver.
 
-🗺️ İSTANBUL'DA BÜYÜ
-Mahalle bit pazarından başla; Kadıköy, Kapalıçarşı, Galata ve Nişantaşı'nda dükkân aç. Anadolu Turu'yla Konya, Gaziantep, Safranbolu ve Kars'a kervan düzenle. Her semtin müşterisi, malı ve kirası farklı.
+🗺️ İSTANBUL'DA 9 SEMT, ANADOLU'YA KERVAN
+Mahalle bit pazarından Karaköy Limanı'na kadar 9 semtte dükkân aç. Her sabah yeni ilanlar: konak boşaltmaları, sahaf mezatları, batık buluntuları. Kervanla Anadolu'ya çık, yöre malını ucuza al, İstanbul'da kârla sat. Vapurda karşıya geçerken yolculardan fırsat kap.
 
-📖 HİKÂYE VE MEVSİMLER
-Hikâye kampanyasında şebekenin izini sür, müzeni kur, uzmanlık sınavlarına gir. Mevsimler değişir, pazar da değişir.
+📖 DEDENİN DEFTERİ
+10 bölümlük hikâyede dedenin cep saatinin sırrını çöz. Şebeke dosyasında ipuçlarını topla, sahtecileri yakala. Mevsimler, hava durumu ve Rahat / Normal / Usta zorluk seçenekleri.
 
-🏺 200'DEN FAZLA ANTİKA
-Çini vazolar, cep saatleri, gramofonlar, plaklar, Osmanlı sikkeleri, imzalı formalar, futbolcu kartları, 80'ler ve 90'lar nostaljisi… Her birinin kendi 3B modeli ve hikâyesi var. Koleksiyon serilerini tamamla.
+🏺 350'DEN FAZLA ANTİKA
+43 koleksiyon setinde çini vazolar, cep saatleri, sekstantlar, dalgıç başlıkları, gramofonlar, Osmanlı sikkeleri, imzalı formalar, 80'ler nostaljisi, savaş hatıraları… Hepsi 3 boyutlu, her birinin kendi hikâyesi var. Bit Pazarı Müzesi'ni kur, eksperlik lisans sınavlarına gir, sigortalan.
+
+🎓 14 ALANDA USTALAŞ
+Saat, mücevher, Osmanlı ve para, sanat ve zanaat… Bir alanda alıp sattıkça Acemi'den Efsane'ye yüksel, her seviyede daha iyi fiyat al. Haftalık Kayıp Eser görevlerini kaçırma.
 
 🔧 ONAR, DEĞERİNİ ARTIR
 Kırık vazoyu yapıştır, paslı saati temizle. İyi onarılan parça çok daha pahalıya satılır.
