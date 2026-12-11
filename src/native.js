@@ -171,10 +171,17 @@ N.iap = {
     if (!N.iapOn) return "error";
     try {
       const opt = { productIdentifier: id, productType: isSub(id) ? SUBS : INAPP, quantity: 1 };
-      if (!isIOS) { if (isSub(id)) opt.planIdentifier = SUB_PLAN; else if (isCons(id)) opt.isConsumable = true; }
+      if (!isIOS && isSub(id)) opt.planIdentifier = SUB_PLAN;
       const t = await NativePurchases.purchaseProduct(opt);
       if (isPend(t)) return "pending";
-      if (okTx(t)) rcRecord(id);
+      if (okTx(t)) {
+        const rc = rcRecord(id);
+        /* Android tüketilebilir: önce RevenueCat görsün, sonra tüketilsin (tekrar alınabilsin) */
+        if (!isIOS && isCons(id) && t.purchaseToken) {
+          await Promise.race([rc, new Promise((r) => setTimeout(r, 4000))]).catch(() => {});
+          NativePurchases.consumePurchase({ purchaseToken: t.purchaseToken }).catch(() => {});
+        }
+      }
       return okTx(t) ? "ok" : "error";
     } catch (e) {
       const m = String((e && (e.message || e.code)) || e).toLowerCase();
@@ -190,14 +197,13 @@ N.iap = {
   },
 };
 /* RevenueCat: yalnızca gözlemci (satın almayı oyun yapar, RevenueCat kaydeder ve raporlar) */
-const RC_KEY = "appl_JYRJqxyxHKPvuKcahmHlMCqnJfs"; /* herkese açık SDK anahtarı */
+const RC_KEY = isIOS ? "appl_JYRJqxyxHKPvuKcahmHlMCqnJfs" : "goog_LWNnpHwyGroRqnxSwgXYbtcHNjl"; /* herkese açık SDK anahtarları */
 let rcReady = null;
 function rcInit() {
-  if (!isIOS) return Promise.resolve(false); /* RevenueCat şimdilik yalnızca iOS (Android anahtarı eklenince açılır) */
   if (rcReady) return rcReady;
   rcReady = Purchases.configure({
     apiKey: RC_KEY,
-    purchasesAreCompletedBy: { type: PURCHASES_ARE_COMPLETED_BY_TYPE.MY_APP, storeKitVersion: STOREKIT_VERSION.STOREKIT_2 },
+    purchasesAreCompletedBy: isIOS ? { type: PURCHASES_ARE_COMPLETED_BY_TYPE.MY_APP, storeKitVersion: STOREKIT_VERSION.STOREKIT_2 } : { type: PURCHASES_ARE_COMPLETED_BY_TYPE.MY_APP },
   }).then(() => {
     /* önceki sürümlerde satın alanları bir kez RevenueCat'e aktar */
     let done = false; try { done = localStorage.getItem("bitpazari.rcsync") === "1"; } catch (e) {}
@@ -207,7 +213,8 @@ function rcInit() {
   return rcReady;
 }
 function rcRecord(id) {
-  try { rcInit().then((ok) => { if (ok) Purchases.recordPurchase({ productID: id }).catch(() => {}); }); } catch (e) {}
+  /* iOS: StoreKit 2 işlemi kaydedilir · Android: Google Play satın almaları RevenueCat'e eşitlenir */
+  try { return rcInit().then((ok) => { if (!ok) return; return isIOS ? Purchases.recordPurchase({ productID: id }).catch(() => {}) : Purchases.syncPurchases().catch(() => {}); }); } catch (e) { return Promise.resolve(); }
 }
 if (N.iapOn) {
   try { rcInit(); } catch (e) {}
@@ -215,9 +222,10 @@ if (N.iapOn) {
   NativePurchases.addListener("transactionUpdated", (t) => {
     if (isPend(t)) return;
     try { window.BP_IAP_UPDATE && window.BP_IAP_UPDATE(t.productIdentifier, okTx(t)); } catch (e) {}
-    if (okTx(t)) rcRecord(t.productIdentifier);
-    /* Android: sonradan onaylanan tüketilebilir ürün tekrar alınabilsin diye tüketilir */
-    if (!isIOS && okTx(t) && isCons(t.productIdentifier) && t.purchaseToken) NativePurchases.consumePurchase({ purchaseToken: t.purchaseToken }).catch(() => {});
+    if (!okTx(t)) return;
+    const rc = rcRecord(t.productIdentifier);
+    /* Android: sonradan onaylanan tüketilebilir ürün, RevenueCat gördükten sonra tüketilir */
+    if (!isIOS && isCons(t.productIdentifier) && t.purchaseToken) Promise.race([rc, new Promise((r) => setTimeout(r, 4000))]).catch(() => {}).then(() => NativePurchases.consumePurchase({ purchaseToken: t.purchaseToken }).catch(() => {}));
   }).catch(() => {});
 }
 
