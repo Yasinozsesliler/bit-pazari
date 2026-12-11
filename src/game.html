@@ -2222,6 +2222,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:214748
 .dz-tools{display:flex!important;gap:6px!important;padding:2px 0 0!important;background:none!important;box-shadow:none!important}
 .dz-tools .ob{flex:1 1 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 18px),linear-gradient(180deg,#90603a,#6a4222 70%,#4f2f16);border:1.5px solid #c9973f;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,225,170,.3),0 3px 0 #2c1a0c;padding:5px 0 6px}
 .dz-tools .ob svg{margin-top:0;width:40px;height:30px}
+
+/* 1.17 önizleme: harita ahşap çerçeve */
+.mapv{background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 30px),linear-gradient(180deg,#3d2716,#24170c)!important}
+.mapv .mtabs button.on{background:linear-gradient(180deg,#e7bd5c,#cf9c3e)!important;color:#2a1a0c!important}
+.mapv .mbox{box-shadow:0 0 0 3px #a87a2e,0 0 0 6px #2c1b0e,0 14px 30px rgba(0,0,0,.5)!important}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -4628,29 +4633,54 @@ function locMorning(){const out=[];S.locs=S.locs||['bit'];if(S.nextLoc){S.loc=S.
 const plaque=()=>{const L=curLoc();return `<div class="plaque" data-act="mah:sokak"><small>${L.dist}</small><b>${L.street}</b></div>`};
 /* map view */
 let MAPSEL=null;
-function mapSvg(){const boats=[0,1,2].map(i=>`<g class="boat b${i}"><path d="M-9 0 h18 l-3 4 h-12z" fill="#f3ead6"/><rect x="-4" y="-5" width="8" height="5" fill="#c8372d"/><rect x="-1" y="-9" width="2" height="4" fill="#2b1a0f"/></g>`).join('');
-  return `<svg class="mapsvg" viewBox="0 0 400 520" aria-hidden="true"><defs>
-   <pattern id="mpaper" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#efe1bf"/><path d="M0 40 L40 0" stroke="#e3d2a8" stroke-width="1"/></pattern>
-   <linearGradient id="msea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb6c9"/><stop offset="1" stop-color="#4f8aa3"/></linearGradient>
-   <filter id="mrough"><feTurbulence baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
-   <rect width="400" height="520" fill="url(#msea)"/>
-   <g filter="url(#mrough)">
-    <path d="M0 0 H262 C252 60 270 110 250 160 C236 200 262 240 246 286 C238 306 230 318 214 322 C190 320 170 300 140 306 C120 312 100 328 96 360 L80 520 H0Z" fill="url(#mpaper)" stroke="#8a6a3a" stroke-width="2"/>
-    <path d="M0 330 C40 320 80 300 120 300 C150 298 175 312 205 318 C222 322 236 330 226 342 C210 356 160 350 120 372 C90 390 92 450 70 520 H0Z" fill="url(#mpaper)" stroke="#8a6a3a" stroke-width="2"/>
-    <path d="M400 0 H300 C290 60 300 120 292 170 C286 220 300 260 296 300 C292 330 278 352 290 380 C306 420 330 450 360 470 C380 482 392 500 400 520Z" fill="url(#mpaper)" stroke="#8a6a3a" stroke-width="2"/></g>
-   <path d="M0 316 C60 300 110 286 150 290 C180 294 205 306 230 312" fill="none" stroke="#5f97ad" stroke-width="10" opacity=".55"/>
-   <text x="44" y="300" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="10" fill="#2f5f73" letter-spacing="2" transform="rotate(-8 44 300)">HALİÇ</text>
-   <text x="276" y="226" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="10" fill="#e6f3f7" letter-spacing="3" transform="rotate(82 276 226)">İSTANBUL BOĞAZI</text>
-   <text x="148" y="470" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="11" fill="#e6f3f7" letter-spacing="3">MARMARA</text>
-   <text x="40" y="70" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="13" fill="#8a6a3a" letter-spacing="4" opacity=".7">AVRUPA</text>
-   <text x="318" y="70" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="13" fill="#8a6a3a" letter-spacing="4" opacity=".7">ASYA</text>
-   <g stroke="#8a6a3a" stroke-width="1.6" fill="none" opacity=".7"><path d="M255 118 L298 118"/><path d="M255 118 l4 -8 M298 118 l-4 -8 M262 118 v-6 M276 118 v-8 M290 118 v-6"/></g>
-   <g transform="translate(222 286)"><rect x="-5" y="-26" width="10" height="26" fill="#a8743f"/><path d="M-7 -26 L0 -40 L7 -26Z" fill="#6b3f22"/><rect x="-6" y="-20" width="12" height="2" fill="#6b3f22"/></g>
-   <g transform="translate(98 372)" fill="#a8743f"><path d="M-16 0 v-10 a16 13 0 0 1 32 0 v10z"/><rect x="-22" y="-26" width="3" height="26"/><rect x="19" y="-26" width="3" height="26"/><path d="M-23 -26 l2.5 -8 2.5 8z M18 -26 l2.5 -8 2.5 8z"/></g>
-   <g transform="translate(276 352)"><rect x="-3" y="-14" width="6" height="12" fill="#f3ead6"/><path d="M-4 -14 l4 -7 4 7z" fill="#c8372d"/><ellipse cx="0" cy="-1" rx="7" ry="2.5" fill="#d9c79a"/></g>
-   <g transform="translate(350 160)" opacity=".6"><circle r="16" fill="#9ab88a"/><circle cx="12" cy="8" r="12" fill="#8aa87a"/></g>
+function mapSvg(){const boats=[0,1,2].map(i=>`<g class="boat b${i}"><path d="M-11 0 h22 l-4 5 h-14z" fill="#3a2414"/><path d="M-9 -1 h18 v-3 h-18z" fill="#efe2c2"/><rect x="-2" y="-11" width="3" height="7" fill="#b3372b"/><path d="M0 -12 c4 -3 9 -2 12 -6" stroke="#d8cdb4" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/></g>`).join('');
+  const L1='M0 0 H262 C252 60 270 110 250 160 C236 200 262 240 246 286 C238 306 230 318 214 322 C190 320 170 300 140 306 C120 312 100 328 96 360 L80 520 H0Z',
+    L2='M0 330 C40 320 80 300 120 300 C150 298 175 312 205 318 C222 322 236 330 226 342 C210 356 160 350 120 372 C90 390 92 450 70 520 H0Z',
+    L3='M400 0 H300 C290 60 300 120 292 170 C286 220 300 260 296 300 C292 330 278 352 290 380 C306 420 330 450 360 470 C380 482 392 500 400 520Z',
+    HALIC='M-4 318 C60 300 110 286 150 290 C180 294 205 306 232 313';
+  const mosque=(x,y,s,mn)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="24" ry="4" fill="#5a3a1e" opacity=".18"/>
+    <rect x="-16" y="-8" width="32" height="10" fill="#e6d3a6" stroke="#4a2e18" stroke-width="1"/><path d="M-12 -8 a12 11 0 0 1 24 0z" fill="#c9b07a" stroke="#4a2e18" stroke-width="1"/>
+    <path d="M-20 -6 a5 5 0 0 1 10 0z M10 -6 a5 5 0 0 1 10 0z" fill="#c9b07a" stroke="#4a2e18" stroke-width=".8"/><path d="M0 -19 v-5" stroke="#4a2e18" stroke-width="1"/>
+    ${mn.map(m=>`<rect x="${m-1.3}" y="-30" width="2.6" height="32" fill="#efe2c2" stroke="#4a2e18" stroke-width=".7"/><path d="M${m-1.6} -30 l1.6 -7 1.6 7z" fill="#4a2e18"/>`).join('')}</g>`;
+  const trees=(x,y,n,sd)=>{let o='';for(let k=0;k<n;k++){const a=(k*137.5+sd)%360*Math.PI/180,r=4+((k*7+sd)%11);o+=`<circle cx="${(x+Math.cos(a)*r*1.4).toFixed(1)}" cy="${(y+Math.sin(a)*r).toFixed(1)}" r="${3.2+(k%3)}" fill="${k%2?'#7e9a62':'#8faa6e'}" stroke="#4a5a32" stroke-width=".6"/>`}return `<g opacity=".9">${o}</g>`};
+  return `<svg class="mapsvg oldmap" viewBox="0 0 400 520" aria-hidden="true"><defs>
+   <linearGradient id="msea" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#3f7f92"/><stop offset=".55" stop-color="#2d6478"/><stop offset="1" stop-color="#22505f"/></linearGradient>
+   <radialGradient id="mvig" cx="50%" cy="45%" r="75%"><stop offset=".62" stop-color="#3a2414" stop-opacity="0"/><stop offset="1" stop-color="#3a2414" stop-opacity=".45"/></radialGradient>
+   <pattern id="mwave" width="26" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M1 9 q3 -4 6 0 t6 0" fill="none" stroke="#cfe6ea" stroke-width=".9" opacity=".45"/><path d="M14 3 q3 -3 6 0" fill="none" stroke="#cfe6ea" stroke-width=".8" opacity=".3"/></pattern>
+   <filter id="mpaperF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .36  0 0 0 0 .24  0 0 0 0 .12  0 0 0 -1.1 .75" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in"/></filter>
+   <filter id="mstain"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 -2.4 1.25"/></filter>
+   <filter id="mrough"><feTurbulence baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+   <clipPath id="mland"><path d="${L1}"/><path d="${L2}"/><path d="${L3}"/></clipPath></defs>
+   <rect width="400" height="520" fill="url(#msea)"/><rect width="400" height="520" fill="url(#mwave)"/>
+   <g fill="none" stroke="#9fd0d6" stroke-linejoin="round" filter="url(#mrough)"><g stroke-width="34" opacity=".14"><path d="${L1}"/><path d="${L2}"/><path d="${L3}"/></g><g stroke-width="20" opacity=".18"><path d="${L1}"/><path d="${L2}"/><path d="${L3}"/></g><g stroke-width="9" opacity=".28"><path d="${L1}"/><path d="${L2}"/><path d="${L3}"/></g></g>
+   <g filter="url(#mrough)"><g fill="#ead8b0"><path d="${L1}"/><path d="${L2}"/><path d="${L3}"/></g></g>
+   <g clip-path="url(#mland)"><rect width="400" height="520" fill="#fff" filter="url(#mpaperF)" opacity=".55"/><rect width="400" height="520" filter="url(#mstain)" opacity=".5"/>
+    <g fill="none" stroke="#a0825a" stroke-width=".7" opacity=".45" stroke-dasharray="2 3"><path d="M30 120 C90 140 150 130 210 170"/><path d="M60 250 C110 230 170 230 230 250"/><path d="M40 420 C90 400 140 380 200 352"/><path d="M310 120 C340 160 360 200 390 210"/><path d="M300 330 C330 350 360 360 400 360"/></g></g>
+   <path d="${HALIC}" fill="none" stroke="#2d6478" stroke-width="13" stroke-linecap="round"/><path d="${HALIC}" fill="none" stroke="url(#mwave)" stroke-width="13"/>
+   <g filter="url(#mrough)" fill="none" stroke="#4a2e18" stroke-width="1.7" stroke-linejoin="round"><path d="${L1}"/><path d="${L2}"/><path d="${L3}"/></g>
+   <path d="${HALIC}" fill="none" stroke="#4a2e18" stroke-width=".8" opacity=".5" transform="translate(0 -6.5)"/><path d="${HALIC}" fill="none" stroke="#4a2e18" stroke-width=".8" opacity=".5" transform="translate(0 6.5)"/>
+   ${trees(60,110,7,3)}${trees(128,70,6,9)}${trees(200,72,5,21)}${trees(350,160,8,5)}${trees(352,238,6,13)}${trees(372,330,6,17)}${trees(30,470,5,29)}
+   <g transform="translate(214 278)"><ellipse cx="0" cy="1" rx="10" ry="3" fill="#5a3a1e" opacity=".2"/><path d="M-6 0 L-5 -26 H5 L6 0Z" fill="#d9c294" stroke="#4a2e18" stroke-width="1"/><path d="M-7 -26 h14 v3 h-14z" fill="#4a2e18"/><path d="M-6.5 -26 L0 -40 L6.5 -26Z" fill="#7a4a2a" stroke="#4a2e18" stroke-width="1"/><path d="M-2 -12 h4 M-2 -18 h4" stroke="#4a2e18" stroke-width=".8"/><text x="0" y="12" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="700" font-size="6.5" fill="#4a2e18">Galata Kulesi</text></g>
+   ${mosque(92,372,1,[-22,22])}
+   <text x="92" y="386" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="700" font-size="6.5" fill="#4a2e18">Süleymaniye</text>
+   ${mosque(168,346,.8,[-24,-14,14,24])}
+   <g transform="translate(276 354)"><ellipse cx="0" cy="0" rx="9" ry="3.6" fill="#d9c294" stroke="#4a2e18" stroke-width=".9"/><rect x="-3" y="-15" width="6" height="14" fill="#efe2c2" stroke="#4a2e18" stroke-width=".9"/><path d="M-4 -15 l4 -8 4 8z" fill="#b3372b" stroke="#4a2e18" stroke-width=".8"/><text x="0" y="11" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="700" font-size="6.5" fill="#efe2c2">Kız Kulesi</text></g>
+   <g stroke="#3a2414" fill="none" stroke-linecap="round"><path d="M246 120 L306 120" stroke-width="2.4"/><path d="M258 120 v-18 M294 120 v-18" stroke-width="2.2"/><path d="M246 116 Q258 100 258 102 Q276 124 294 102 Q302 104 306 116" stroke-width=".9"/><path d="M262 120 v-5 M268 120 v-9 M276 120 v-12 M284 120 v-9 M290 120 v-5" stroke-width=".6"/></g>
+   <g stroke="#3a2414" stroke-width="2" stroke-linecap="round"><path d="M201 300 L206 323"/></g><g stroke="#3a2414" stroke-width=".7"><path d="M197 301 h8 M198 306 h8 M199 311 h8 M200 316 h8 M201 321 h8"/></g>
+   <g transform="translate(330 432)"><rect x="-10" y="-9" width="20" height="10" fill="#d9c294" stroke="#4a2e18" stroke-width=".9"/><path d="M-12 -9 l3 -6 h4 l3 6 M4 -9 l3 -6 h4 l3 6" fill="#7a4a2a" stroke="#4a2e18" stroke-width=".8"/><text x="0" y="9" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="700" font-size="6.5" fill="#4a2e18">Haydarpaşa</text></g>
    ${boats}
-   <g fill="none" stroke="#8a6a3a" stroke-width="1.2" opacity=".6" transform="translate(360 470)"><circle r="16"/><path d="M0 -20 L4 0 L0 20 L-4 0Z" fill="#8a6a3a"/><text y="-24" text-anchor="middle" font-size="9" fill="#8a6a3a" stroke="none" font-weight="900">K</text></g>
+   <g font-family="Fraunces,Georgia,serif" font-weight="900" letter-spacing="3">
+    <text x="36" y="64" font-size="15" fill="#5a3a1e" opacity=".75">AVRUPA</text><text x="314" y="64" font-size="15" fill="#5a3a1e" opacity=".75">ASYA</text>
+    <text x="40" y="304" font-size="9" fill="#e6f3f7" transform="rotate(-9 40 304)">HALİÇ</text>
+    <text x="276" y="196" font-size="9.5" fill="#e6f3f7" transform="rotate(84 276 196)">İSTANBUL BOĞAZI</text>
+    <text x="110" y="470" font-size="12" fill="#e6f3f7" opacity=".9">MARMARA DENİZİ</text></g>
+   <g transform="translate(356 476)"><circle r="21" fill="#efe2c2" stroke="#4a2e18" stroke-width="1.2" opacity=".92"/><circle r="17" fill="none" stroke="#4a2e18" stroke-width=".6"/>
+    <path d="M0 -20 L3 -3 L0 0 L-3 -3Z" fill="#b3372b" stroke="#4a2e18" stroke-width=".5"/><path d="M0 20 L3 3 L0 0 L-3 3Z M20 0 L3 3 L0 0 L3 -3Z M-20 0 L-3 3 L0 0 L-3 -3Z" fill="#4a2e18"/>
+    <path d="M12 -12 L2 -2 M-12 12 L-2 2 M12 12 L2 2 M-12 -12 L-2 -2" stroke="#4a2e18" stroke-width=".8"/><circle r="2" fill="#c9973f" stroke="#4a2e18" stroke-width=".5"/>
+    <text y="-24" text-anchor="middle" font-size="8" fill="#efe2c2" font-weight="900" font-family="Fraunces,Georgia,serif">K</text></g>
+   <rect width="400" height="520" fill="url(#mvig)"/>
+   <rect x="5" y="5" width="390" height="510" fill="none" stroke="#c9973f" stroke-width="2"/><rect x="9" y="9" width="382" height="502" fill="none" stroke="#4a2e18" stroke-width="1"/>
+   ${[[9,9,1,1],[391,9,-1,1],[9,511,1,-1],[391,511,-1,-1]].map(([x,y,a,b])=>`<path d="M${x} ${y+b*18} L${x} ${y} L${x+a*18} ${y} M${x+a*4} ${y+b*12} q${a*4} ${-b*8} ${a*8} ${-b*8}" fill="none" stroke="#c9973f" stroke-width="2"/>`).join('')}
   </svg>`}
 function mapPins(){return LOCS.map(L=>{const own=ownsLoc(L.id),cur=curLoc().id===L.id,nxt=S.nextLoc===L.id;
    return `<button class="pin${own?' own':''}${cur?' cur':''}${MAPSEL===L.id?' sel':''}" style="left:${L.x/4}%;top:${L.y/5.2}%;--pc:${L.c}" data-act="mapSel:${L.id}"><span class="pdot">${own?L.ic:'🔒'}</span><span class="plab">${L.n}${cur?' · Buradasın':nxt?' · Yarın':''}${!own?`<em>${fmt(L.price)}</em>`:''}</span></button>`}).join('')}
