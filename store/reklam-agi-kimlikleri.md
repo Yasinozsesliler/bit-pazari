@@ -29,7 +29,10 @@ AdMob Android uygulama: ca-app-pub-6387108639379747~4479780293 ("Bit Pazarı: An
 - Geçiş birimi "Bit Pazari Android Gecis": /1431265926
 
 Unity Ads, AdMob aracılığıyla gelir: uygulamada `com.unity3d.ads:unity-ads:4.21.0` + `com.google.ads.mediation:unity:4.21.0.0`.
-Kalan panel işleri (kod gerektirmez):
-- Unity panelinde Android placement'ları: BP_Rewarded_Android, BP_Interstitial_Android
-- AdMob › Uyumlulaştırma: "Bit Pazari Android Odullu" ve "Bit Pazari Android Gecis" grupları (AdMob Network + Unity Ads teklif verme)
-- Uygulama Play'de herkese açılınca AdMob'da mağazaya bağla (Uygulama ayarları › Mağaza ekle)
+Unity Ads (Android): Game ID 800523504 · Ödüllü placement BP_Rewarded_Android · Geçiş placement BP_Interstitial_Android
+
+AdMob aracılık grupları (Android, teklif verme: AdMob Network + Unity Ads):
+- "Bit Pazari Android Odullu" (5306219228)
+- "Bit Pazari Android Gecis" (2728396294)
+
+Kalan: uygulama Play'de herkese açılınca AdMob'da mağazaya bağla (Uygulama ayarları › Mağaza ekle).
