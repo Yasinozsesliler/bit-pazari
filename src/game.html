@@ -5197,7 +5197,7 @@ async function iapBuy(k){if(storeBusy)return;const N=window.NATIVE;if(k==='basla
   if(CONS[k]&&k==='sezon'&&szEnsure().gold){toast('Bu sezonun Altın Yolu zaten açık');return}
   if(IAP_SIM&&CONS[k]){consGrant(k);return}
   if(IAP_SIM){ENT[k]=1;if(k==='firsat')ENT.premium=1;entSave();iapThanks(k);render();return}
-  if(!(N&&N.iapOn&&N.iap)){toast('Satın alma yalnızca App Store sürümünde.');return}
+  if(!(N&&N.iapOn&&N.iap)){toast('Satın alma şu an kullanılamıyor.');return}
   storeBusy=1;render();let r='error';try{r=await N.iap.buy(IAP[k])}catch(e){}storeBusy=0;
   T('iap_result',{product:k,result:r});if(r==='ok'){MON.paid=(MON.paid||0)+1;monSave()}
   if(r==='ok'&&CONS[k]){consGrant(k);render();return}
@@ -9261,6 +9261,9 @@ const Y6P={
  araclar:{pid:'usta_araclari',ic:'📈',n:'Usta Araçları',d:'Fiyat danışmanı, toplu uzman raporu, kâr grafiği, alışveriş listesi',pr:'₺69,99'}};
 Object.entries(Y6P).forEach(([k,p])=>{IAP[k]='com.ozsstudio.bitpazari.'+p.pid;IAP_K[IAP[k]]=k;if(p.c)CONS[k]=1});
 const y6Own=k=>packOwned(k);
+/* 1.16.2 · Android'de satın alma açıldı. Bunun öncesinde Android'de tüm paketler bedava açıktı: o kayıtlarda açık olan içerik paketleri hediye olarak kalır. Tüketilebilir ürün kimlikleri native köprüye bildirilir (Google Play'de tüketim için). */
+window.BP_IAP_CONS=pid=>!!CONS[IAP_K[pid]];
+try{if(window.NATIVE&&NATIVE.platform==='android'&&!S.andIap){if(S.day>1){S.packs=S.packs||{};Object.keys(IAP).forEach(k=>{if(!CONS[k]&&!['premium','firsat','hosgeldin','kulup','tarih_ind','dekor_ind'].includes(k))S.packs[k]=1});S.packs.tarih=S.packs.cirak=S.packs.dekor=1}S.andIap=1;save()}}catch(e){}
 const y6Nat=()=>!!(window.NATIVE&&NATIVE.isNative);
 const y6Avail=k=>!y6Nat()||!!priceOf(k);
 const y6Btn=(a,t,cls,dis)=>`<button class="b ${cls||'brass'}" data-act="y6:${a}" ${dis?'disabled':''}>${t}</button>`;

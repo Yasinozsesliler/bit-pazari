@@ -141,12 +141,16 @@ N.interstitial = async () => {
 };
 
 
-/* ---------- Uygulama içi satın alma (StoreKit 2, şimdilik yalnızca iOS) ---------- */
+/* ---------- Uygulama içi satın alma (iOS: StoreKit 2 · Android: Google Play Billing) ---------- */
 const INAPP = PURCHASE_TYPE.INAPP;
 const SUBS = PURCHASE_TYPE.SUBS;
 const isSub = (id) => /kulup/.test(String(id));
-const okTx = (t) => t && !t.revocationDate;
-N.iapOn = isIOS;
+/* Android'de yalnızca purchaseState "1" (PURCHASED) geçerli; "0" ödeme bekliyor */
+const okTx = (t) => t && !t.revocationDate && (t.purchaseState === undefined || t.purchaseState === null || String(t.purchaseState) === "1");
+const isPend = (t) => t && t.purchaseState !== undefined && String(t.purchaseState) === "0";
+const isCons = (id) => { try { return !!(window.BP_IAP_CONS && window.BP_IAP_CONS(id)); } catch (e) { return false; } };
+const SUB_PLAN = "aylik"; /* Play Console'daki abonelik temel plan kimliği */
+N.iapOn = isNative;
 N.iap = {
   async products(ids) {
     if (!N.iapOn) return [];
@@ -166,7 +170,10 @@ N.iap = {
   async buy(id) {
     if (!N.iapOn) return "error";
     try {
-      const t = await NativePurchases.purchaseProduct({ productIdentifier: id, productType: isSub(id) ? SUBS : INAPP, quantity: 1 });
+      const opt = { productIdentifier: id, productType: isSub(id) ? SUBS : INAPP, quantity: 1 };
+      if (!isIOS) { if (isSub(id)) opt.planIdentifier = SUB_PLAN; else if (isCons(id)) opt.isConsumable = true; }
+      const t = await NativePurchases.purchaseProduct(opt);
+      if (isPend(t)) return "pending";
       if (okTx(t)) rcRecord(id);
       return okTx(t) ? "ok" : "error";
     } catch (e) {
@@ -186,6 +193,7 @@ N.iap = {
 const RC_KEY = "appl_JYRJqxyxHKPvuKcahmHlMCqnJfs"; /* herkese açık SDK anahtarı */
 let rcReady = null;
 function rcInit() {
+  if (!isIOS) return Promise.resolve(false); /* RevenueCat şimdilik yalnızca iOS (Android anahtarı eklenince açılır) */
   if (rcReady) return rcReady;
   rcReady = Purchases.configure({
     apiKey: RC_KEY,
@@ -205,8 +213,11 @@ if (N.iapOn) {
   try { rcInit(); } catch (e) {}
   /* Aile onayı (Ask to Buy) gibi sonradan gelen ya da iade edilen işlemler */
   NativePurchases.addListener("transactionUpdated", (t) => {
+    if (isPend(t)) return;
     try { window.BP_IAP_UPDATE && window.BP_IAP_UPDATE(t.productIdentifier, okTx(t)); } catch (e) {}
     if (okTx(t)) rcRecord(t.productIdentifier);
+    /* Android: sonradan onaylanan tüketilebilir ürün tekrar alınabilsin diye tüketilir */
+    if (!isIOS && okTx(t) && isCons(t.productIdentifier) && t.purchaseToken) NativePurchases.consumePurchase({ purchaseToken: t.purchaseToken }).catch(() => {});
   }).catch(() => {});
 }
 
