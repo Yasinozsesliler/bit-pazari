@@ -5313,7 +5313,7 @@ function renderStore(){
      ${storeTable()+premAnchor()}
      ${btn('premium')}
     </section>
-    <section class="st-card">      <span class="st-flag">Yeni</span>      <div class="st-ic">🗿</div>      <h2>Figür Paketi</h2>      <p class="st-lead">15 el boyaması koleksiyon figürü, 3 yeni seri</p>      <div class="st-th st-fig">${['f_buzkralice','f_gunes','f_iblis','f_zaman','f_buhar','f_gargoyl'].map(k=>`<img src="esya/${k}.webp" alt="" loading="lazy">`).join('')}</div>      <ul><li>Büyücüler, zırhlı şövalyeler, yaratıklar ve avcılar</li><li>Koleksiyon serileri: <b>Büyü ve Simya</b>, <b>Zırhlı Savaşçılar</b>, <b>Yaratıklar ve Avcılar</b></li><li>Kadıköy, Galata ve Kapalıçarşı’da figür satıcıları</li></ul>      ${btn('figur')}     </section>     <section class="st-card">
+    ${(!(window.NATIVE&&NATIVE.isNative)||priceOf('figur'))?`<section class="st-card">      <span class="st-flag">Yeni</span>      <div class="st-ic">🗿</div>      <h2>Figür Paketi</h2>      <p class="st-lead">15 el boyaması koleksiyon figürü, 3 yeni seri</p>      <div class="st-th st-fig">${['f_buzkralice','f_gunes','f_iblis','f_zaman','f_buhar','f_gargoyl'].map(k=>`<img src="esya/${k}.webp" alt="" loading="lazy">`).join('')}</div>      <ul><li>Büyücüler, zırhlı şövalyeler, yaratıklar ve avcılar</li><li>Koleksiyon serileri: <b>Büyü ve Simya</b>, <b>Zırhlı Savaşçılar</b>, <b>Yaratıklar ve Avcılar</b></li><li>Kadıköy, Galata ve Kapalıçarşı’da figür satıcıları</li></ul>      ${btn('figur')}     </section>`:''}     <section class="st-card">
      <div class="st-ic">⚔️</div>
      <h2>Tarih Paketi</h2>
      <p class="st-lead">42 yeni 3B eşya, 6 koleksiyon serisi</p>
