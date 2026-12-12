@@ -1959,6 +1959,29 @@ nav button{letter-spacing:.03em;text-transform:none}
 .seti span{flex:1;display:flex;flex-direction:column}.seti b{font-size:15px;font-weight:600}.seti small{font-size:12px;color:#a8a8a8}.seti em{font-style:normal;color:#0a84ff;font-size:14px;font-weight:600}.seti.on em{color:#30d158}
 .phsw{width:30px;height:30px;border-radius:8px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .wpl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 14px}.wpl button{aspect-ratio:9/16;border-radius:10px;border:2px solid transparent;display:flex;align-items:flex-end;justify-content:center;padding:4px;color:#fff}.wpl button.on{border-color:#0a84ff}.wpl small{font-size:9.5px}
+.ic-fatura{background:linear-gradient(160deg,#5b8cff,#2747c9)}
+.th-fatura{background:#eef2fb;color:#14213d}.th-fatura .phah b{color:#2747c9}
+.bsum{margin:4px 14px 12px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#3557e6,#1b2f8f);color:#fff;display:flex;flex-direction:column;gap:2px}
+.bsum small{font-size:12.5px;opacity:.85}.bsum b{font-size:32px;font-weight:800}.bsum span{font-size:13px;opacity:.9}
+.bpall{margin-top:12px;border:0;border-radius:12px;padding:11px;background:#fff;color:#1b2f8f;font-weight:800;font-size:15px}.bpall:disabled{opacity:.6}
+.bwarn{margin:0 14px 12px;padding:10px 12px;border-radius:12px;background:#fff3cd;color:#7a5200;font-size:13px;font-weight:600}
+.blist{margin:0 14px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 2px 10px rgba(20,33,61,.08)}
+.bit{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #edf0f6}.bit:last-child{border-bottom:0}
+.bic{width:40px;height:40px;border-radius:12px;background:#eef2fb;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.btx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.btx b{font-size:14px;font-weight:700}.btx small{font-size:11.5px;color:#6b7690;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bch{align-self:flex-start;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e7f6ee;color:#127a43}.bch.red{background:#fde8e8;color:#c0262d}
+.bpr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.bpr b{font-size:15px;font-weight:800}
+.bpr button{border:0;border-radius:9px;padding:6px 16px;background:#2747c9;color:#fff;font-weight:700;font-size:13px}.bpr button:disabled{opacity:.4}
+.bok{margin:0 14px;padding:22px;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:24px}.bok b{font-size:16px}.bok small{font-size:13px;color:#6b7690}
+.th-fatura h4{color:#14213d}
+.bauto{margin:0 14px;border-radius:14px;background:#fff;overflow:hidden}.bauto button{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:none;padding:11px 14px;border-bottom:1px solid #edf0f6;color:#14213d;font-size:14px}
+.bauto button:last-child{border-bottom:0}.bauto i{width:42px;height:24px;border-radius:12px;background:#d5dae6;position:relative;flex:0 0 auto}.bauto i::after{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
+.bauto button.on i{background:#34c759}.bauto button.on i::after{left:20px}
+.bnote{margin:10px 16px 0;font-size:12px;color:#6b7690;line-height:1.4}
+.bhist{margin:0 14px;border-radius:14px;background:#fff;overflow:hidden}.bhist div{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #edf0f6;font-size:13.5px}.bhist div:last-child{border-bottom:0}
+.bhist span:nth-child(2){flex:1;display:flex;flex-direction:column}.bhist small{font-size:11.5px;color:#6b7690}.bhist b{color:#c0262d}
+.phbtn{position:relative}.phbtn.due::after{content:"";position:absolute;right:0;top:0;width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 1.5px #0e1522}
+.bwal{margin:12px 14px 0;padding:12px 14px;border-radius:12px;background:#1c1c1e;display:flex;justify-content:space-between;align-items:center;border:0;color:#fff;width:calc(100% - 28px);font-size:14px}.bwal b{color:#ff6b6b}
 .mz2{--vel:#17305a;--vel2:#0b162a;--gl:#d9a64b;--pap:#f3e6c9;display:flex;flex-direction:column;gap:14px;padding-bottom:28px}
 .mz2>*{flex-shrink:0}.mz2 .ic{display:grid;place-items:center;line-height:1}.mz2 .ic .tico{display:block}
 .mzhero{position:relative;display:flex;align-items:center;gap:14px;padding:16px 16px 16px 14px;border-radius:16px;overflow:hidden;
@@ -2767,7 +2790,7 @@ const TITLES=[[0,'Çırak Esnaf'],[4,'Kalfa'],[9,'Usta'],[16,'Çarşı Ağası']
 const skTitle=()=>{const n=(S.skills||[]).length;let t=TITLES[0][1];TITLES.forEach(([m,x])=>{if(n>=m)t=x});return t};
 const has=id=>!!(S.skills&&S.skills.includes(id));
 const bp=()=>has('p1')?1:0;
-const dayLen=()=>Math.max(5,10+locDay()+evDayAdj()+(has('m3')?1:0)+((S.up&&S.up.genis)||0));
+const dayLen=()=>Math.max(5,10+locDay()+evDayAdj()+(has('m3')?1:0)+((S.up&&S.up.genis)||0)-(billCut()?2:0));
 const expertFee=()=>has('e3')?15:40;
 const sellCap=()=>has('m1')?3:2;
 const commis=()=>has('m1')?5:10;
@@ -3298,7 +3321,7 @@ const TRIPS=[
  {id:'t2',n:'Bodrum Haftası',p:45000,ic:'⛵',g:['#4fc3f7','#0b4f7c'],d:'Mavi tur, akşam yemekleri, dinlenmiş bir kafa.',f:140,r:2},
  {id:'t3',n:'Paris Bit Pazarları Turu',p:120000,ic:'🗼',g:['#c7a6e8','#36205a'],d:'Saint-Ouen tezgâhlarında gez, nadir bir parçayla dön.',f:220,r:2,gift:1},
  {id:'t4',n:'Maldivler',p:400000,ic:'🏝️',g:['#7ee0d1','#0a6b8a'],d:'Su üstü bungalov. Takipçilerin kıskançlıktan çatlar.',f:600,r:4}];
-const PHAPPS=[['gram','Pazargram'],['galeri','Galeri'],['emlak','Emlak'],['butik','Butik'],['tatil','Tatil'],['cuzdan','Cüzdan'],['harita','Harita'],['ayar','Ayarlar']];
+const PHAPPS=[['gram','Pazargram'],['galeri','Galeri'],['emlak','Emlak'],['butik','Butik'],['tatil','Tatil'],['cuzdan','Cüzdan'],['fatura','Faturalar'],['harita','Harita'],['ayar','Ayarlar']];
 function phS(){const p=S.ph=S.ph||{m:'tusla',own:['tusla'],wp:0,ls:[],trip:{}};p.ls=p.ls||[];p.trip=p.trip||{};p.own=p.own||['tusla'];return p}
 function phMod(){return PHMOD.find(x=>x.id===phS().m)||PHMOD[0]}
 function lsOwn(id){return phS().ls.includes(id)}
@@ -3375,12 +3398,13 @@ const PHI={gram:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width
  tatil:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>',
  cuzdan:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2" fill="#fff"/></svg>',
  harita:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+ fatura:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
  ayar:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>'};
-function phHome(){const P=phS(),badge={gram:pgLiveOk()?'CANLI':'',cuzdan:''};
+function phHome(){const P=phS(),nb=billDue().length,badge={gram:pgLiveOk()?'CANLI':'',fatura:nb?String(nb):''};
   const ic=([k,n])=>`<button class="phapp" data-act="phApp:${k}"><span class="phic ic-${k}">${PHI[k]}${badge[k]?`<em>${badge[k]}</em>`:''}</span><small>${n}</small></button>`;
   return `<div class="phhome"><div class="phwidget"><small>${`Gün ${S.day}`}</small><b>${fmt(S.money)}</b><span>${`Statü ${lsStatus()} · ${pgF(pgS().f)} takipçi`}</span></div>
-   <div class="phgrid">${PHAPPS.slice(1,7).map(ic).join('')}</div>
-   <div class="phdock">${[PHAPPS[0],PHAPPS[1],PHAPPS[5],PHAPPS[7]].map(ic).join('')}</div></div>`}
+   <div class="phgrid">${PHAPPS.slice(1,8).map(ic).join('')}</div>
+   <div class="phdock">${[PHAPPS[0],PHAPPS[1],PHAPPS[5],PHAPPS[8]].map(ic).join('')}</div></div>`}
 function phHead(t,cls){return `<div class="phah ${cls||''}"><button data-act="phHome" aria-label="Ana ekran">‹</button><b>${t}</b><span></span></div>`}
 function lsCard(x){const own=lsOwn(x.id);return `<div class="lscard${own?' own':''}"><div class="lsimg ls-${x.c}">${lsArt(x.id)}${own?`<span class="lsown">${'Senin'}</span>`:''}</div>
   <div class="lsb"><b>${esc(x.n)}</b><small>${esc(x.d)}</small><div class="lsr"><span class="lsp">${fmt(x.p)}</span><span class="lsst">+${x.st} ${'statü'}</span></div>
@@ -3394,7 +3418,8 @@ function phTatil(){return `<div class="phapp-s th-tatil">${phHead('Tatilci')}<di
 function phCuzdan(){const own=phS().ls.map(id=>LSC.find(x=>x.id===id)).filter(Boolean),inv=invValue(),lw=lsWorth(),st=lsStatus();
   return `<div class="phapp-s th-cuzdan">${phHead('Cüzdan')}
    <div class="phwcard"><small>${'Kasa'}</small><b>${fmt(S.money)}</b><span>${esc(S.shop||'Bit Pazarı')}</span><i></i></div>
-   <div class="phwrow"><div><small>${'Raftaki mallar'}</small><b>${fmt(inv)}</b></div><div><small>${'Araba ve ev'}</small><b>${fmt(lw)}</b></div><div><small>${'Toplam servet'}</small><b>${fmt(S.money+inv+lw)}</b></div></div>
+   <div class="phwrow"><div><small>${'Raftaki mallar'}</small><b>${fmt(inv)}</b></div><div><small>${'Araba ve ev'}</small><b>${fmt(lw)}</b></div><div><small>${'Toplam servet'}</small><b>${fmt(S.money+inv+lw-billTot())}</b></div></div>
+   ${billDue().length?`<button class="bwal" data-act="phApp:fatura"><span>🧾 ${'Ödenecek faturalar'}</span><b>${fmt(billTot())} ›</b></button>`:''}
    <div class="wst"><b>${`Statü ${st}`}</b><small>${`Alıcılar %${Math.round((lsPayMul()-1)*100)} daha cömert · Pazargram'da %${Math.round((lsGramMul()-1)*100)} daha çok takipçi`}</small></div>
    <h4>${'Sahip olduklarım'}</h4>${own.length?`<div class="wown">${own.map(x=>`<div><span>${lsArt(x.id)}</span><small>${esc(x.n)}</small></div>`).join('')}</div>`:`<p class="phempty">${'Henüz bir şey almadın. Galeri, Emlak ve Butik seni bekliyor.'}</p>`}</div>`}
 function phAyar(){const P=phS();return `<div class="phapp-s th-ayar">${phHead('Ayarlar')}
@@ -3404,20 +3429,20 @@ function phApp(k){if(k==='gram')return `<div class="phapp-s th-gram">${renderGra
   if(k==='galeri')return phShop('araba','Galeri','th-galeri','Sıfır ve klasik arabalar. Kapıda duran araban dükkânının vitrini gibidir.');
   if(k==='emlak')return phShop('ev','Emlak','th-emlak','İstanbul’un en güzel semtlerinden evler. Ev aldıkça statün yükselir.');
   if(k==='butik')return phShop('butik','Butik','th-butik','Pazarlıkta havan olsun. Giydiklerin de statü kazandırır.');
-  if(k==='tatil')return phTatil();if(k==='cuzdan')return phCuzdan();if(k==='ayar')return phAyar();return phHome()}
+  if(k==='tatil')return phTatil();if(k==='fatura')return phFatura();if(k==='cuzdan')return phCuzdan();if(k==='ayar')return phAyar();return phHome()}
 function phDraw(){let el=$('#phone');if(!PHN||screen!=='game'){if(el)el.remove();return}
   const P=phS(),m=phMod(),w=PHWP[P.wp]||PHWP[0];
   if(!el){el=document.createElement('div');el.id='phone';$('#app').appendChild(el);el.addEventListener('click',e=>{if(e.target===el)phAct('phClose')})}
   const sc=$('#phS'),keep=sc&&el.dataset.app===(PHN.app||'')?sc.scrollTop:0;el.dataset.app=PHN.app||'';
   const t=`${String(8+Math.min(11,S.phase==='dayEnd'?12:S.ci||0)).padStart(2,'0')}:${String((S.day*7)%60).padStart(2,'0')}`;
-  const AB={gram:'#000',galeri:'#141414',cuzdan:'#000',ayar:'#000',emlak:'#f3f6f6',butik:'#faf7f2',tatil:'#e9f5ff'},ab=PHN.app&&AB[PHN.app],lt=ab&&ab[1]!=='0'&&ab!=='#141414';
+  const AB={fatura:'#eef2fb',gram:'#000',galeri:'#141414',cuzdan:'#000',ayar:'#000',emlak:'#f3f6f6',butik:'#faf7f2',tatil:'#e9f5ff'},ab=PHN.app&&AB[PHN.app],lt=ab&&ab[1]!=='0'&&ab!=='#141414';
   el.innerHTML=`<div class="phf" style="--fr:${m.c}"><div class="phscr${lt?' light':''}" style="background:${ab||`linear-gradient(170deg,${w[1]},${w[2]})`}"><div class="phbar"><b>${t}</b><span class="phisl"></span><span class="phsig">▂▄▆ 5G ▮</span></div>
    <div class="phc" id="phS">${PHN.app?phApp(PHN.app):phHome()}</div><button class="phhb" data-act="${PHN.app?'phHome':'phClose'}" aria-label="Ana ekran"></button></div></div>`;
   const s2=$('#phS');if(s2&&keep)s2.scrollTop=keep}
 function phOpen(app){PHN={app:app||null};if(app==='gram'){PGC=null;PGV=null;PGL=null}sfx.tap();T('phone_open',{app:app||'home'});phDraw()}
 function phAct(a){
   if(a==='phone'){phOpen();return true}
-  if(a==='phone:gram'){phOpen('gram');return true}
+  if(a.startsWith('phone:')){phOpen(a.slice(6));return true}
   if(a==='phClose'){if(MZ&&MZ.live&&!MZ.done){toast('Önce canlı yayını bitir');return true}PHN=null;PGC=null;PGV=null;PGL=null;sfx.tap();phDraw();return true}
   if(a==='phHome'){if(MZ&&MZ.live&&!MZ.done){toast('Önce canlı yayını bitir');return true}if(PHN)PHN.app=null;PGC=null;PGV=null;PGL=null;sfx.tap();phDraw();return true}
   if(a.startsWith('phApp:')){const k=a.slice(6);if(k==='harita'){PHN=null;phDraw();mapOpen();return true}if(k==='gram'&&!unlocked('gram')){toast(UNL.gram+'. günde açılacak');return true}PHN.app=k;sfx.tap();phDraw();const s=$('#phS');if(s)s.scrollTop=0;return true}
@@ -3432,6 +3457,53 @@ function phAct(a){
   return false}
 {const _r0=render;render=function(){_r0();try{phDraw()}catch(e){console.error(e)}}}
 
+/* ===================== 1.18.0 · Faturalar =====================
+   Her 7 günde bir faturalar gelir (7. günden itibaren), son ödeme 3 gün sonra. Kira artık her sabah kesilmez, haftalık faturayla gelir.
+   Vergi, haftalık kârın %8'i (Mali Müşavir ile %5). Geç kalan faturaya her gün %5 gecikme faizi eklenir:
+   elektrik 2 gün gecikirse kesilir (gün 2 müşteri kısalır), kira gecikirse itibar düşer, vergi 4 gün gecikirse haciz gelir. */
+const BILLK={kira:['🏠','Dükkân kirası'],elektrik:['💡','Elektrik'],su:['🚰','Su ve doğalgaz'],internet:['🌐','İnternet'],telefon:['📱','Telefon faturası'],vergi:['🧾','Gelir vergisi'],ev:['🏡','Aidat ve emlak vergisi'],araba:['🚗','MTV, sigorta ve benzin']};
+function bS(){const b=S.bill=S.bill||{list:[],hist:[],auto:{},net:0,cut:false};b.list=b.list||[];b.hist=b.hist||[];b.auto=b.auto||{};return b}
+function billDue(){return bS().list.filter(x=>!x.paid)}
+function billTot(){return billDue().reduce((a,x)=>a+x.amt,0)}
+function billCut(){return !!(S.bill&&S.bill.cut)}
+function billNext(){return Math.max(7,Math.ceil((S.day+1)/7)*7)}
+function billIssue(){const b=bS(),L=curLoc(),out=[],add=(k,amt,prov,sub)=>{amt=r10(amt);if(amt>=10)b.list.push({id:uid(),k,n:sub?`${BILLK[k][1]}: ${sub}`:BILLK[k][1],prov,amt,base:amt,day:S.day,due:S.day+3,late:0})};
+  add('kira',(L.rent||60)*7,`${L.n} · ${'Ev sahibi Haluk Bey'}`);
+  add('elektrik',140+S.day*6+((S.up&&S.up.vitrin)||0)*60,'Boğaziçi Elektrik');
+  add('su',80+S.day*3,'İstanbul Su ve Gaz');
+  if(unlocked('web'))add('internet',199,'Çarşınet Fiber');
+  add('telefon',99+Math.max(0,PHMOD.findIndex(m=>m.id===phS().m))*60,`${phMod().n} · ${'Tuşla Mobil'}`);
+  const rate=has('f3')?.05:.08,tax=Math.max(0,b.net)*rate;if(tax>=50)add('vergi',tax,`${L.dist.charAt(0)+L.dist.slice(1).toLocaleLowerCase('tr-TR')} ${'Vergi Dairesi'}`);b.net=0;
+  phS().ls.forEach(id=>{const x=LSC.find(y=>y.id===id);if(!x)return;if(x.c==='ev')add('ev',x.p*.002,'Site yönetimi ve belediye',x.n);if(x.c==='araba')add('araba',x.p*.003,'Vergi, sigorta ve akaryakıt',x.n)});
+  return b.list.filter(x=>x.day===S.day)}
+function billPayOne(x,auto){if(!x||x.paid||S.money<x.amt)return false;S.money-=x.amt;x.paid=S.day;const b=bS();b.hist.unshift({n:x.n,ic:BILLK[x.k][0],amt:x.amt,day:S.day,auto:auto?1:0});b.hist=b.hist.slice(0,14);
+  logT('fee',{n:x.n,i:BILLK[x.k][0]},-x.amt);if(x.k==='elektrik'&&!b.list.some(y=>y.k==='elektrik'&&!y.paid))b.cut=false;b.list=b.list.filter(y=>!y.paid);T('bill_pay',{k:x.k,amt:x.amt,late:x.late,auto:auto?1:0});return true}
+function billMorning(yd){if(S.day<2)return [];const b=bS(),out=[];b.net+=(+yd||0);
+  billDue().forEach(x=>{if(S.day>x.due){x.late++;x.amt=r10(x.amt+x.base*.05);
+    if(x.k==='elektrik'&&x.late>=2&&!b.cut){b.cut=true;out.push(`💡 <b>Elektriğin kesildi!</b> Fatura ${x.late} gündür ödenmedi. Dükkân karanlık, bugün daha az müşteri gelecek.`)}
+    else if(x.k==='kira'){addRep(-1);out.push(`🏠 Ev sahibi Haluk Bey kapıya geldi: “Kira ne oldu evladım?” İtibar −1.`)}
+    else if(x.k==='vergi'&&x.late>=4){const fine=r10(x.amt*1.25),pay=Math.min(Math.max(0,S.money),fine);S.money-=pay;x.amt=fine-pay;logT('fee',{n:'Vergi haczi',i:'⚖️'},-pay);addRep(-3);out.push(`⚖️ <b>Haciz!</b> Gecikmiş vergi için hesabından ${fmt(pay)} tahsil edildi. İtibar −3.`);if(x.amt<=0){x.paid=S.day;b.list=b.list.filter(y=>!y.paid)}}
+    else if(x.late===1)out.push(`⏰ <b>${x.n}</b> faturasının son ödeme günü geçti. Her gün %5 gecikme faizi işliyor.`)}});
+  if(S.day>=7&&S.day%7===0){const nw=billIssue();if(nw.length){const tot=nw.reduce((a,x)=>a+x.amt,0);out.push(`🧾 <b>Bu haftanın faturaları geldi:</b> ${nw.length} fatura, toplam ${fmt(tot)}. Son ödeme ${S.day+3}. gün. Telefonundaki <b>Faturalar</b>’dan ödeyebilirsin.`)}}
+  let ap=0,apN=0;billDue().forEach(x=>{if(b.auto[x.k]&&billPayOne(x,true)){ap+=x.amt;apN++}});if(apN)out.push(`🔁 Otomatik ödeme talimatıyla ${apN} fatura ödendi: ${fmt(ap)}.`);
+  return out}
+function phFatura(){const b=bS(),due=billDue(),tot=billTot(),nx=billNext();
+  const chip=x=>{const d=x.due-S.day;return x.late?`<span class="bch red">${`${x.late} gün gecikti · +%${x.late*5}`}</span>`:d<=0?`<span class="bch red">${'Bugün son gün'}</span>`:`<span class="bch">${`${d} gün kaldı`}</span>`};
+  return `<div class="phapp-s th-fatura">${phHead('Faturalar')}
+   <div class="bsum"><small>${'Ödenecek toplam'}</small><b>${fmt(tot)}</b><span>${due.length?`${due.length} fatura bekliyor`:`Sıradaki faturalar ${nx}. gün`}</span>
+    ${due.length?`<button class="bpall" data-act="bAll" ${S.money>=tot?'':'disabled'}>${S.money>=tot?'Tümünü öde':'Kasada yeterli para yok'}</button>`:''}</div>
+   ${b.cut?`<div class="bwarn">💡 ${'Elektriğin kesik. Faturayı ödeyince hemen geri gelir.'}</div>`:''}
+   ${due.length?`<div class="blist">${due.map(x=>`<div class="bit"><span class="bic">${BILLK[x.k][0]}</span><div class="btx"><b>${esc(x.n)}</b><small>${esc(x.prov)}</small>${chip(x)}</div><div class="bpr"><b>${fmt(x.amt)}</b><button data-act="bPay:${x.id}" ${S.money>=x.amt?'':'disabled'}>${'Öde'}</button></div></div>`).join('')}</div>`
+    :`<div class="bok">✅ <b>${'Hiç borcun yok'}</b><small>${S.day<7?'Faturalar 7. günden itibaren her hafta gelir.':'Bu haftanın tüm faturaları ödendi.'}</small></div>`}
+   <h4>${'Otomatik ödeme talimatı'}</h4><div class="bauto">${['kira','elektrik','su','internet','telefon','vergi','ev','araba'].map(k=>`<button data-act="bAuto:${k}" class="${b.auto[k]?'on':''}"><span>${BILLK[k][0]} ${BILLK[k][1]}</span><i></i></button>`).join('')}</div>
+   <p class="bnote">${'Talimat verdiğin faturalar, kasanda para varsa sabah kendiliğinden ödenir. Geç kalan faturaya her gün %5 faiz eklenir; elektrik kesilir, ev sahibi kapına gelir, vergi haciz getirir.'}</p>
+   ${b.hist.length?`<h4>${'Geçmiş ödemeler'}</h4><div class="bhist">${b.hist.map(h=>`<div><span>${h.ic}</span><span>${esc(h.n)}<small>${`${h.day}. gün`}${h.auto?' · '+'otomatik':''}</small></span><b>−${fmt(h.amt)}</b></div>`).join('')}</div>`:''}</div>`}
+function bAct(a){
+  if(a.startsWith('bPay:')){const x=billDue().find(y=>y.id===a.slice(5));if(billPayOne(x)){sfx.cash();toast(`${x.n} ödendi`);save();render()}else{toast('Kasanda yeterli para yok');sfx.bad()}return true}
+  if(a==='bAll'){const d=billDue();if(S.money<billTot()){toast('Kasanda yeterli para yok');return true}let n=0;d.forEach(x=>{if(billPayOne(x))n++});sfx.cash();try{burst(16)}catch(e){}toast(`${n} fatura ödendi. Borcun kalmadı!`);save();render();return true}
+  if(a.startsWith('bAuto:')){const k=a.slice(6),b=bS();b.auto[k]=!b.auto[k];sfx.tap();save();render();return true}
+  return false}
+
 function dblBonus(cash){return r10(Math.min(cash,2000+S.day*250))}
 function renderEveHub(){ensureShip();genLots();
   const cash=S.money-S.stats.start,invNow=invValue(),invD=invNow-(S.stats.startInv||0),net=cash+invD,st=dayStars(net);
@@ -3440,7 +3512,7 @@ function renderEveHub(){ensureShip();genLots();
   const rows=log.length?log.map(l=>`<div class="lrow"><span class="li">${l.k?icon({k:l.k,pl:l.pl,id:l.id||"lg",cond:l.c||3,i:l.i,known:{}}):l.i}</span><span class="ln">${esc(l.n)}<small>${LBL[l.t]||''}</small></span><b class="${l.amt>=0?'pos':'neg'}">${l.amt>=0?'+':'−'}${fmt(Math.abs(l.amt))}</b></div>`).join(''):'<p class="sub" style="margin:0">Bugün hiç alışveriş yapmadın.</p>';
   const open=S.lots.list.filter(l=>l.status==='open').length,lab=S.inv.filter(x=>x.lab).length,rp=S.inv.filter(x=>!x.lab&&!x.cert&&!x.chest&&x.cond<5).length,B=S.bank,us=unsent().length,web=S.inv.filter(x=>x.web).length,unread=Math.max(0,S.reviews.length-(S.seenRev||0));
   const R=(act,art,c,t,sub,stat,cls)=>!unlocked(act)?lockRow(art,t,act):`<button class="erow2" style="--tc:${c}" data-act="eve:${act}"><span class="ri">${ART[art]}</span><span class="rt"><b>${t}</b><small>${sub}</small></span>${stat?`<span class="rs ${cls||''}">${stat}</span>`:''}<span class="chev">›</span></button>`;
-  const alerts=[];if(us)alerts.push(['warn',`${us} paket kargo bekliyor`,'kargo']);if(B.loan&&B.due-S.day<=1)alerts.push(['warn',`Kredi vadesi ${B.due-S.day<=0?'bugün':'yarın'} doluyor`,'bank']);if(unread)alerts.push(['info',`${unread} yeni mağaza yorumu`,'web']);if(grandOpen())alerts.push(['info','🏆 Haftanın Büyük Mezatı bu akşam!','auction']);
+  const alerts=[];if(us)alerts.push(['warn',`${us} paket kargo bekliyor`,'kargo']);if(billDue().length)alerts.push(['warn',`${billDue().length} ödenmemiş fatura · ${fmt(billTot())}`,'phone:fatura']);if(B.loan&&B.due-S.day<=1)alerts.push(['warn',`Kredi vadesi ${B.due-S.day<=0?'bugün':'yarın'} doluyor`,'bank']);if(unread)alerts.push(['info',`${unread} yeni mağaza yorumu`,'web']);if(grandOpen())alerts.push(['info','🏆 Haftanın Büyük Mezatı bu akşam!','auction']);
   return `<div class="eve eve2">
    <div class="eh2"><span class="eh2art">${ART.shutter}</span><div class="eh2l"><span class="lbl">${S.day}. günün sonu</span><h2>Kepenk İndi</h2>
       <div class="dstars sm">${[1,2,3,4,5].map(k=>`<i class="${k<=st?'on':''}" style="animation-delay:${.3+k*.1}s">★</i>`).join('')}</div></div>
@@ -3448,7 +3520,7 @@ function renderEveHub(){ensureShip();genLots();
    <div class="sum3"><div><small>Nakit</small><b class="${cash>=0?'pos':'neg'}">${cash>=0?'+':'−'}${fmt(Math.abs(cash))}</b></div><div><small>Raf değeri</small><b class="${invD>=0?'pos':'neg'}">${invD>=0?'+':'−'}${fmt(Math.abs(invD))}</b></div><div><small>Kasa</small><b>${fmt(S.money)}</b></div></div>
    ${cash>0&&S.dblDay!==S.day&&adOk()?`<button class="b brass adwide" data-act="dblAd"><svg class="adic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="3" fill="currentColor" opacity=".22"/><rect x="2.5" y="5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>Bugünkü kârı 2 katına çıkar<small>+${fmt(dblBonus(cash))} ekstra</small></button>${premHint()}`:''}
    ${monCard()}${giftRow()}
-   ${alerts.length?`<div class="alerts">${alerts.map(a=>`<button class="al ${a[0]}" data-act="eve:${a[2]}"><i></i>${a[1]}<span>›</span></button>`).join('')}</div>`:''}
+   ${alerts.length?`<div class="alerts">${alerts.map(a=>`<button class="al ${a[0]}" data-act="${a[2].startsWith('phone:')?a[2]:'eve:'+a[2]}"><i></i>${a[1]}<span>›</span></button>`).join('')}</div>`:''}
    ${marketLine()}${ordersSec()}
    <section class="grp"><h3>Satış</h3>
     ${(unlocked('gece')?mzRow():lockRow('mezat','Mezat Gecesi','gece'))+R('auction','mezat','#c23a2f','Online Mezat','Teklif ver, mal sat',open?`${open} açık`:'Bitti')}
@@ -3655,7 +3727,7 @@ function doRepair(id,free){const x=itemById(id);if(!x)return;const c=free?0:repC
 
 function startDay(){try{shutterSfx(true)}catch(e){}if(S.day>=1&&S.day<=6)setTimeout(()=>{if(S.day<=7)FT('day'+S.day+'_start')},50);
   const yd=(S.log||[]).reduce((t,l)=>t+(l.t==='gift'?0:(+l.amt||0)),0);S.day++;S.ci=0;S.phase='shop';S.log=[];eve='hub';AU=null;
-  PK=null;const msgs=locMorning().concat(liveMorning(),rivMorning(yd),muzeMorning(),stallMorning(),panoMorning(yd),evtMorning(),rehinMorning(),secMorning(),staffMorning(),labResults(),bankMorning(),shipMorning(),webMorning(),colCheck());
+  PK=null;const msgs=locMorning().concat(liveMorning(),rivMorning(yd),billMorning(yd),muzeMorning(),stallMorning(),panoMorning(yd),evtMorning(),rehinMorning(),secMorning(),staffMorning(),labResults(),bankMorning(),shipMorning(),webMorning(),colCheck());
   const ex=S.pending.splice(0);let fineTot=0;
   if(ex.length){let fine=0,rep=0;ex.forEach(e=>{fine+=has('z4')?r10(e.fine/2):e.fine;rep+=e.rep});S.money-=fine;fineTot=fine;addRep(-rep);shake=true;sfx.bad();
     msgs.push(`🚨 <b>Zabıta kapıda!</b> Sattığın sahte ${ex.map(e=>e.n).join(', ')} ortaya çıktı. Ceza ${fmt(fine)}, itibar −${rep}.`)}
@@ -5181,7 +5253,7 @@ function locPickCat(){let c=locPickCat0();if(CATW.some(w=>w.k===c.k)&&R()<.4)c=l
 function locPickCat0(){if(evtOn('yb26')&&R()<.12)return pick(EVCAT);const L=curLoc();const cats=L.cats.filter(id=>{const s=SERIES.find(x=>x.id===id);return !(s&&s.pack&&!packOwned(s.pack))});if(!cats.length||R()<.45)return pick(catPool());const id=pick(cats),s=SERIES.find(x=>x.id===id);return s?catOf(pick(s.ks)):pick(catPool())}
 const locBuy=()=>curLoc().buy,locRare=()=>curLoc().rare,locDay=()=>curLoc().day;
 function locMorning(){const out=[];S.locs=S.locs||['bit'];if(S.nextLoc){S.loc=S.nextLoc;S.nextLoc=null;const L=curLoc();out.push(`🚚 <b>${L.n}</b>'ndaki dükkânında ilk gün! ${L.d}`)}
-  const L=curLoc();if(L.rent){S.money-=L.rent;logT('fee',{n:'Kira: '+L.n,i:'🏠'},-L.rent);out.push(`🏠 ${L.n} kirası ödendi: <b>${fmt(L.rent)}</b>.`)}return out}
+  return out}
 const plaque=()=>{const L=curLoc();return `<div class="plaque" data-act="mah:sokak"><small>${L.dist}</small><b>${L.street}</b></div>`};
 /* map view */
 let MAPSEL=null;
@@ -5243,7 +5315,7 @@ function mapCard(){const L=LOCS.find(x=>x.id===MAPSEL);if(!L)return `<div class=
   else if(own)btn=`<button class="b teal" data-act="mapMove:${L.id}">Buraya Taşın<small>${S.phase==='dayEnd'?'yarın sabah açılır':'yarın sabah açılır'}</small></button>`;
   else btn=`<button class="b brass" data-act="mapBuy:${L.id}" ${repOk&&mon?'':'disabled'}>Satın Al<small>${fmt(L.price)}${!repOk?' · itibar '+L.rep+' gerekli':!mon?' · para yetmiyor':''}</small></button>`;
   return `<div class="mcard" style="--pc:${L.c}"><div class="mch"><span class="mci">${L.ic}</span><div style="min-width:0"><small>${L.dist}</small><b>${L.n}</b></div></div><p>${L.d}</p>
-    <div class="mstats"><div><small>Günlük kira</small><b>${L.rent?fmt(L.rent):'Yok'}</b></div><div><small>Alıcı bonusu</small><b class="${L.buy>1?'pos':''}">${L.buy>1?'+%'+Math.round((L.buy-1)*100):'—'}</b></div><div><small>Nadir şansı</small><b class="${L.rare>1?'pos':''}">×${L.rare}</b></div>
+    <div class="mstats"><div><small>${'Haftalık kira'}</small><b>${fmt((L.rent||60)*7)}</b></div><div><small>Alıcı bonusu</small><b class="${L.buy>1?'pos':''}">${L.buy>1?'+%'+Math.round((L.buy-1)*100):'—'}</b></div><div><small>Nadir şansı</small><b class="${L.rare>1?'pos':''}">×${L.rare}</b></div>
      <div><small>Müşteri/gün</small><b>${10+L.day}</b></div><div><small>Satıcılar</small><b>${SELL[sd].tag}</b></div><div><small>Alıcılar</small><b>${BUY[bd].tag}</b></div></div>
     <div class="mcats"><small>Revaçta</small><b>${cats}</b></div>${btn}</div>`}
 function mapRender(){const v=$('#mapv');if(!v)return;v.innerHTML=`<div class="mtop"><div><span class="lbl">Şehir Haritası</span><h2>İstanbul</h2></div><span class="mown">${(S.locs||['bit']).length} / ${LOCS.length} dükkân</span><button class="vclose" data-act="mapClose" aria-label="Kapat">✕</button></div>
@@ -5311,7 +5383,7 @@ function renderTop(){
     <div class="pill money" id="moneyPill">${coinSvg()}<div><span class="num" id="moneyV">${fmt(shownMoney==null?S.money:shownMoney)}</span><span class="cap">Kasa</span></div></div>
     <div class="pill rep">${ringSvg(S.rep)}<div><span class="num">${S.rep}</span><span class="cap">${rankOf(S.rep)}</span></div></div></div>
    <div class="dayStrip"><span class="dlabel">GÜN ${S.day}</span><div class="segs" aria-label="Bugün ${Math.min(S.ci,dayLen())} / ${dayLen()} müşteri">${segs}</div><span class="dcount">${Math.min(S.ci,dayLen())}/${dayLen()}</span>
-   <button class="mutebtn phbtn" data-act="phone" aria-label="Telefon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5.5" y="2" width="9" height="16" rx="2.2"/><path d="M9 15.2h2"/></svg></button>
+   <button class="mutebtn phbtn${billDue().length?' due':''}" data-act="phone" aria-label="Telefon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5.5" y="2" width="9" height="16" rx="2.2"/><path d="M9 15.2h2"/></svg></button>
    <button class="mutebtn" data-act="mapOpen" aria-label="Şehir haritası"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/><path d="M7 3v12M13 5v12"/></svg></button>
    <button class="mutebtn" data-act="toMenu" aria-label="Ana menü"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
    <button class="mutebtn" data-act="mute" aria-label="${S.mute?'Sesi aç':'Sesi kapat'}">${speakerSvg()}</button></div>`;
@@ -5619,6 +5691,7 @@ document.addEventListener('click',e=>{
   if(a==='mzStart'){mzStart();return}
   if(a.startsWith('pg')&&pgAct(a))return;
   if((a.startsWith('ph')||a.startsWith('ls')||a.startsWith('trip'))&&phAct(a))return;
+  if((a.startsWith('bPay:')||a==='bAll'||a.startsWith('bAuto:'))&&bAct(a))return;
   if(a==='mzCall'){mzCall();return}
   if(a==='mzHype'){mzHype();return}
   if(a==='mzPull'){mzPull();return}
