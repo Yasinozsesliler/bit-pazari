@@ -6575,7 +6575,7 @@ function viewLoop(ts){if(!VW)return;if(ts!==undefined){if(ts===VW.lf)return;VW.l
   if(VW.target!=null){VW.ry+=(VW.target-VW.ry)*.14;VW.rx+=(-8-VW.rx)*.1;if(Math.abs(VW.target-VW.ry)<.3){VW.ry=VW.target;VW.target=null}}
   else if(!VW.drag){VW.idle++;if(VW.idle>120&&!reduceMotion)VW.ry+=.25}
   if(XT&&XT.k==='mag'){VW.idle=0;VW.target=null}
-  if(V3&&ITEMART[VW.it.k]&&VW.target==null){const b0=Math.round(VW.ry/180)*180;if(!VW.drag&&VW.idle>120&&!reduceMotion)VW.ry=b0+Math.sin(performance.now()/1500)*20;VW.ry=Math.max(b0-28,Math.min(b0+28,VW.ry))}
+  if(V3&&ITEMART[VW.it.k]&&VW.target==null){const b0=Math.round(VW.ry/180)*180;if(!VW.drag&&VW.idle>120&&!reduceMotion)VW.ry=b0+Math.sin(performance.now()/1700)*8;VW.ry=Math.max(b0-12,Math.min(b0+12,VW.ry))}
   if(V3)v3render();if(XT&&XT.k==='mag')xtMagFrame();if(!V3)o.style.transform=`rotateX(${VW.rx}deg) rotateY(${VW.ry}deg)`;
   const n=((VW.ry%360)+360)%360,back=n>100&&n<260;
   const sl=$('#sideLbl');if(sl)sl.textContent=back?'ARKA':(n>=40&&n<=100)||(n>=260&&n<=320)?'YAN':'ÖN';
@@ -6789,13 +6789,19 @@ function v3open(canvas,it){const T=THREE;const w=canvas.clientWidth||320,h=canva
   const p2=new T.Mesh(cyl(1.38,1.46,.12,96),new T.MeshStandardMaterial({color:'#1c0e06',roughness:.6,envMapIntensity:.3}));p2.position.y=-.17;p2.receiveShadow=true;ped.add(p2);ped.position.y=-1.25;sc.add(ped);
   const shadowCatch=new T.Mesh(new T.CircleGeometry(1.25,64),new T.ShadowMaterial({opacity:.5}));shadowCatch.rotation.x=-Math.PI/2;shadowCatch.position.y=-1.14;shadowCatch.receiveShadow=true;sc.add(shadowCatch);
   const holder=new T.Group();sc.add(holder);key.target=holder;
-  V3={r,sc,cam,holder,model:null,ped,baseY:.3,it};v3set(it);r.render(sc,cam)}
+  V3={r,sc,cam,holder,model:null,ped,shc:shadowCatch,baseY:.3,it};v3set(it);r.render(sc,cam)}
 function v3set(it){const T=THREE;if(!V3)return;if(V3.model){V3.holder.remove(V3.model);gpuFree(V3.model)}
   const inner=buildModel(it);const bb=new T.Box3().setFromObject(inner),sz=new T.Vector3(),ct=new T.Vector3();bb.getSize(sz);bb.getCenter(ct);const s=2.05/Math.max(sz.x,sz.y,sz.z);
   inner.position.set(-ct.x,-ct.y,-ct.z);if(it.k!=='kart'){const st=new T.Mesh(new T.PlaneGeometry(.42/s,.42/s),new T.MeshStandardMaterial({map:stampTex(it),transparent:true,roughness:.6,metalness:.2}));st.position.set(ct.x,ct.y-sz.y*.15,bb.min.z-.004/s);st.rotation.y=Math.PI;inner.add(st)}
   else{const st=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshStandardMaterial({map:stampTex(it),transparent:true,roughness:.3,metalness:.5}));st.position.set(.36,-.62,-.017);st.rotation.y=Math.PI;inner.add(st)}
-  const m=new T.Group();m.add(inner);m.scale.setScalar(s);V3.holder.add(m);V3.model=m;V3.it=it}
-function v3render(){if(!V3||!V3.model)return;V3.model.rotation.set(VW.rx*Math.PI/180,VW.ry*Math.PI/180,0,'XYZ');V3.model.position.y=V3.baseY+Math.sin(performance.now()/900)*.04;V3.r.render(V3.sc,V3.cam)}
+  const m=new T.Group();m.add(inner);m.scale.setScalar(s);V3.holder.add(m);V3.model=m;V3.it=it;
+  const A=ITEMART[it.k],art=!!(A&&A._f&&A._hf);V3.art=art;V3.ped.visible=!art;V3.shc.visible=!art;
+  if(art){const k=1.22;m.scale.setScalar(s*k);V3.baseY=-.12;const hh=sz.y*s*k,ww=sz.x*s*k;
+    if(!V3.ash){const tx=ctex(256,256,(g,W,H)=>{const gr=g.createRadialGradient(W/2,H/2,0,W/2,H/2,W/2);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(.55,'rgba(0,0,0,.25)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H)});
+      V3.ash=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));V3.ash.rotation.x=-Math.PI/2;V3.sc.add(V3.ash)}
+    V3.ash.visible=true;V3.ash.scale.set(ww*1.05,ww*.42,1);V3.ash.position.set(0,V3.baseY-hh/2+.01,.05)}
+  else{V3.baseY=.3;if(V3.ash)V3.ash.visible=false}}
+function v3render(){if(!V3||!V3.model)return;if(V3.art){V3.model.rotation.set(-.115,VW.ry*Math.PI/180,0,'XYZ');V3.model.position.y=V3.baseY}else{V3.model.rotation.set(VW.rx*Math.PI/180,VW.ry*Math.PI/180,0,'XYZ');V3.model.position.y=V3.baseY+Math.sin(performance.now()/900)*.04}V3.r.render(V3.sc,V3.cam)}
 function v3close(){if(!V3)return;try{V3.r.dispose();V3.r.forceContextLoss&&V3.r.forceContextLoss()}catch(e){}V3=null}
 
 /* ---------- extra models ---------- */
@@ -7013,7 +7019,7 @@ function s3ArtOnc(g,A){const T=THREE;const grp=new T.Group();grp.add(mesh(cyl(.4
 /* ---- Çizim eşyalar için kabartma (2.5D) model ----
    Resmin saydamlık maskesinden kenarda 0, ortada en yüksek bir yükseklik haritası çıkarılır (yastık şişkinliği),
    üstüne parlaklıktan ince bir doku kabartması eklenir. Ön ve arka yüz ayrı yüzeylerdir; arka resim yoksa ön yüz aynalanır. */
-function artHeight(im){const N=72,W=im.width>=im.height?N:Math.max(8,Math.round(N*im.width/im.height)),H=im.width>=im.height?Math.max(8,Math.round(N*im.height/im.width)):N;
+function artHeight(im){const N=120,W=im.width>=im.height?N:Math.max(8,Math.round(N*im.width/im.height)),H=im.width>=im.height?Math.max(8,Math.round(N*im.height/im.width)):N;
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;
   const a=new Float32Array(W*H),l=new Float32Array(W*H);for(let i=0;i<W*H;i++){a[i]=d[i*4+3]/255;l[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255}
   /* kenardan uzaklık (çok geçişli bulanıklık ile yaklaşık), kare kökle yastık profili */
@@ -7032,7 +7038,7 @@ function artFace(T,im,hm,depth,back,flipU){const asp=im.width/im.height;const ge
   if(back&&!flipU)m.color.setScalar(.82);try{m.alphaToCoverage=true}catch(e){}
   const me=new T.Mesh(geo,m);me.castShadow=true;me.receiveShadow=true;return me}
 /* Arka yüz: ayrı çizim varsa o (yatay çevrilmiş UV ile), yoksa ön yüzün aynası. Aynı ızgara z'de aynalanır; kenarlar birebir çakışır */
-function artModel(A){const T=THREE,g=new T.Group(),dep=Math.min(.34,.16+.18*Math.min(1,A._f.width/A._f.height));
+function artModel(A){const T=THREE,g=new T.Group(),dep=Math.min(.22,.11+.11*Math.min(1,A._f.width/A._f.height));
   g.add(artFace(T,A._f,A._hf,dep,false,false));
   g.add(A._b&&A._hb?artFace(T,A._b,A._hb,dep*.8,true,true):artFace(T,A._f,A._hf,dep*.8,true,false));return g}
 let ARTN=0,ARTD=0;
@@ -7113,7 +7119,7 @@ function tdbGet(k){return new Promise(res=>{if(!TDB)return res(undefined);try{co
 function makeEnv(r){const T=THREE;const env=ctex(512,256,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#fff0d0');gr.addColorStop(.35,'#c98a4a');gr.addColorStop(.55,'#1f4a42');gr.addColorStop(1,'#050c0b');g.fillStyle=gr;g.fillRect(0,0,W,H);
   g.fillStyle='rgba(255,250,235,.95)';g.fillRect(W*.15,H*.12,W*.12,H*.14);g.fillRect(W*.62,H*.08,W*.18,H*.1);g.fillStyle='rgba(120,220,200,.5)';g.fillRect(W*.4,H*.3,W*.08,H*.1)});
   env.mapping=T.EquirectangularReflectionMapping;const pm=new T.PMREMGenerator(r);const t=pm.fromEquirectangular(env).texture;pm.dispose();return t}
-const thumbKey=it=>(ITEMART[it.k]?'a1|':'v2|')+[it.k,it.cond,it.cert&&it.cert.auth?'c'+it.cert.grade+(it.id||''):'',it.pl?it.pl.seed:'',it.k==='atki'||it.k==='krampon'?hashStr(it.id||'')%TEAMS.length:''].join('|');
+const thumbKey=it=>(ITEMART[it.k]?'a2|':'v2|')+[it.k,it.cond,it.cert&&it.cert.auth?'c'+it.cert.grade+(it.id||''):'',it.pl?it.pl.seed:'',it.k==='atki'||it.k==='krampon'?hashStr(it.id||'')%TEAMS.length:''].join('|');
 /* persistent thumbnail cache (IndexedDB) + background queue */
 let TDB=null,TDBready=false;const TQ=new Map();let TQrun=false;
 (function(){try{const rq=indexedDB.open('bitpazari-thumbs',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('t');rq.onsuccess=()=>{TDB=rq.result;try{const tx=TDB.transaction('t','readonly'),st=tx.objectStore('t'),cur=st.openCursor();let n=0;
