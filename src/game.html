@@ -2076,6 +2076,70 @@ nav button{letter-spacing:.03em;text-transform:none}
 .mzrc .r b{font-family:var(--serif);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.mzrc .r b.no{font-family:var(--body);font-size:12px;color:#52678b}
 .mzrc .t{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px}
 .mzrc .t small{font-size:12px;font-weight:900;color:#3a517a}.mzrc .t b{font-family:var(--serif);font-weight:700;font-size:26px;color:#1f5a3a}
+/* 1.18.1 · Mezat Gecesi: tiyatro salonu görünümü (kırmızı perde, ahşap, parşömen) */
+.mzwood{--wd1:#6b4223;--wd2:#4a2c15;--wd3:#2e1a0b;--gd:#d6a54c;--gd2:#f3d38a;--cr:#f4e6c8;gap:12px}
+.mzwood .mzcu,.mzwood .mzfl{display:block}
+.mzcu,.mzfl{display:none}
+.mzwood .mzbar{position:relative;padding:9px 12px;border-radius:12px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 23px),linear-gradient(180deg,#7a4b27,#4e2e16);box-shadow:inset 0 0 0 1.5px rgba(243,211,138,.55),inset 0 -3px 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.45)}
+.mzwood .mzbar .lot{background:linear-gradient(180deg,#3a2210,#261507);color:var(--cr);box-shadow:inset 0 0 0 1.5px var(--gd);font-size:13px;padding:4px 11px}
+.mzwood .mzbar .lot i{opacity:.75}
+.mzwood .mzbar b{position:absolute;left:50%;transform:translateX(-50%);font-size:19px;color:#fbe7b8;text-shadow:0 2px 0 rgba(0,0,0,.55);white-space:nowrap}
+.mzwood .mzbar .pr{gap:6px}.mzwood .mzbar .pr i{width:11px;height:11px;border-radius:50%;background:#2a1709;box-shadow:inset 0 0 0 1.5px rgba(214,165,76,.6)}
+.mzwood .mzbar .pr i.d{background:#8a6a3a}.mzwood .mzbar .pr i.c{background:radial-gradient(circle at 40% 35%,#ffe7a6,#d6a54c);box-shadow:0 0 6px rgba(255,210,120,.8)}
+.mzwood .mzst{height:236px;border-radius:14px;padding-bottom:14px;justify-content:flex-end;
+ background:radial-gradient(ellipse 34% 62% at 50% 34%,rgba(255,214,150,.38),transparent 70%),repeating-linear-gradient(90deg,#5a0c0c 0 6px,#8e1a1a 6px 14px,#a92424 14px 18px,#7a1414 18px 26px);
+ box-shadow:0 0 0 5px var(--wd2),0 0 0 6.5px var(--gd),0 0 0 10px var(--wd3),0 10px 22px rgba(0,0,0,.55);margin:6px 8px}
+.mzwood .mzst::before{z-index:1;top:-10px;width:230px;height:250px;background:linear-gradient(180deg,rgba(255,236,190,.34),rgba(255,226,170,.1) 70%,transparent);clip-path:polygon(40% 0,60% 0,92% 100%,8% 100%);filter:blur(4px)}
+.mzwood .mzst::after{z-index:3;height:30px;background:radial-gradient(circle at 50% 0,#b02626 0 70%,transparent 71%) 0 0/34px 30px repeat-x,linear-gradient(180deg,#9b1d1d,#6d1010);border:none;border-radius:0;box-shadow:0 3px 0 var(--gd),0 6px 8px rgba(0,0,0,.45);-webkit-mask:radial-gradient(circle at 17px 30px,transparent 9px,#000 9.5px) 0 0/34px 30px repeat-x;mask:radial-gradient(circle at 17px 30px,transparent 9px,#000 9.5px) 0 0/34px 30px repeat-x}
+.mzcu{position:absolute;z-index:2;top:0;bottom:44px;width:20%;background:repeating-linear-gradient(90deg,#6a0f0f 0 5px,#a72222 5px 11px,#c13434 11px 13px,#7c1515 13px 19px);box-shadow:0 0 14px rgba(0,0,0,.6)}
+.mzcu.l{left:0;border-radius:0 0 70% 0/0 0 30% 0;clip-path:polygon(0 0,100% 0,62% 58%,82% 100%,0 100%)}
+.mzcu.r{right:0;border-radius:0 0 0 70%/0 0 0 30%;clip-path:polygon(0 0,100% 0,100% 100%,18% 100%,38% 58%)}
+.mzcu::after{content:"";position:absolute;top:56%;width:26px;height:8px;border-radius:4px;background:linear-gradient(180deg,#ffe29a,#b37a22);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.mzcu.l::after{right:26%}.mzcu.r::after{left:26%}
+.mzfl{position:absolute;z-index:1;left:0;right:0;bottom:0;height:50px;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%),repeating-linear-gradient(90deg,#6e4322 0 1px,#8a5630 1px 46px),linear-gradient(180deg,#8a5630,#5a3418);border-top:3px solid #3b210e}
+.mzwood .mzped{z-index:2;margin-bottom:-6px}
+.mzwood .mzped .ic{width:112px;height:112px}.mzwood .mzped .tico{width:112px;height:112px}
+.mzwood .mzped::after{width:156px;height:30px;margin-top:-14px;border-radius:50%/40%;background:radial-gradient(ellipse at 50% 30%,#a56a3a,#6b3f1d 60%,#3d220d);box-shadow:inset 0 2px 0 rgba(255,220,160,.45),0 9px 0 -2px #4a2a12,0 12px 14px rgba(0,0,0,.6)}
+.mzwood .mzcap{z-index:2;margin-top:10px;padding:4px 16px 5px;border-radius:8px;background:linear-gradient(180deg,rgba(40,22,10,.88),rgba(24,12,5,.88));box-shadow:inset 0 0 0 1px rgba(214,165,76,.5)}
+.mzwood .mzcap b{font-size:18px;color:#fbe9bf;padding:0}
+.mzwood .mzcap small{color:#e6cf9f}
+.mzwood .mzstamp{z-index:4}
+.mzwood .mzbd{background:linear-gradient(180deg,#f8edd2,#ead6ac);box-shadow:inset 0 0 0 1px rgba(110,70,30,.35),0 0 0 5px var(--wd2),0 0 0 6.5px var(--gd),0 0 0 9px var(--wd3),0 8px 16px rgba(0,0,0,.5);margin:4px 8px;color:#2a1809}
+.mzwood .mzbd .l small{color:#6a4522}.mzwood .mzbd .l b{color:#24150a}
+.mzwood .mzbd .r{color:#2a1809}.mzwood .mzbd .r .pd{background:radial-gradient(circle at 40% 35%,#2c4a7a,#142846);box-shadow:0 0 0 2px #d6a54c;color:#fbe7b8;width:30px;height:30px;font-size:12px}
+.mzwood .mzmt small{color:#6a4522}.mzwood .mzmt .bar{height:7px;background:rgba(90,58,30,.22)}
+.mzwood .mzmt .bar i{background:linear-gradient(90deg,#c8923f,#7a4a22)}.mzwood .mzmt .bar em{width:4px;margin-left:-2px;background:#7a4a22;opacity:1;border-radius:2px;top:-5px;bottom:-5px}
+.mzwood .mzhall{gap:10px;padding:18px 8px 10px;border-radius:14px;align-items:flex-end;background:linear-gradient(180deg,transparent 58%,#5a3519 58%,#3b210e 100%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.mzwood .mzp{width:84px}
+.mzwood .mzp .med{position:relative;display:block;width:66px;height:76px;border-radius:50%/46%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#f3dcae,#b58a55 75%);box-shadow:0 0 0 3px #7a4a22,0 0 0 5.5px #d6a54c,0 0 0 7px #5a3518,0 6px 10px rgba(0,0,0,.55)}
+.mzwood .mzp .med svg{width:70px;height:88px;margin:2px 0 0 -2px}
+.mzwood .mzp small{position:relative;z-index:1;margin-top:10px;padding:3px 12px 4px;border-radius:7px;font-size:11.5px;color:#f6e3b4;background:linear-gradient(180deg,#6b4223,#3e230f);box-shadow:inset 0 0 0 1px rgba(214,165,76,.55),0 3px 5px rgba(0,0,0,.5)}
+.mzwood .mzp,.mzwood .mzp.lead{background:none!important;box-shadow:none!important;border-radius:0}.mzwood .mzp.lead{transform:translateY(-6px)}.mzwood .mzp.lead .med{width:76px;height:88px;box-shadow:0 0 0 3px #8a5a2a,0 0 0 6px #f3d38a,0 0 0 7.5px #6b4223,0 0 18px rgba(255,214,130,.6)}
+.mzwood .mzp.lead .med svg{width:80px;height:100px}
+.mzwood .mzp.lead small{color:#2a1809;background:linear-gradient(180deg,#f6dc98,#d6a54c)}
+.mzwood .mzp .pad{z-index:2;top:-4px;right:0;width:28px;height:28px;font-size:11px;color:#2a1809;background:radial-gradient(circle at 40% 35%,#fff6dc,#e9d5a8);box-shadow:0 0 0 2px #b8873a,0 2px 4px rgba(0,0,0,.5)}
+.mzwood .mzp .pad::after{background:#3b2a52;top:26px;height:18px}
+.mzwood .mzp.lead .pad{right:-4px;background:radial-gradient(circle at 40% 35%,#ffe9ad,#e0a947);box-shadow:0 0 0 2px #fff2c8,0 0 10px rgba(255,210,120,.8)}
+.mzwood .mzlog{padding:8px 14px 10px;border-radius:12px;background:linear-gradient(180deg,#f8edd2,#ecdab3);box-shadow:inset 0 0 0 1px rgba(110,70,30,.3),0 0 0 5px var(--wd2),0 0 0 6.5px var(--gd),0 0 0 9px var(--wd3),0 8px 16px rgba(0,0,0,.45);margin:4px 8px}
+.mzwood .mzlog .h{display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:15px;font-weight:700;color:#3a220e;padding-bottom:5px;margin-bottom:2px;border-bottom:1.5px solid rgba(110,70,30,.35)}
+.mzwood .mzlog .h .gv{width:18px;height:18px;color:#7a4a22}
+.mzwood .mzlog p{color:#3a2512;opacity:.85;border-top:1px solid rgba(110,70,30,.2);font-size:13px}
+.mzwood .mzlog p:last-child{opacity:1;color:#8a5a14;background:rgba(214,165,76,.22);margin:2px -8px 0;padding:5px 8px;border-radius:6px;border-top:none}
+.mzwood .mzham{background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 26px),linear-gradient(180deg,#8a5530,#5a331a)!important;color:#fbe7b8!important;font-family:var(--serif);font-size:26px;box-shadow:inset 0 0 0 2px #d6a54c,inset 0 0 0 4px #4a2a12,0 5px 0 #2e1a0b,0 10px 18px rgba(0,0,0,.45)!important;text-shadow:0 2px 0 rgba(0,0,0,.5);margin:2px 8px 0;width:calc(100% - 16px)}
+.mzwood .mzham .gv{width:32px;height:32px;color:#f3d38a}.mzwood .mzham .t small{font-family:var(--body);font-size:11.5px;color:#e6cf9f}
+.mzwood .mzham .dots i{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(214,165,76,.6)}.mzwood .mzham .dots i.on{background:#f3d38a}
+.mzwood .mzside{margin:0 8px}
+.mzwood .mzside .b{background:linear-gradient(180deg,#4a2c15,#2e1a0b)!important;color:#f3d38a!important;box-shadow:inset 0 0 0 1.5px rgba(214,165,76,.6),0 3px 0 #1a0e05!important}
+.mzwood .mzres{margin:0 8px}
+.mzwood .mzhall:has(.tk){gap:4px;padding:16px 4px 10px;background:linear-gradient(180deg,transparent 66%,#5a3519 66%,#3b210e 100%)}
+.mzwood .mzp.tk{flex:0 1 100px;width:auto;min-width:0;transition:transform .3s,filter .3s,opacity .3s}
+.mzwood .mzp.tk .tkp{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));pointer-events:none;user-select:none}
+.mzwood .mzp.tk small{margin-top:4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mzwood .mzp.tk.lead{flex-basis:118px;transform:translateY(-8px)}.mzwood .mzp.tk.lead .tkp{filter:drop-shadow(0 0 10px rgba(255,210,120,.75)) drop-shadow(0 6px 6px rgba(0,0,0,.55))}
+.mzwood .mzp.tk.up{animation:tkup .6s ease-out}@keyframes tkup{40%{transform:translateY(-12px) scale(1.04)}}
+.mzwood .mzp.tk.out{opacity:.45;filter:grayscale(.85)}
+
+
 .st-card:has(> .st-buy[data-act="buy:kese"]){display:none}.st-card.gone,.m3-row .gone{display:none}
 
 .uic{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.2em;fill:none;stroke:var(--emo,currentColor);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
@@ -3092,6 +3156,13 @@ function mzBidders(it){const n=clamp(3+(MZOPEN<=.5?1:0)-(MZOPEN>=.9?1:0)+((S.up&
   const names=[...regs];while(names.length<n){const nm=pick(NAMES);if(!names.includes(nm))names.push(nm)}
   const base=val(it)*(trendMul(it)||1)*(evBuyMul()||1);
   return names.slice(0,n).map((nm,i)=>{const r=S.regs&&S.regs[nm],warm=r&&r.m>=1?1.1:1;return {n:nm,no:11+((hashStr(nm)+i*37)%88),seed:hashStr(nm)*7+3,max:r10(base*(.72+Math.random()*.62)*warm),reg:!!r,exp:/Bey|Hanım|Dr\.|Mr\.|Mrs\.|Herr|Frau/.test(nm)&&Math.random()<.4,up:0,out:false}})}
+/* 1.18.1 · mezat teklifçileri: çerçeveli portreler (numaralı kürek resmin içinde) */
+const MZ_PT=[[12,'m',2],[44,'f',2],[18,'m',0],[7,'m',2],[55,'m',1],[23,'f',1],[31,'f',0],[62,'m',2],[19,'m',2],[88,'m',1]];
+function mzAge(n){return /Amca|Dayı|Teyze|Usta|Hanım|Bey/.test(n)?2:/Abi|Dr\./.test(n)?1:0}
+function mzAssignPt(bd){const used=new Set();bd.forEach(b=>{const g=genderOf(b.n,Math.random),ag=mzAge(b.n);
+  const free=MZ_PT.map((p,i)=>i).filter(i=>!used.has(i));const sc=i=>(MZ_PT[i][1]===g?0:10)+Math.abs(MZ_PT[i][2]-ag)+((hashStr(b.n)+i*7)%5)/10;
+  const best=free.sort((x,y)=>sc(x)-sc(y))[0];if(best==null)return;used.add(best);b.pt=best;b.no=MZ_PT[best][0]});return bd}
+{const _mzB=mzBidders;mzBidders=function(it){return mzAssignPt(_mzB(it))}}
 function mzStart(){const c=mzCands(),lots=MZSEL.map(id=>c.find(x=>x.id===id)).filter(Boolean).slice(0,3);if(!lots.length||S.money<mzFee())return;
   S.money-=mzFee();logT('fee',{n:'Mezat gecesi masrafı',i:'🔨'},-mzFee());S.mzDay=S.day;save();T('mezat_start',{lots:lots.length,open:MZOPEN});
   MZ={lots:lots.map(it=>({id:it.id,res:null,n:it.n,it})),i:-1,sum:0};mzNext()}
@@ -3129,15 +3200,15 @@ function mzLive(){const z=MZ;
      <button class="b brass mzgo" data-act="mzEnd">${'Kepenge dön'}</button></div>`}
   const it=z.it,ld=z.lead,lb=z.bd.find(b=>b.n===ld),nx=['Bir!','İki!','Satıldı!'][z.calls]||'Satıldı!',now=Date.now(),est=val(it)||1,ratio=z.cur/est;
   const STAMP={sold:'Satıldı!',unsold:'Alıcı çıkmadı',pulled:'Geri çekildi',fake:'Lot iptal'};
-  return `<div class="eve mz2 mzlv">
+  return `<div class="eve mz2 mzlv${z.live?'':' mzwood'}">
    <div class="mzbar"><span class="lot">${'Lot'} ${z.i+1}<i>/${z.lots.length}</i></span><b>${'Mezat Gecesi'}</b><span class="pr">${z.lots.map((l,k)=>`<i class="${k<z.i?'d':k===z.i?'c':''}"></i>`).join('')}</span></div>
-   <div class="mzst"><div class="mzped"><span class="ic">${icon(it)}</span></div><div class="mzcap"><b>${esc(it.n)}</b><small>${'Tahmini'} ${fmt(val(it))}</small></div>
+   <div class="mzst"><i class="mzcu l"></i><i class="mzcu r"></i><i class="mzfl"></i><div class="mzped"><span class="ic">${icon(it)}</span></div><div class="mzcap"><b>${esc(it.n)}</b><small>${'Tahmini'} ${fmt(val(it))}</small></div>
     ${z.fin?`<div class="mzstamp ${z.fin}">${STAMP[z.fin]}${z.fin==='sold'?`<small>${fmt(z.cur)}</small>`:''}</div>`:''}</div>
    <div class="mzbd"><div class="l"><small>${z.bids?'En yüksek teklif':'Açılış'}</small><b>${fmt(z.cur)}</b></div>
     ${lb?`<div class="r"><span class="pd">${lb.no}</span>${esc(shortName(lb.n))}</div>`:`<div class="r none">${'Henüz el kalkmadı'}</div>`}
     <div class="mzmt"><span class="bar"><i style="width:${Math.min(100,ratio/1.6*100).toFixed(1)}%"></i><em style="left:${(100/1.6).toFixed(1)}%"></em></span><small>${'Tahmine göre'} ${pct(Math.round(ratio*100))}</small></div></div>
-   <div class="mzhall">${z.bd.map(b=>`<div class="mzp${b.n===ld?' lead':''}${now-b.up<900?' up':''}${b.out?' out':''}"><i class="pad">${b.no}</i>${avatar(b.seed,b.n===ld?.7:b.out?-.4:.1,{name:b.n})}<small>${esc(shortName(b.n))}${b.reg?' ♥':''}</small></div>`).join('')}</div>
-   <div class="mzlog"><span class="h">${'Salon'}</span>${z.feed.slice(-4).map(f=>`<p>${esc(f)}</p>`).join('')}</div>
+   <div class="mzhall">${z.bd.map(b=>`<div class="mzp${b.n===ld?' lead':''}${now-b.up<900?' up':''}${b.out?' out':''}${b.pt!=null&&!z.live?' tk':''}">${b.pt!=null&&!z.live?`<img class="tkp" src="cust/tk${b.pt}.webp" alt="" draggable="false">`:`<i class="pad">${b.no}</i><span class="med">${avatar(b.seed,b.n===ld?.7:b.out?-.4:.1,{name:b.n})}</span>`}<small>${esc(shortName(b.n))}${b.reg?' ♥':''}</small></div>`).join('')}</div>
+   <div class="mzlog"><span class="h">${MZ_GV}${'Salon'}</span>${z.feed.slice(-4).map(f=>`<p>${esc(f)}</p>`).join('')}</div>
    ${z.fin?`<div class="mzres"><button class="b brass" data-act="mzNext">${z.i+1<z.lots.length?'Sıradaki lot':'Mezatı kapat'}</button></div>`
      :`<div class="mzctl"><button class="b brass mzham" data-act="mzCall">${MZ_GV}<span class="t">${nx}<small>${z.calls===2?'Çekici vur':'Say ve bekle'}</small></span><span class="dots">${[0,1,2].map(k=>`<i class="${k<z.calls?'on':''}"></i>`).join('')}</span></button>
       <div class="mzside"><button class="b ghost" data-act="mzHype" ${z.hype?'disabled':''}>${'Gaz ver'}</button><button class="b ghost" data-act="mzPull">${'Geri çek'}</button></div></div>`}</div>`}
