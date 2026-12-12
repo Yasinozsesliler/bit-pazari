@@ -5934,7 +5934,7 @@ const SIGN={ok:['İmza akıcı ve tek hamlede atılmış. Mürekkep yaşına uyg
 function inspectItem(it){if(!it||it.chest||it.known.insp)return false;
   it.known.insp=true;const base=it.appear,e2=has('e2');it.known.lo=r10(base*(e2?rf(.93,.97):rf(.78,.9)));it.known.hi=r10(base*(e2?rf(1.03,1.07):rf(1.1,1.22)));
   if(it.rar)setTimeout(()=>{if(it.rar===3)legendReveal(it);else{toast(`✨ ${RN[it.rar]} parça! Değeri ${RMUL[it.rar]} kat.`);sfx.ok()}},700);
-  it.known.suspect=it.fake?R()<(has('e1')?.92:.72):R()<(has('e1')?.02:.1);if(has('k3')&&JEWEL.has(it.k)){it.known.expert=true;it.known.suspect=it.fake;it.known.lo=it.known.hi=it.fake?it.worth:val(it)}if(it.fake&&it.known.suspect)stat('fakeSpot');gainXP(4);const sg=(CAT.find(c=>c.k===it.k)||{}).sp&&it.n.startsWith('İmzalı');it.known.note=pick(sg?(it.known.suspect?SIGN.bad:SIGN.ok):(it.known.suspect?BACKNOTE.bad:BACKNOTE.ok));save();return true}
+  it.known.suspect=it.fake?R()<(has('e1')?.92:.72):R()<(has('e1')?.02:.1);if(has('k3')&&JEWEL.has(it.k)){it.known.expert=true;it.known.suspect=it.fake;it.known.lo=it.known.hi=it.fake?it.worth:val(it)}if(it.fake&&it.known.suspect)stat('fakeSpot');gainXP(4);const sg=(CAT.find(c=>c.k===it.k)||{}).sp&&it.n.startsWith('İmzalı');it.known.note=pick(sg?(it.known.suspect?SIGN.bad:SIGN.ok):(it.known.suspect?BACKNOTE.bad:BACKNOTE.ok));setTimeout(save,700);return true}
 /* ---------- Ekspertiz aletleri: büyüteç, UV lamba, terazi ---------- */
 let XT=null;
 const METAL=new Set([...WATCH,...JEWEL,'sikke','madalya','kupa','semaver','cezve','ibrik','tabaka','pusula','durbun','koldugme','cakmak','kalem']);
@@ -7293,7 +7293,7 @@ function viewLoop(ts){if(!VW)return;if(ts!==undefined){if(ts===VW.lf)return;VW.l
   if(V3)v3render();if(XT&&XT.k==='mag')xtMagFrame();if(!V3)o.style.transform=`rotateX(${VW.rx}deg) rotateY(${VW.ry}deg)`;
   const n=((VW.ry%360)+360)%360,back=n>100&&n<260;
   const sl=$('#sideLbl');if(sl)sl.textContent=back?'ARKA':(n>=40&&n<=100)||(n>=260&&n<=320)?'YAN':'ÖN';
-  if(back&&!VW.seen){VW.seen=true;if(inspectItem(VW.it)){if(V3)v3set(VW.it);if(VW.it.k==='kart'){const fr=document.querySelector('#obj .front');if(fr)fr.innerHTML=cardSvg(VW.it)+'<span class="sheen"></span>'}const s=$('#stamp');if(s){s.classList.toggle('blur',VW.it.known.suspect);s.childNodes[0].nodeValue=VW.it.known.suspect?'??':'✓'}
+  if(back&&!VW.seen){VW.seen=true;if(inspectItem(VW.it)){if(V3)v3stamp(VW.it);if(VW.it.k==='kart'){const fr=document.querySelector('#obj .front');if(fr)fr.innerHTML=cardSvg(VW.it)+'<span class="sheen"></span>'}const s=$('#stamp');if(s){s.classList.toggle('blur',VW.it.known.suspect);s.childNodes[0].nodeValue=VW.it.known.suspect?'??':'✓'}
       const vi=$('#vinfo');if(vi)vi.innerHTML=viewerInfo();VW.it.known.suspect?sfx.bad():sfx.ok();toast(VW.it.known.suspect?'Damga şüpheli görünüyor!':'Damga temiz görünüyor')}}
   requestAnimationFrame(viewLoop)}
 
@@ -7504,10 +7504,12 @@ function v3open(canvas,it){const T=THREE;const w=canvas.clientWidth||320,h=canva
   const shadowCatch=new T.Mesh(new T.CircleGeometry(1.25,64),new T.ShadowMaterial({opacity:.5}));shadowCatch.rotation.x=-Math.PI/2;shadowCatch.position.y=-1.14;shadowCatch.receiveShadow=true;sc.add(shadowCatch);
   const holder=new T.Group();sc.add(holder);key.target=holder;
   V3={r,sc,cam,holder,model:null,ped,shc:shadowCatch,baseY:.3,it};v3set(it);r.render(sc,cam)}
+/* 1.18.1: arkası ilk görülünce tüm modeli yeniden kurmak yerine yalnız damga dokusunu değiştir (çevirirken takılma) */
+function v3stamp(it){if(!V3)return;const st=V3.stamp;if(!st||!st.material||V3.it!==it){v3set(it);return}const old=st.material.map;st.material.map=stampTex(it);st.material.needsUpdate=true;if(old)setTimeout(()=>{try{old.dispose()}catch(e){}},400)}
 function v3set(it){const T=THREE;if(!V3)return;if(V3.model){V3.holder.remove(V3.model);gpuFree(V3.model)}
   const inner=buildModel(it);const bb=new T.Box3().setFromObject(inner),sz=new T.Vector3(),ct=new T.Vector3();bb.getSize(sz);bb.getCenter(ct);const s=2.05/Math.max(sz.x,sz.y,sz.z);
-  inner.position.set(-ct.x,-ct.y,-ct.z);if(it.k!=='kart'){const st=new T.Mesh(new T.PlaneGeometry(.42/s,.42/s),new T.MeshStandardMaterial({map:stampTex(it),transparent:true,roughness:.6,metalness:.2}));st.position.set(ct.x,ct.y-sz.y*.15,bb.min.z-.004/s);st.rotation.y=Math.PI;inner.add(st)}
-  else{const st=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshStandardMaterial({map:stampTex(it),transparent:true,roughness:.3,metalness:.5}));st.position.set(.36,-.62,-.017);st.rotation.y=Math.PI;inner.add(st)}
+  inner.position.set(-ct.x,-ct.y,-ct.z);if(it.k!=='kart'){const st=new T.Mesh(new T.PlaneGeometry(.42/s,.42/s),new T.MeshStandardMaterial({map:stampTex(it),transparent:true,roughness:.6,metalness:.2}));st.position.set(ct.x,ct.y-sz.y*.15,bb.min.z-.004/s);st.rotation.y=Math.PI;inner.add(st);V3.stamp=st}
+  else{const st=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshStandardMaterial({map:stampTex(it),transparent:true,roughness:.3,metalness:.5}));st.position.set(.36,-.62,-.017);st.rotation.y=Math.PI;inner.add(st);V3.stamp=st}
   const m=new T.Group();m.add(inner);m.scale.setScalar(s);V3.holder.add(m);V3.model=m;V3.it=it;
   const A=ITEMART[it.k],art=!!(A&&A._f&&A._hf);V3.art=art;V3.ped.visible=!art;V3.shc.visible=!art;
   if(art){const k=1.22;m.scale.setScalar(s*k);V3.baseY=-.12;const hh=sz.y*s*k,ww=sz.x*s*k;
