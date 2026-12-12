@@ -27,6 +27,16 @@ vs=req('GET',f'/v1/apps/{AID}/appStoreVersions',params={'filter[platform]':'IOS'
 for v in vs:print('ver',v['id'],v['attributes']['versionString'],v['attributes']['appStoreState'])
 EDIT={'PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED','INVALID_BINARY'}
 v=next((x for x in vs if x['attributes']['versionString']==VER),None) or next((x for x in vs if x['attributes']['appStoreState'] in EDIT),None)
+old=next((x for x in vs if x['attributes']['versionString']!=VER and x['attributes']['appStoreState'] in('WAITING_FOR_REVIEW','IN_REVIEW')),None)
+if old and os.environ.get('REPLACE_OLD')=='1':
+    for sb in req('GET','/v1/reviewSubmissions',params={'filter[app]':AID,'filter[platform]':'IOS','filter[state]':'WAITING_FOR_REVIEW,IN_REVIEW'})['data']:
+        req('PATCH','/v1/reviewSubmissions/'+sb['id'],json={'data':{'type':'reviewSubmissions','id':sb['id'],'attributes':{'canceled':True}}});print('canceled submission',sb['id'],old['attributes']['versionString'])
+    for i in range(40):
+        st=req('GET','/v1/appStoreVersions/'+old['id'])['data']['attributes']['appStoreState'];print('old state',st,flush=True)
+        if st in EDIT:break
+        time.sleep(15)
+    vs=req('GET',f'/v1/apps/{AID}/appStoreVersions',params={'filter[platform]':'IOS','limit':10})['data']
+    v=next((x for x in vs if x['attributes']['versionString']==VER),None) or next((x for x in vs if x['attributes']['appStoreState'] in EDIT),None)
 if v and v['attributes']['appStoreState'] in('WAITING_FOR_REVIEW','IN_REVIEW'):
     sys.exit('version already in review: '+v['attributes']['appStoreState'])
 if v is None:
@@ -38,6 +48,43 @@ req('PATCH',f'/v1/appStoreVersions/{VID}/relationships/build',json={'data':{'typ
 for l in req('GET',f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']:
     loc=l['attributes']['locale'];txt=NOTES.get(loc) or (NOTES['tr'] if loc.startswith('tr') else NOTES['en-US'])
     req('PATCH','/v1/appStoreVersionLocalizations/'+l['id'],json={'data':{'type':'appStoreVersionLocalizations','id':l['id'],'attributes':{'whatsNew':txt}}});print('notes',loc)
+# ekran görüntüleri (SHOTS_DIR verilmişse Türkçe sayfadaki iPhone görselleri yenilenir; hata olursa gönderim durmaz)
+import glob,hashlib
+def shots(VID):
+    SH=os.environ.get('SHOTS_DIR','');fs=sorted(glob.glob(SH+'/*.jpg')+glob.glob(SH+'/*.png')) if SH else []
+    if not fs:print('shots: yok');return
+    for l in req('GET',f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']:
+        if not l['attributes']['locale'].startswith('tr'):continue
+        sets=req('GET',f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets",params={'limit':50})['data']
+        for x in sets:print('set',x['attributes']['screenshotDisplayType'],x['id'])
+        st=next((x for x in sets if x['attributes']['screenshotDisplayType']=='APP_IPHONE_67'),None)
+        if not st:st=req('POST','/v1/appScreenshotSets',json={'data':{'type':'appScreenshotSets','attributes':{'screenshotDisplayType':'APP_IPHONE_67'},'relationships':{'appStoreVersionLocalization':{'data':{'type':'appStoreVersionLocalizations','id':l['id']}}}}})['data']
+        SID=st['id']
+        for o in req('GET',f'/v1/appScreenshotSets/{SID}/appScreenshots',params={'limit':50})['data']:req('DELETE','/v1/appScreenshots/'+o['id'])
+        ids=[]
+        for f in fs:
+            b=open(f,'rb').read()
+            d=req('POST','/v1/appScreenshots',json={'data':{'type':'appScreenshots','attributes':{'fileName':os.path.basename(f),'fileSize':len(b)},'relationships':{'appScreenshotSet':{'data':{'type':'appScreenshotSets','id':SID}}}}})['data']
+            for op in d['attributes']['uploadOperations']:
+                h={x['name']:x['value'] for x in op.get('requestHeaders',[])}
+                r=requests.request(op['method'],op['url'],headers=h,data=b[op['offset']:op['offset']+op['length']]);r.raise_for_status()
+            req('PATCH','/v1/appScreenshots/'+d['id'],json={'data':{'type':'appScreenshots','id':d['id'],'attributes':{'uploaded':True,'sourceFileChecksum':hashlib.md5(b).hexdigest()}}})
+            ids.append(d['id']);print('shot',os.path.basename(f),d['id'],flush=True)
+        for i in range(30):
+            sts=[req('GET','/v1/appScreenshots/'+x)['data']['attributes'].get('assetDeliveryState',{}).get('state') for x in ids]
+            print('states',sts,flush=True)
+            if all(x=='COMPLETE' for x in sts):break
+            if any(x=='FAILED' for x in sts):print('shot FAILED');break
+            time.sleep(10)
+        req('PATCH',f'/v1/appScreenshotSets/{SID}/relationships/appScreenshots',json={'data':[{'type':'appScreenshots','id':x} for x in ids]});print('order set')
+        # eski boyutlardaki iPhone görselleri kalırsa bazı cihazlarda eskiler görünür: onları temizle
+        for x in sets:
+            t=x['attributes']['screenshotDisplayType']
+            if x['id']!=SID and t.startswith('APP_IPHONE'):
+                for o in req('GET',f"/v1/appScreenshotSets/{x['id']}/appScreenshots",params={'limit':50})['data']:req('DELETE','/v1/appScreenshots/'+o['id'])
+                print('cleared',t)
+try:shots(VID)
+except Exception as e:print('shots error (gönderim devam ediyor):',e)
 # submission
 subs=req('GET','/v1/reviewSubmissions',params={'filter[app]':AID,'filter[platform]':'IOS','filter[state]':'READY_FOR_REVIEW,UNRESOLVED_ISSUES'})['data']
 sid=subs[0]['id'] if subs else req('POST','/v1/reviewSubmissions',json={'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})['data']['id']

@@ -13,8 +13,24 @@ jobs:
       ASC_ISSUER_ID: 92538e79-b529-4f31-b67e-b78ad2429c3d
       VER: ${{ inputs.version }}
       BUILD: ${{ inputs.build }}
-      NOTES_TR: "Büyük görsel yenilik!\n• 375 eşya yeniden elle çizildi, 3B kabartmalı ve daha gerçekçi\n• Yeni elle çizilmiş müşteriler\n• Ahşap-pirinç yeni teklif ekranı\n• Eski harita tarzında İstanbul haritası\n• Yeni koleksiyon figürleri\n• Kasma ve donma düzeltmeleri, daha akıcı oyun"
-      NOTES_EN: "Big visual update!\n• 375 items redrawn by hand, with 3D relief and a more realistic look\n• New hand-drawn customers\n• New wood and brass offer screen\n• Vintage-style Istanbul map\n• New collectible figures\n• Lag and freeze fixes, smoother gameplay"
+      NOTES_TR: "Büyük güncelleme!
+• Yeni Mezat Gecesi: kırmızı perdeli salon ve elle çizilmiş teklifçiler
+• Pazargram: parçalarını paylaş, takipçi topla, canlı yayında mezat aç
+• Cebinde telefon: araba, ev ve tatil al, statün arttıkça kazancın artsın
+• Haftalık faturalar: dükkân kirası, vergi, elektrik
+• Yeni ahşap üst panel
+• Korsan ve Denizci Sandığı: 32 yeni parça, 8'i herkese ücretsiz
+• Eşyayı çevirirken takılma ve ekran titremesi düzeltildi"
+      NOTES_EN: "Big update!
+• New Auction Night: a red-curtain hall with hand-drawn bidders
+• Pazargram: share your pieces, gain followers, run live-stream auctions
+• A phone in your pocket: buy cars, homes and trips; more status means bigger earnings
+• Weekly bills: shop rent, taxes, electricity
+• New wooden top panel
+• Pirate & Sailor Chest: 32 new pieces, 8 free for everyone
+• Fixed stutter when flipping items and screen jitter"
+      SHOTS_DIR: store/appstore-1.18
+      REPLACE_OLD: "1"
     steps:
       - uses: actions/checkout@v4
       - run: pip install pyjwt cryptography requests
