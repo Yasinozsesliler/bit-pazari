@@ -2232,7 +2232,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:214748
 .mapv{background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 30px),linear-gradient(180deg,#3d2716,#24170c)!important}
 .mapv .mtabs button.on{background:linear-gradient(180deg,#e7bd5c,#cf9c3e)!important;color:#2a1a0c!important}
 .mapv .mbox{box-shadow:0 0 0 3px #a87a2e,0 0 0 6px #2c1b0e,0 14px 30px rgba(0,0,0,.5)!important}
-.st-fig{display:flex;gap:4px;justify-content:center}.st-fig img{width:15%;max-width:56px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}</style>
+.st-fig{display:flex;gap:4px;justify-content:center}.st-fig img{width:15%;max-width:56px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+/* 1.17.0: 3B sahne panel değişince büyüyüp küçülmesin (satış anında WebGL tamponları yeniden ayrılıyordu = takılma) */
+.scene.s3{flex-grow:0}
+</style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <div id="app">
@@ -3368,8 +3371,8 @@ function gfxWatch(o,dt){if(!(dt>0)||dt>250)return false;o._fs=o._fs==null?dt:o._
 let LASTIN=0;['pointerdown','input','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{LASTIN=Date.now()},{passive:true,capture:true}));
 let MH=null,MHI=0,MHITEMS=null;
 /* 1.16.3: GPU belleğini eksiksiz bırak (map dışındaki dokular da: bumpMap, emissiveMap…) */
-function gpuFreeMat(m){if(!m)return;try{for(const k in m){const v=m[k];if(v&&v.isTexture)v.dispose()}m.dispose()}catch(e){}}
-function gpuFree(root){if(!root||!root.traverse)return;root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(gpuFreeMat)})}
+function gpuFreeMat(m){if(!m||(m.userData&&m.userData.keep))return;try{for(const k in m){const v=m[k];if(v&&v.isTexture&&!(v.userData&&v.userData.keep))v.dispose()}m.dispose()}catch(e){}}
+function gpuFree(root){if(!root||!root.traverse)return;root.traverse(o=>{if(o.geometry&&!(o.geometry.userData&&o.geometry.userData.keep))o.geometry.dispose();if(o.material)[].concat(o.material).forEach(gpuFreeMat)})}
 function gpuKill(r){try{r.dispose();r.forceContextLoss&&r.forceContextLoss()}catch(e){}}
 function mhFree(){if(!MH)return;MH.run=false;try{gpuFree(MH.sc);if(MH.sc.environment)MH.sc.environment.dispose()}catch(e){}gpuKill(MH.r);try{MH.cv.remove()}catch(e){}MH=null}
 function mhItems(){if(!MHITEMS)MHITEMS=MH_SHOW.map(o=>{const it=newItemBase(catOf(o.k),{cond:5,fake:false});return Object.assign(it,{rar:o.r,_sub:o.s})});return MHITEMS}
@@ -7029,14 +7032,20 @@ function artHeight(im){const N=120,W=im.width>=im.height?N:Math.max(8,Math.round
   
   for(let i=0;i<W*H;i++){const e=Math.max(0,Math.min(1,(h[i]-.5)/.5)),v=e*e*(3-2*e)*(a[i]>.5?1:0);h[i]=v*(.9+(l[i]-.5)*.14)}
   return {W,H,d:h}}
-function artFace(T,im,hm,depth,back,flipU){const asp=im.width/im.height;const geo=new T.PlaneGeometry(asp,1,hm.W-1,hm.H-1);const pos=geo.attributes.position;
+function artFace0(T,im,hm,depth,back,flipU){const asp=im.width/im.height;const geo=new T.PlaneGeometry(asp,1,hm.W-1,hm.H-1);const pos=geo.attributes.position;
   for(let i=0;i<pos.count;i++)pos.setZ(i,hm.d[i]*depth*(back?-1:1));
   if(flipU){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i))}
   geo.computeVertexNormals();
   const tex=new T.Texture(im);tex.needsUpdate=true;tex.encoding=T.sRGBEncoding;tex.anisotropy=4;
   const m=new T.MeshStandardMaterial({map:tex,emissiveMap:tex,emissive:new T.Color(1,1,1),emissiveIntensity:back?.3:.42,roughness:.5,metalness:.08,alphaTest:.5,side:back?T.BackSide:T.FrontSide});
   if(back&&!flipU)m.color.setScalar(.82);try{m.alphaToCoverage=true}catch(e){}
-  const me=new T.Mesh(geo,m);me.castShadow=true;me.receiveShadow=true;return me}
+  return {geo,m}}
+/* 1.17.0: kabartma ağı + doku + malzeme önbelleği — raflar yeniden kurulurken (satış/alış anı) tekrar hesaplanmaz */
+const ARTC=new Map(),ARTC_MAX=60;
+function artFace(T,im,hm,depth,back,flipU){const key=im.src+'|'+depth.toFixed(3)+'|'+(back?1:0)+(flipU?1:0);let e=ARTC.get(key);
+  if(e){ARTC.delete(key);ARTC.set(key,e)}else{e=artFace0(T,im,hm,depth,back,flipU);e.geo.userData.keep=1;e.m.userData.keep=1;if(e.m.map)e.m.map.userData.keep=1;ARTC.set(key,e);
+    while(ARTC.size>ARTC_MAX){const k0=ARTC.keys().next().value,o=ARTC.get(k0);ARTC.delete(k0);o.geo.userData.keep=0;o.m.userData.keep=0;if(o.m.map)o.m.map.userData.keep=0}}
+  const me=new T.Mesh(e.geo,e.m);me.castShadow=true;me.receiveShadow=true;return me}
 /* Arka yüz: ayrı çizim varsa o (yatay çevrilmiş UV ile), yoksa ön yüzün aynası. Aynı ızgara z'de aynalanır; kenarlar birebir çakışır */
 function artModel(A){const T=THREE,g=new T.Group(),dep=Math.min(.22,.11+.11*Math.min(1,A._f.width/A._f.height));
   g.add(artFace(T,A._f,A._hf,dep,false,false));
@@ -7077,7 +7086,7 @@ function s3Pet(){const T=THREE,pt=(S.cos&&S.cos.pet)||'yok';if(S3.psig===pt)retu
 function s3Fg(){const r2=S3.r2;if(r2){if(r2._w!==S3.w||r2._h!==S3.h){r2.setSize(S3.w,S3.h,false);r2._w=S3.w;r2._h=S3.h}r2.setClearColor(0,0);r2.render(S3.fs,S3.cam);return}
   S3.r.setClearColor(0,0);S3.r.render(S3.fs,S3.cam);const fg=S3.fg,dpr=S3.r.getPixelRatio();const W=Math.round(S3.w*dpr),H=Math.round(S3.h*dpr);if(fg.width!==W||fg.height!==H){fg.width=W;fg.height=H}S3.fx.clearRect(0,0,W,H);try{S3.fx.drawImage(S3.cv,0,0,W,H)}catch(e){}}
 function s3Draw(){const host=$('#s3d');if(!host||!S3)return;const w=host.clientWidth||360,h=host.clientHeight||360;
-  if(w!==S3.w||h!==S3.h){S3.w=w;S3.h=h;S3.r.setSize(w,h,false);const a=w/h;S3.cam.aspect=a;
+  if(Math.abs(w-S3.w)>12||Math.abs(h-S3.h)>12){S3.w=w;S3.h=h;S3.r.setSize(w,h,false);const a=w/h;S3.cam.aspect=a;
     const needW=6.9,dist=9;S3.cam.fov=Math.max(40,2*Math.atan(needW/2/dist/a)*180/Math.PI);S3.cam.updateProjectionMatrix();S3.cam.lookAt(0,1.78,-3)}
   const T=THREE,t=Math.tan(S3.cam.fov*Math.PI/360),a=S3.cam.aspect,h2=S3.h||360;
   const topY=1.75+(-1+2*(84/h2))*t*(6-1.55);S3.desk.position.set(0,topY,2.0);
@@ -8042,7 +8051,7 @@ s3Window=function(){const T=THREE;if(!S3.arch)return;const p=S.phase==='dayEnd'?
   if(S3.wl){S3.wl.color.set(['#ffcf9a','#e8f0ff','#ff9a52','#7a8ab8'][b]);S3.wl.intensity=rain?.4:[.9,.6,1.3,.35][b]}
   if(S3.shaft){S3.shaft.material.opacity=rain?.25:[.8,.45,1,.18][b];S3.shaft.material.color.set(['#ffd9a8','#f4f2ea','#ffb070','#9aa8d0'][b])}};
 s3Draw=function(){const host=$('#s3d');if(!host||!S3)return;const w=host.clientWidth||360,h=host.clientHeight||360;
-  if(w!==S3.w||h!==S3.h){S3.w=w;S3.h=h;S3.r.setSize(w,h,false);const a=w/h;S3.cam.aspect=a;
+  if(Math.abs(w-S3.w)>12||Math.abs(h-S3.h)>12){S3.w=w;S3.h=h;S3.r.setSize(w,h,false);const a=w/h;S3.cam.aspect=a;
     const needW=6.9,dist=9;S3.cam.fov=Math.max(40,2*Math.atan(needW/2/dist/a)*180/Math.PI);S3.cam.updateProjectionMatrix();S3.cam.lookAt(0,1.78,-3)}
   const T=THREE,t=Math.tan(S3.cam.fov*Math.PI/360),a=S3.cam.aspect,h2=S3.h||360;
   const topY=1.75+(-1+2*(84/h2))*t*(6-1.55);S3.desk.position.set(0,topY,2.0);
