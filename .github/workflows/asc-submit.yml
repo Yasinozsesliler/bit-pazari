@@ -1,0 +1,21 @@
+name: App Store incelemesine gönder
+on:
+  workflow_dispatch:
+    inputs:
+      version: {required: true}
+      build: {required: true}
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID: 6328BZ8U27
+      ASC_ISSUER_ID: 92538e79-b529-4f31-b67e-b78ad2429c3d
+      VER: ${{ inputs.version }}
+      BUILD: ${{ inputs.build }}
+      NOTES_TR: "Büyük görsel yenilik!\n• 375 eşya yeniden elle çizildi, 3B kabartmalı ve daha gerçekçi\n• Yeni elle çizilmiş müşteriler\n• Ahşap-pirinç yeni teklif ekranı\n• Eski harita tarzında İstanbul haritası\n• Yeni koleksiyon figürleri\n• Kasma ve donma düzeltmeleri, daha akıcı oyun"
+      NOTES_EN: "Big visual update!\n• 375 items redrawn by hand, with 3D relief and a more realistic look\n• New hand-drawn customers\n• New wood and brass offer screen\n• Vintage-style Istanbul map\n• New collectible figures\n• Lag and freeze fixes, smoother gameplay"
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - run: python scripts/asc_submit.py
