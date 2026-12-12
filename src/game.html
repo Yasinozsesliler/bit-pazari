@@ -921,7 +921,7 @@ nav button{font-size:10px;letter-spacing:.04em;padding-inline:2px}
 .kq-who .pav{width:18px;height:18px;font-size:9px}
 .kq-tags{display:flex;flex-wrap:wrap;gap:4px}
 .kq-tag{display:inline-block;line-height:1.3;font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 7px;border:1px solid;white-space:nowrap}
-.kq-tag.mz{color:#ff9c90;border-color:rgba(194,58,47,.55);background:rgba(194,58,47,.12)}.kq-tag.wb{color:#8fd3ff;border-color:rgba(95,176,240,.5);background:rgba(95,176,240,.1)}
+.kq-tag.mz{color:#ff9c90;border-color:rgba(194,58,47,.55);background:rgba(194,58,47,.12)}.kq-tag.wb{color:#8fd3ff;border-color:rgba(95,176,240,.5);background:rgba(95,176,240,.1)}.kq-tag.pg{color:#ff8fbf;border-color:rgba(238,42,123,.55);background:rgba(238,42,123,.12)}
 .kq-tag.fr{color:#ffd18a;border-color:rgba(232,171,60,.5)}.kq-tag.dd{color:var(--muted);border-color:var(--line)}.kq-tag.lt{color:#ff8c80;border-color:rgba(217,71,62,.6);animation:blink 1.2s infinite}
 .kq-go{border:none;border-radius:12px;padding:10px 12px;font-family:var(--display);font-size:15px;color:var(--ink);background:#dda447;box-shadow:0 3px 0 var(--brass-dark);display:flex;align-items:center;gap:4px;white-space:nowrap}
 .kq-go span{font-size:18px;line-height:1}.kq-go:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brass-dark)}
@@ -1794,6 +1794,83 @@ nav button{letter-spacing:.03em;text-transform:none}
 .lgb.on{color:#06142c;background:linear-gradient(180deg,#f6d98a,#d9a441);box-shadow:none}
 /* 1.9.0 · Mezat Gecesi */
 /* ===== Mezat Gecesi · müzayede salonu ===== */
+/* ===== Pazargram ===== */
+.pg{--ig:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
+.pg>*{flex-shrink:0}
+.pghd{display:flex;align-items:center;gap:10px}.pghd .lvback{flex:0 0 auto}
+.pglogo{flex:1;font-family:"Mrs Saint Delafield","Fraunces",serif;font-size:34px;line-height:1;font-weight:400;background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:4px}
+.pgdm{font-size:20px;opacity:.8}
+.pgprof{display:flex;align-items:center;gap:18px}
+.pgav{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:34px;color:#fff;background:linear-gradient(135deg,#7a2420,#c98a22);box-shadow:0 0 0 3px var(--night),0 0 0 6px #ee2a7b;flex:0 0 auto}
+.pgav.sm{width:30px;height:30px;font-size:14px;box-shadow:0 0 0 2px var(--night),0 0 0 3.5px #ee2a7b}
+.pgst{flex:1;display:flex;justify-content:space-around;text-align:center}.pgst span{display:flex;flex-direction:column}.pgst b{font-size:19px;font-weight:900}.pgst small{color:var(--muted);font-size:12px}
+.pgbio{display:flex;flex-direction:column;gap:1px}.pgbio b{font-size:15px}.pgbio span{color:#8fd3ff;font-size:13px}.pgbio small{color:var(--muted);font-size:13px}
+.pgok{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#3897f0;color:#fff;font-size:10px;font-style:normal;vertical-align:1px}
+.pgbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg .b small{display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:1px}
+.pgnew{background:var(--ig);color:#fff;border:0;box-shadow:0 4px 14px rgba(238,42,123,.35)}
+.pgnew:disabled{filter:grayscale(.7);opacity:.6}
+.pglvbtn{background:#1b1416;border:1.5px solid #e0245e;color:#fff}.pglvbtn:disabled{opacity:.5}.pglvbtn.big{padding:14px}
+.pglvbtn .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b5c;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 rgba(255,59,92,.7);animation:pgpulse 1.4s infinite}
+@keyframes pgpulse{70%{box-shadow:0 0 0 8px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+.pgad{font-size:13px}
+.pghint{margin:0;color:var(--muted);font-size:12.5px;line-height:1.4}
+.pggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 -2px}
+.pgcell{position:relative;padding:0;border:0;background:none;aspect-ratio:1}.pgcell .pgph{border-radius:2px}.pgcell .pgwm{display:none}
+.pgvir{position:absolute;right:4px;top:3px;font-style:normal;font-size:14px}
+.pgempty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 10px;text-align:center;font-size:30px;border:1.5px dashed rgba(255,255,255,.15);border-radius:14px}.pgempty b{font-size:15px}.pgempty small{font-size:13px;color:var(--muted);font-weight:700}
+.pgph{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:6px}
+.pgph .pgin,.pgstage .pgin{position:absolute;inset:6% 8% 5%;display:grid;place-items:end center}
+.pgph img,.pgstage img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.pgemo{font-size:70px}
+.pgwm{position:absolute;right:8px;bottom:6px;font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 1px 2px #000}
+.pgbg-kadife{background:radial-gradient(80% 70% at 50% 35%,#a8323f,#4a0d1a 70%,#22050c)}
+.pgbg-ahsap{background:radial-gradient(70% 55% at 50% 28%,rgba(255,214,150,.38),transparent 70%),linear-gradient(180deg,transparent 62%,rgba(0,0,0,.25) 62%,rgba(0,0,0,.05)),repeating-linear-gradient(90deg,#6b4325 0 7px,#5d391f 7px 15px,#734a29 15px 26px)}
+.pgbg-mermer{background:linear-gradient(118deg,transparent 30%,rgba(120,115,110,.25) 31%,transparent 33%),linear-gradient(60deg,transparent 58%,rgba(140,130,120,.22) 59%,transparent 61%),radial-gradient(70% 60% at 50% 35%,#fffdf9,#e9e4dc 60%,#c4bdb2)}
+.pgbg-vitrin{background:radial-gradient(42% 60% at 50% 12%,rgba(255,240,200,.6),transparent 72%),linear-gradient(180deg,#1c2029,#08090c 75%,#141518)}
+.pgh3{margin:2px 0;font-size:16px}
+.pgpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pgpi{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.08);text-align:center}
+.pgpi.on{border-color:#ee2a7b;background:rgba(238,42,123,.12)}
+.pgpi .ic .tico{width:56px;height:56px}.pgpi b{font-size:11.5px;line-height:1.2}.pgpi small{font-size:11px;color:var(--brass)}
+.pgpi .no{position:absolute;left:6px;top:5px;font-style:normal;font-size:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#ee2a7b;color:#fff}.pgpi:not(.on) .no{display:none}
+.pgcard{background:#101114;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);padding-bottom:8px}
+.pgch{display:flex;align-items:center;gap:8px;padding:9px 10px}.pgch b{font-size:13.5px;flex:1}.pgch small{color:var(--muted);font-size:11.5px}
+.pgcard .pgph{border-radius:0}
+.pgact{display:flex;gap:16px;padding:9px 12px 2px;font-size:14px}.pgact .g{margin-left:auto;color:#ee6aa4;font-weight:900}
+.pgtxt,.pgcm{margin:3px 12px 0;font-size:13.5px;line-height:1.35}.pgcm{color:#d8d2c6;font-weight:600}.pgtxt b,.pgcm b{margin-right:4px}
+.pgrow{display:flex;flex-direction:column;gap:6px}.pgrow>small{color:var(--muted);font-size:12px}
+.pgchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.pgchips button{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);font-size:13px}
+.pgchips button.on,.pgcaps button.on{border-color:#ee2a7b;background:rgba(238,42,123,.16)}
+.pgsw{width:16px;height:16px;border-radius:50%;display:inline-block}
+.pgcaps{display:flex;flex-direction:column;gap:6px}.pgcaps button{text-align:left;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);font-size:13.5px}
+.pgpost,.pgig{background:var(--ig);color:#fff;border:0;font-size:17px;padding:13px}
+.pgig{font-size:15px;padding:11px}
+.pgbanner{padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(249,206,52,.18),rgba(238,42,123,.2));border:1px solid rgba(238,42,123,.45);font-size:14px}
+.pgdmc{padding:12px;border-radius:14px;background:#151a24;border:1.5px solid #3897f0}.pgdmc .h{font-size:13px;color:#8fd3ff;margin-bottom:4px}.pgdmc p{margin:0 0 10px;font-size:14.5px;line-height:1.35}.pgdmc p b{color:#8fd3ff}
+.pgdmc .b2{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.pglvhero{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#3a0f1f,#160a14);border:1px solid rgba(224,36,94,.45)}.pglvhero b{font-size:20px;font-family:var(--display);font-weight:400}.pglvhero small{color:#e9c9d4;font-size:13px;line-height:1.35}
+.pglive{align-self:flex-start;display:inline-block;padding:2px 8px;border-radius:5px;background:linear-gradient(90deg,#ff3b5c,#e0245e);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.06em}
+.pglv{gap:10px}
+.pglvtop{display:flex;align-items:center;gap:8px}.pglvtop b{font-size:13.5px}.pglvtop .pglive{align-self:center}
+.pgeye{padding:2px 8px;border-radius:5px;background:rgba(0,0,0,.45);font-size:12px}.pgeye em{font-style:normal}
+.pglot{margin-left:auto;font-size:12px;color:var(--muted)}
+.pgstage{position:relative;height:300px;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pgstage .pgin{inset:6% 14% 22%}
+.pgstage .mzstamp{z-index:3}
+.pgcap{position:absolute;left:0;right:0;bottom:10px;text-align:center;display:flex;flex-direction:column;text-shadow:0 1px 3px #000}.pgcap b{font-size:16px}.pgcap small{font-size:12px;color:#f0d9a8}
+.pghearts{position:absolute;right:10px;bottom:40px;width:44px;height:220px;pointer-events:none}
+.pghearts i{position:absolute;bottom:0;font-style:normal;font-size:20px;opacity:0;animation:pgheart 2.6s ease-out infinite}
+@keyframes pgheart{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-200px) scale(1.15) rotate(var(--h));opacity:0}}
+.pgbid{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--paper);color:var(--ink)}
+.pgbid small{display:block;font-size:11.5px;color:#7a6a50}.pgbid b{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:800}
+.pglead{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900}.pglead svg{width:30px;height:30px}.pglead.none{color:#7a6a50;font-weight:700}
+.pgchat{display:flex;flex-direction:column;gap:3px;min-height:118px;justify-content:flex-end;padding:8px 10px;border-radius:12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35))}
+.pgchat p{margin:0;font-size:13px;line-height:1.3;font-weight:600}.pgchat p b{color:#f6b9d1;margin-right:3px}.pgchat p.sys{color:#f0d9a8}
+.pglvend{display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:16px;border-radius:16px;background:linear-gradient(160deg,#2a0d1a,#120910)}.pglvend h2{margin:0;font-family:var(--display);font-weight:400}.pglvend>p{margin:0;color:var(--muted)}
+.pgres .r{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}.pgres .r span:nth-child(2){flex:1;font-size:13.5px}.pgres .ic .tico{width:34px;height:34px}.pgres b.no{color:var(--muted);font-size:12px}
+.pgsum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pgsum span{padding:10px;border-radius:12px;background:rgba(255,255,255,.05);display:flex;flex-direction:column}.pgsum small{color:var(--muted);font-size:12px}.pgsum b{font-size:20px}
+.pgnote{margin:0;font-size:13px;color:#f0d9a8}
 .mz2{--vel:#17305a;--vel2:#0b162a;--gl:#d9a64b;--pap:#f3e6c9;display:flex;flex-direction:column;gap:14px;padding-bottom:28px}
 .mz2>*{flex-shrink:0}.mz2 .ic{display:grid;place-items:center;line-height:1}.mz2 .ic .tico{display:block}
 .mzhero{position:relative;display:flex;align-items:center;gap:14px;padding:16px 16px 16px 14px;border-radius:16px;overflow:hidden;
@@ -2817,7 +2894,7 @@ const TX={buy:'item_buy',sell:'item_sell',aus:'auction_sell',gift:'gift_cash'};
 function logT(t,it,amt){if(t==='sell'||t==='aus')FT('first_sell');if(TX[t])T(TX[t],{item:String(it.k||it.n||'').slice(0,40),amount:Math.round(amt||0),pack:it.pack||'base'});(S.log=S.log||[]).push({t,n:it.n,i:it.i,amt,pl:it.pl||null,id:it.id,k:it.k||null,c:it.cond||3})}
 const certTag=it=>it.cert?(it.cert.auth?`<span class="slab">ONAY ${it.cert.grade}</span>`:'<span class="chip bad">Replika</span>'):it.lab?'<span class="chip warn">Lab\'da</span>':'';
 const dayStars=n=>n<=0?1:n<250?2:n<700?3:n<1400?4:5;
-function renderEvening(){ensureEcon();if(eve==='mezat')return renderMezat();if(eve==='kargo')return renderKargo();if(eve==='web')return renderWeb();if(eve==='bank')return renderBank();if(eve==='shop')return renderShop();if(eve==='auction')return renderAucList();if(eve==='sell')return renderSellList();if(eve==='live')return renderLive();if(eve==='lab')return renderLab();if(eve==='repair')return renderRepair();if(eve==='eks')return renderEks();if(eve==='riv')return renderRiv();if(eve==='pano')return renderPano();if(eve==='muze')return renderMuze();if(eve==='stall')return renderStall();if(eve==='evt')return renderEvt();if(eve==='house')return renderHouse();if(eve==='houseLive')return renderHouseLive();if(eve==='rehin')return renderRehin();if(eve==='gar')return renderGar();if(eve==='sec')return renderSec();if(eve==='dig')return renderDig();if(eve==='sezon')return renderSezon();if(eve==='staff')return renderStaff();return renderEveHub()}
+function renderEvening(){ensureEcon();if(eve==='gram')return renderGram();if(eve==='mezat')return renderMezat();if(eve==='kargo')return renderKargo();if(eve==='web')return renderWeb();if(eve==='bank')return renderBank();if(eve==='shop')return renderShop();if(eve==='auction')return renderAucList();if(eve==='sell')return renderSellList();if(eve==='live')return renderLive();if(eve==='lab')return renderLab();if(eve==='repair')return renderRepair();if(eve==='eks')return renderEks();if(eve==='riv')return renderRiv();if(eve==='pano')return renderPano();if(eve==='muze')return renderMuze();if(eve==='stall')return renderStall();if(eve==='evt')return renderEvt();if(eve==='house')return renderHouse();if(eve==='houseLive')return renderHouseLive();if(eve==='rehin')return renderRehin();if(eve==='gar')return renderGar();if(eve==='sec')return renderSec();if(eve==='dig')return renderDig();if(eve==='sezon')return renderSezon();if(eve==='staff')return renderStaff();return renderEveHub()}
 /* ===================== 1.9.0 · Mezat Gecesi: kendi dükkânında açık artırma, mezatçı sensin =====================
    Akşam en fazla 3 parçanı mezata çıkarırsın. Salona 3–5 teklifçi gelir (tanıdıkların daha cömert).
    "Bir!", "İki!", "Satıldı!" diye sen sayarsın: her sayış teklifçileri kışkırtır, yeni teklif gelirse sayım baştan başlar.
@@ -2854,7 +2931,7 @@ function mzStart(){const c=mzCands(),lots=MZSEL.map(id=>c.find(x=>x.id===id)).fi
   S.money-=mzFee();logT('fee',{n:'Mezat gecesi masrafı',i:'🔨'},-mzFee());S.mzDay=S.day;save();T('mezat_start',{lots:lots.length,open:MZOPEN});
   MZ={lots:lots.map(it=>({id:it.id,res:null,n:it.n,it})),i:-1,sum:0};mzNext()}
 function mzNext(){if(MZ.i>=0&&MZ.lots[MZ.i])MZ.lots[MZ.i].st=MZ.fin||'unsold';MZ.i++;if(MZ.i>=MZ.lots.length){MZ.done=true;render();return}const it=itemById(MZ.lots[MZ.i].id);if(!it){mzNext();return}
-  Object.assign(MZ,{it,cur:r10(val(it)*MZOPEN),lead:null,calls:0,bids:0,hype:false,fin:null,feed:[`Lot ${MZ.i+1}: ${it.n}. Açılış ${fmt(r10(val(it)*MZOPEN))}!`],last:Date.now(),bd:mzBidders(it)});
+  Object.assign(MZ,{it,cur:r10(val(it)*MZOPEN),lead:null,calls:0,bids:0,hype:false,fin:null,feed:[`Lot ${MZ.i+1}: ${it.n}. Açılış ${fmt(r10(val(it)*MZOPEN))}!`],last:Date.now(),bd:MZ.live?pgBidders(it):mzBidders(it)});
   if(it.fake&&!it.known.fake){const ex=MZ.bd.find(b=>b.exp);if(ex&&Math.random()<.45){MZ.fin='fake';MZ.feed.push(`${ex.n}: “Bu parça sahte, herkes görsün!”`);addRep(-2);sfx.bad()}}
   sfx.door();render();mzIdle()}
 function mzInc(v){return Math.max(stepOf(v),r10(v*.05))}
@@ -2873,8 +2950,8 @@ function mzReact(){if(!MZ||MZ.fin)return;const inc=mzInc(MZ.cur),next=MZ.bids?MZ
 function mzHype(){if(!MZ||MZ.fin||MZ.hype)return;MZ.hype=true;MZ.last=Date.now();const it=MZ.it,good=it.rar||(it.cert&&it.cert.auth)||it.story;
   MZ.bd.forEach(b=>{b.max=r10(b.max*(good?1.07:1.025))});MZ.feed.push(good?`Sen: “Bu parçanın bir eşi daha yok, beyler hanımlar!” Salon kıpırdandı.`:`Sen: “Kaçırmayın, böylesi bir daha gelmez!” Birkaç kişi gülümsedi.`);sfx.tap();render();setTimeout(()=>mzReact(),600)}
 function mzPull(){if(!MZ||MZ.fin)return;MZ.fin='pulled';MZ.feed.push('Lotu geri çektin. Parça rafına döndü.');sfx.tap();render()}
-function mzSell(){const it=MZ.it,p=MZ.cur,ix=S.inv.findIndex(x=>x.id===it.id);if(ix<0)return;S.inv.splice(ix,1);S.money+=p;MZ.sum+=p;MZ.lots[MZ.i].res=p;
-  logT('mz',it,p);stat('sell');stat('mezat');if(MZ.lead&&S.regs&&S.regs[MZ.lead])regUpd(MZ.lead,.5);if(p>=val(it)*1.2){addRep(1);happyMoment('mezat')}
+function mzSell(){const it=MZ.it,p=MZ.cur,ix=S.inv.findIndex(x=>x.id===it.id);if(ix<0)return;S.inv.splice(ix,1);S.money+=p;MZ.sum+=p;MZ.lots[MZ.i].res=p;if(MZ.live){shipNew(it,MZ.lead,p,'gram');pgLiveSold(it,p)}
+  logT(MZ.live?'gram':'mz',it,p);stat('sell');stat('mezat');if(MZ.lead&&S.regs&&S.regs[MZ.lead])regUpd(MZ.lead,.5);if(p>=val(it)*1.2){addRep(1);happyMoment('mezat')}
   MZ.feed.push(`Satıldı! ${MZ.lead}, ${fmt(p)}.`);sfx.cash();try{burst(22)}catch(e){}flt('+'+fmt(p),'var(--mint)');T('mezat_sold',{v:val(it),p});save()}
 function hammer(final){if(S.mute)return;tone(final?150:220,.08,'square',.06);tone(final?90:120,.12,'triangle',.05,.04);buzz(final?[40,30,60]:22)}
 function mzIdle(){clearInterval(MZ&&MZ.idT);if(!MZ)return;MZ.idT=setInterval(()=>{if(!MZ||MZ.fin||MZ.done){clearInterval(MZ&&MZ.idT);return}
@@ -2900,10 +2977,158 @@ function mzLive(){const z=MZ;
      :`<div class="mzctl"><button class="b brass mzham" data-act="mzCall">${MZ_GV}<span class="t">${nx}<small>${z.calls===2?'Çekici vur':'Say ve bekle'}</small></span><span class="dots">${[0,1,2].map(k=>`<i class="${k<z.calls?'on':''}"></i>`).join('')}</span></button>
       <div class="mzside"><button class="b ghost" data-act="mzHype" ${z.hype?'disabled':''}>${'Gaz ver'}</button><button class="b ghost" data-act="mzPull">${'Geri çek'}</button></div></div>`}</div>`}
 
+/* ===================== 1.18.0 · Pazargram: dükkânın sosyal medya hesabı =====================
+   Parçalarını fotoğraflayıp paylaşırsın: beğeni, yorum ve takipçi gelir. Takipçiler DM'den satın alma teklifi yollar.
+   100 takipçiden sonra akşamları canlı yayında kendi mezatını açarsın; satılan parçalar Kargo Masası'na düşer. */
+let PGC=null,PGV=null,PGL=null,PGIV=0;
+const PG_DAY=2,PG_LIVE=100;
+const PGBG=[['kadife','Kadife'],['ahsap','Ahşap'],['mermer','Mermer'],['vitrin','Vitrin']];
+const PGFL=[['dogal','Doğal','none'],['sepya','Sepya','sepia(.55) contrast(1.05)'],['film','Eski Film','sepia(.25) contrast(1.18) saturate(.75) brightness(.96)'],['sicak','Sıcak','saturate(1.3) hue-rotate(-8deg) brightness(1.05)'],['gece','Gece','brightness(.82) contrast(1.22) saturate(1.15) hue-rotate(12deg)']];
+const PGH=['@koleksiyon34','@eskici_riza','@retro_ayse','@plakci_mert','@antika_selin','@tarih_kurdu','@kadikoy_vintage','@galata_eskici','@yesilcam_sever','@figur_avcisi','@nostalji_tr','@mezatci_deniz','@sahaf_nuri','@bakir_usta','@saat_tamircisi','@kurnazcemil'];
+function pgS(){const p=S.pg=S.pg||{f:14,posts:[],cnt:0,day:0,n:0,ext:0,live:0,lk:0};p.posts=p.posts||[];return p}
+function pgSlug(t){return String(t||'').toLocaleLowerCase('tr-TR').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').normalize('NFD').replace(/[^a-z0-9_]/g,'').slice(0,18)}
+function pgHandle(){return '@'+(pgSlug(S.shop)||'bitpazari_dukkan')}
+function pgF(n){n=Math.round(n||0);return n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' Mn':n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace('.',',')+' B':n.toLocaleString('tr-TR')}
+function pgToday(){const p=pgS();if(p.day!==S.day){p.day=S.day;p.n=0;p.ext=0}return p.n}
+function pgLeft(){pgToday();const p=pgS();return PG_DAY+(p.ext===S.day?1:0)-p.n}
+function pgArt(it){const A=it&&ITEMART[it.k];if(A)return `<img src="${A.f}" alt="">`;const u=it?thumbURL(it):null;return u?`<img src="${u}" alt="">`:`<span class="pgemo">${it?it.i:'🏺'}</span>`}
+function pgPhoto(it,bg,fl,big){const f=(PGFL.find(x=>x[0]===fl)||PGFL[0])[2];return `<div class="pgph pgbg-${bg}${big?' big':''}"><div class="pgin" style="filter:${f}">${pgArt(it)}</div><span class="pgwm">${pgHandle()}</span></div>`}
+function pgCands(){return S.inv.filter(x=>!x.chest&&!x.lab).sort((a,b)=>val(b)-val(a))}
+function pgCaps(it){return [`${it.n} rafta yerini aldı ✨`,`Bugünün buluntusu: ${it.n}`,it.rar?`${RN[it.rar]} bir parça, kaçırmayın 👑`:'Hikâyesi olan eşyaları seviyoruz 🏺']}
+const PGC_GEN=['Bu ne güzel parça 😍','Kaç yıllık bu?','Fiyat DM 🙏','Dükkân nerede?','Dedemde de vardı bunun aynısı!','Arşivlik 🔥','Işık çok güzel olmuş','Satılık mı?','Böyle parçalar artık bulunmuyor','Hayırlı satışlar usta 👏'];
+const PGC_RAR=['Bu nadir bir parça, kaçırmayın!','Müzelik resmen 👑','Koleksiyoncular sıraya girer bunun için'];
+const PGC_FIG=['Koleksiyonumda bu eksik 😭','Boyaması çok temiz','Serinin diğerleri de var mı?'];
+function pgComments(it,n){const pool=[...PGC_GEN];if(it.rar)pool.push(...PGC_RAR,...PGC_RAR);if(String(it.k).startsWith('f_'))pool.push(...PGC_FIG,...PGC_FIG);
+  const out=[],hs=PGH.filter(h=>h!=='@kurnazcemil').sort(()=>R()-.5);
+  for(let i=0;i<n;i++)out.push({h:hs[i%hs.length],t:pool.splice(Math.floor(R()*pool.length),1)[0]||'🔥'});
+  if(S.day>=3&&R()<.22)out.push({h:'@kurnazcemil',t:pick(['Bunu nereden buldun sen? 🤨','Fazla para verdin bence','Benim dükkânda daha iyisi var 😼'])});return out}
+function pgGain(it,bg,fl){const p=pgS(),v=Math.max(50,val(it)||it.appear||50);
+  let g=(6+Math.sqrt(v)/2.2)*[1,1.5,2.2,3.5][it.rar||0]*(.8+.06*(it.cond||3));
+  if(it.known&&it.known.fake)g*=.5;
+  const last=p.posts.slice(0,5);if(last.some(x=>x.it&&x.it.k===it.k))g*=.4;if(last[0]&&last[0].bg===bg)g*=.85;if(last[0]&&last[0].fl===fl&&fl!=='dogal')g*=.9;
+  g*=(1+Math.sqrt(p.f)/40)*rf(.75,1.3);const vir=R()<.06+(it.rar||0)*.04;if(vir)g*=3;
+  return {g:Math.max(2,Math.round(g)),vir}}
+function pgPost(){const c=PGC;if(!c)return;const it=S.inv.find(x=>x.id===c.id);if(!it||pgLeft()<=0)return;const p=pgS();
+  const {g,vir}=pgGain(it,c.bg,c.fl);const lk=Math.round(p.f*rf(.08,.16)+g*rf(2,4)+3);
+  const post={id:uid(),it:JSON.parse(JSON.stringify(it)),bg:c.bg,fl:c.fl,cap:pgCaps(it)[c.cap||0],lk,g,vir:vir?1:0,day:S.day,cm:pgComments(it,vir?4:3)};
+  p.posts.unshift(post);p.posts=p.posts.slice(0,30);p.f+=g;p.lk=(p.lk||0)+lk;p.cnt++;pgToday();p.n++;
+  let dm=null;const v=val(it)||0,pc=clamp(.25+p.f/4000,.25,.7)*(vir?1.3:1);
+  if(v>=300&&!it.fake&&R()<pc)dm={h:pick(PGH.slice(0,15)),price:r10(v*rf(1.05,1.3)*(1+Math.min(.15,p.f/40000))),id:it.id};
+  PGC={step:'done',pid:post.id,dm};gainXP(6);sfx.cash&&sfx.cash();if(vir){try{burst(30)}catch(e){}}flt('+'+g+' '+'takipçi','#ee2a7b');
+  T('gram_post',{v,g,vir:vir?1:0,f:p.f});save();render();const m=$('#main');if(m)m.scrollTop=0}
+function pgDm(ok){const c=PGC;if(!c||!c.dm)return;const d=c.dm;c.dm=null;
+  if(ok){const ix=S.inv.findIndex(x=>x.id===d.id);if(ix<0){toast('Bu parça artık rafında değil');render();return}const it=S.inv[ix];S.inv.splice(ix,1);S.money+=d.price;
+    logT('gram',it,d.price);stat('sell');shipNew(it,d.h,d.price,'gram');if(it.paid)S.st.bestProfit=Math.max(S.st.bestProfit||0,d.price-it.paid);sfx.cash();flt('+'+fmt(d.price),'var(--mint)');
+    toast(`${it.n} satıldı! Paketi Kargo Masası'nda.`);gainXP(10)}
+  else sfx.tap();T('gram_dm',{ok:ok?1:0,p:d.price});save();render()}
+function pgShare(pid){const p=pgS().posts.find(x=>x.id===pid);if(!p)return;
+  if(!(window.NATIVE&&NATIVE.shareImage)){toast('Instagram paylaşımı telefondaki uygulamada açılır');return}
+  SHARE_O={kind:'gram',it:p.it,title:'Pazargram’dan bir parça',l1:p.cap.length>34?p.cap.slice(0,33)+'…':p.cap,big:'❤️ '+pgF(p.lk),text:`Bit Pazarı'ndaki dükkânımda ${p.it.n} var!`};shareGo()}
+/* ---------- canlı yayın mezatı ---------- */
+function pgBidders(it){const f=pgS().f,n=clamp(3+Math.floor(Math.log10(f+1)),3,6),hs=PGH.filter(h=>h!=='@kurnazcemil').sort(()=>R()-.5).slice(0,n);
+  const base=val(it)*(trendMul(it)||1)*(evBuyMul()||1),fb=1+Math.min(.3,Math.sqrt(f)/600);
+  return hs.map((h,i)=>({n:h,no:11+((hashStr(h)+i*37)%88),seed:hashStr(h)*7+3,max:r10(base*(.66+R()*.6)*fb),reg:false,exp:false,up:0,out:false}))}
+function pgLiveOk(){return pgS().f>=PG_LIVE&&pgS().live!==S.day}
+function pgLiveStart(){const c=mzCands(),lots=(PGL||[]).map(id=>c.find(x=>x.id===id)).filter(Boolean).slice(0,3);if(!lots.length||!pgLiveOk())return;
+  const p=pgS();p.live=S.day;MZOPEN=.6;save();T('gram_live',{lots:lots.length,f:p.f});
+  MZ={live:true,lots:lots.map(it=>({id:it.id,res:null,n:it.n,it})),i:-1,sum:0,gain:0,view:Math.max(12,Math.round(p.f*rf(.05,.09)))};PGL=null;mzNext();
+  clearInterval(PGIV);PGIV=setInterval(pgTick,1500)}
+const PGCHAT=['😍😍','Kaç yıllık?','Selam dükkân 👋','Bu çok güzel','🔥🔥🔥','Arkasını gösterir misin?','Kargo var mı?','Ben de alırım','Yayın kalitesi süper','❤️','Vay be','Pahalı ama değer'];
+function pgTick(){const z=MZ;if(!z||!z.live||z.done){clearInterval(PGIV);return}
+  z.view=Math.max(8,Math.round(z.view*rf(.94,1.08)+(z.bids?R()*3:0)));if(!z.fin&&R()<.75)z.feed.push(pick(PGH)+': '+pick(PGCHAT));
+  const v=$('#pgView');if(v)v.textContent=pgF(z.view);const ch=$('#pgChat');if(ch)ch.innerHTML=pgChat(z)}
+function pgLiveSold(it,p){const z=MZ,g=Math.round(6+Math.sqrt(p)/3);z.gain+=g;pgS().f+=g}
+function pgChat(z){return z.feed.slice(-6).map(f=>{const i=f.indexOf(':');return i>0&&i<26?`<p><b>${esc(f.slice(0,i))}</b>${esc(f.slice(i+1))}</p>`:`<p class="sys">${esc(f)}</p>`}).join('')}
+function pgHearts(){let h='';for(let i=0;i<7;i++)h+=`<i style="left:${Math.round(R()*30)}px;animation-delay:${(R()*2.4).toFixed(2)}s;--h:${Math.round(R()*40-20)}deg">${pick(['❤️','💛','💜','🧡'])}</i>`;return h}
+function pgLive(){const z=MZ,p=pgS();
+  if(z.done){clearInterval(PGIV);const sold=z.lots.filter(l=>l.res).length;
+    const rows=z.lots.map((l,k)=>`<div class="r"><span class="ic">${l.it?icon(l.it):''}</span><span>${esc(l.n||'')}</span>${l.res?`<b>${fmt(l.res)}</b>`:`<b class="no">${'Satılmadı'}</b>`}</div>`).join('');
+    return `<div class="eve pg"><div class="pglvend"><span class="pglive">${'CANLI'}</span><h2>${'Yayın bitti'}</h2>
+     <p>${`${sold}/${z.lots.length} parça satıldı`}</p><div class="pgres">${rows}</div>
+     <div class="pgsum"><span><small>${'Hasılat'}</small><b>${fmt(z.sum)}</b></span><span><small>${'Yeni takipçi'}</small><b class="pos">+${z.gain}</b></span></div>
+     ${sold?`<p class="pgnote">${'Satılan parçalar Kargo Masası’nda seni bekliyor.'}</p>`:''}
+     <button class="b brass mzgo" data-act="pgEnd">${'Yayını kapat'}</button></div></div>`}
+  const it=z.it,lb=z.bd.find(b=>b.n===z.lead),nx=['Bir!','İki!','Satıldı!'][z.calls]||'Satıldı!',STAMP={sold:'Satıldı!',unsold:'Alıcı çıkmadı',pulled:'Geri çekildi',fake:'Lot iptal'};
+  return `<div class="eve pg pglv">
+   <div class="pglvtop"><span class="pgav sm">${esc((S.shop||'B')[0])}</span><b>${pgHandle()}</b><span class="pglive">${'CANLI'}</span><span class="pgeye">👁 <em id="pgView">${pgF(z.view)}</em></span><span class="pglot">${'Lot'} ${z.i+1}/${z.lots.length}</span></div>
+   <div class="pgstage pgbg-kadife"><div class="pgin">${pgArt(it)}</div><div class="pghearts">${pgHearts()}</div>
+    <div class="pgcap"><b>${esc(it.n)}</b><small>${'Tahmini'} ${fmt(val(it))}</small></div>
+    ${z.fin?`<div class="mzstamp ${z.fin}">${STAMP[z.fin]}${z.fin==='sold'?`<small>${fmt(z.cur)}</small>`:''}</div>`:''}</div>
+   <div class="pgbid"><div><small>${z.bids?'En yüksek teklif':'Açılış'}</small><b>${fmt(z.cur)}</b></div>${lb?`<span class="pglead">${avatar(lb.seed,.6,{name:lb.n})}${esc(lb.n)}</span>`:`<span class="pglead none">${'Henüz teklif yok'}</span>`}</div>
+   <div class="pgchat" id="pgChat">${pgChat(z)}</div>
+   ${z.fin?`<div class="mzres"><button class="b brass" data-act="mzNext">${z.i+1<z.lots.length?'Sıradaki parça':'Yayını bitir'}</button></div>`
+     :`<div class="mzctl"><button class="b brass mzham" data-act="mzCall">${MZ_GV}<span class="t">${nx}<small>${z.calls===2?'Çekici vur':'Say ve bekle'}</small></span><span class="dots">${[0,1,2].map(k=>`<i class="${k<z.calls?'on':''}"></i>`).join('')}</span></button>
+      <div class="mzside"><button class="b ghost" data-act="mzHype" ${z.hype?'disabled':''}>${'Gaz ver'}</button><button class="b ghost" data-act="mzPull">${'Geri çek'}</button></div></div>`}</div>`}
+/* ---------- ekranlar ---------- */
+function pgHead(back){return `<div class="pghd">${back?`<button class="lvback" data-act="${back}" aria-label="Geri">${TI.back}</button>`:`<button class="lvback" data-act="eve:hub" aria-label="Geri">${TI.back}</button>`}<span class="pglogo">Pazargram</span><span class="pgdm">✈️</span></div>`}
+function renderGram(){if(MZ&&MZ.live)return pgLive();const p=pgS();setTimeout(()=>showTip('gram'),400);
+  if(PGL)return pgLiveSel();
+  if(PGC&&PGC.step==='pick')return pgPick();
+  if(PGC&&PGC.step==='edit')return pgEdit();
+  if(PGC&&PGC.step==='done')return pgDone();
+  if(PGV)return pgView();
+  const left=pgLeft(),lv=p.f>=PG_LIVE,lvDone=p.live===S.day;
+  const grid=p.posts.length?`<div class="pggrid">${p.posts.map(x=>`<button class="pgcell" data-act="pgView:${x.id}">${pgPhoto(x.it,x.bg,x.fl)}${x.vir?'<i class="pgvir">🔥</i>':''}</button>`).join('')}</div>`
+    :`<div class="pgempty">📷<b>${'Henüz gönderin yok'}</b><small>${'Rafından bir parça seç, güzel bir fonla fotoğrafla ve paylaş.'}</small></div>`;
+  return `<div class="eve pg">${pgHead()}
+   <div class="pgprof"><span class="pgav">${esc((S.shop||'B')[0])}</span><div class="pgst"><span><b>${p.cnt}</b><small>${'gönderi'}</small></span><span><b>${pgF(p.f)}</b><small>${'takipçi'}</small></span><span><b>${pgF(p.lk||0)}</b><small>${'beğeni'}</small></span></div></div>
+   <div class="pgbio"><b>${esc(S.shop||'Bit Pazarı')}${p.f>=1e4?' <i class="pgok">✓</i>':''}</b><span>${pgHandle()}</span><small>${'Antika · Koleksiyon · Bit Pazarı 🏺'}</small></div>
+   <div class="pgbtns"><button class="b pgnew" data-act="pgNew" ${left>0?'':'disabled'}>＋ ${'Yeni gönderi'}<small>${left>0?`Bugün ${left} hakkın var`:'Yarın yine paylaş'}</small></button>
+    <button class="b pglvbtn" data-act="pgLive" ${lv&&!lvDone?'':'disabled'}><span class="dot"></span>${'Canlı Mezat'}<small>${!lv?`${PG_LIVE} takipçide açılır`:lvDone?'Bu akşam yapıldı':'Takipçilerine sat'}</small></button></div>
+   ${left<=0&&pgS().ext!==S.day?`<button class="b ghost pgad" data-act="pgAd">▶ ${'Reklam izle, bir gönderi daha paylaş'}</button>`:''}
+   <p class="pghint">${'Takipçilerin parçalarına DM’den teklif yollar. Ne kadar çok takipçin olursa canlı yayında o kadar çok alıcı gelir.'}</p>
+   ${grid}</div>`}
+function pgPick(){const c=pgCands();return `<div class="eve pg">${pgHead('pgBack')}<h3 class="pgh3">${'Hangi parçayı paylaşacaksın?'}</h3>
+   ${c.length?`<div class="pgpick">${c.slice(0,30).map(x=>`<button class="pgpi" data-act="pgPick:${x.id}"><span class="ic">${icon(x)}</span><b>${esc(x.n)}</b><small>${fmt(val(x))}</small></button>`).join('')}</div>`
+   :`<div class="pgempty">🧺<b>${'Rafın boş'}</b><small>${'Önce gündüz müşterilerden birkaç parça al.'}</small></div>`}</div>`}
+function pgEdit(){const c=PGC,it=S.inv.find(x=>x.id===c.id);if(!it){PGC=null;return renderGram()}const caps=pgCaps(it);
+  return `<div class="eve pg">${pgHead('pgBack')}
+   <div class="pgcard"><div class="pgch"><span class="pgav sm">${esc((S.shop||'B')[0])}</span><b>${pgHandle()}</b></div>${pgPhoto(it,c.bg,c.fl,1)}</div>
+   <div class="pgrow"><small>${'Fon'}</small><div class="pgchips">${PGBG.map(([k,n])=>`<button class="${c.bg===k?'on':''}" data-act="pgBg:${k}"><i class="pgsw pgbg-${k}"></i>${n}</button>`).join('')}</div></div>
+   <div class="pgrow"><small>${'Filtre'}</small><div class="pgchips">${PGFL.map(([k,n])=>`<button class="${c.fl===k?'on':''}" data-act="pgFl:${k}">${n}</button>`).join('')}</div></div>
+   <div class="pgrow"><small>${'Açıklama'}</small><div class="pgcaps">${caps.map((t,i)=>`<button class="${(c.cap||0)===i?'on':''}" data-act="pgCap:${i}">${esc(t)}</button>`).join('')}</div></div>
+   <button class="b pgpost" data-act="pgPost">${'Paylaş'}</button></div>`}
+function pgPostCard(x,full){return `<div class="pgcard"><div class="pgch"><span class="pgav sm">${esc((S.shop||'B')[0])}</span><b>${pgHandle()}</b><small>${x.day===S.day?'bugün':`${S.day-x.day} gün önce`}</small></div>
+   ${pgPhoto(x.it,x.bg,x.fl,1)}<div class="pgact"><span>❤️ <b>${pgF(x.lk)}</b></span><span>💬 ${x.cm.length}</span><span class="g">+${x.g} ${'takipçi'}</span></div>
+   <p class="pgtxt"><b>${pgHandle()}</b> ${esc(x.cap)}</p>${x.cm.slice(0,full?9:3).map(c=>`<p class="pgcm"><b>${esc(c.h)}</b> ${esc(c.t)}</p>`).join('')}</div>`}
+function pgDone(){const c=PGC,x=pgS().posts.find(p=>p.id===c.pid);if(!x){PGC=null;return renderGram()}const d=c.dm;
+  return `<div class="eve pg">${pgHead('pgBack')}
+   ${x.vir?`<div class="pgbanner">🔥 ${'Keşfet’e düştü! Herkes bu gönderiyi konuşuyor.'}</div>`:''}
+   ${pgPostCard(x,1)}
+   ${d?`<div class="pgdmc"><div class="h">✉️ ${'Yeni mesaj'}</div><p><b>${esc(d.h)}</b> ${`“Bu parçaya ${fmt(d.price)} veririm, kargolar mısın?”`}</p>
+     <div class="b2"><button class="b ghost" data-act="pgDmNo">${'Geri çevir'}</button><button class="b mint" data-act="pgDmOk">${'Sat'} · ${fmt(d.price)}</button></div></div>`:''}
+   <button class="b pgig" data-act="pgShare:${x.id}">📸 ${'Instagram’da da paylaş'}</button>
+   <button class="b ghost" data-act="pgBack">${'Profile dön'}</button></div>`}
+function pgView(){const x=pgS().posts.find(p=>p.id===PGV);if(!x){PGV=null;return renderGram()}
+  return `<div class="eve pg">${pgHead('pgBack')}${pgPostCard(x,1)}<button class="b pgig" data-act="pgShare:${x.id}">📸 ${'Instagram’da da paylaş'}</button></div>`}
+function pgLiveSel(){const c=mzCands();return `<div class="eve pg">${pgHead('pgBack')}
+   <div class="pglvhero"><span class="pglive">${'CANLI'}</span><b>${'Canlı Mezat'}</b><small>${`${pgF(pgS().f)} takipçin yayını bekliyor. En fazla 3 parça seç, takipçilerin yorumlarla teklif versin.`}</small></div>
+   ${c.length?`<div class="pgpick">${c.slice(0,24).map(x=>{const k=PGL.indexOf(x.id);return `<button class="pgpi${k>=0?' on':''}" data-act="pgLSel:${x.id}"><i class="no">${k>=0?k+1:''}</i><span class="ic">${icon(x)}</span><b>${esc(x.n)}</b><small>${fmt(val(x))}</small></button>`}).join('')}</div>`
+   :`<div class="pgempty">🧺<b>${'Yayına çıkacak parçan yok'}</b><small>${`Değeri ${fmt(MZ_MIN)} ve üstü bir parça gerekiyor.`}</small></div>`}
+   <button class="b pglvbtn big" data-act="pgLStart" ${PGL.length?'':'disabled'}><span class="dot"></span>${'Yayına Başla'}<small>${PGL.length}/3</small></button></div>`}
+function pgAct(a){
+  if(a==='pgNew'){if(pgLeft()<=0)return true;PGC={step:'pick'};PGV=null;sfx.tap();render();$('#main').scrollTop=0;return true}
+  if(a.startsWith('pgPick:')){PGC={step:'edit',id:a.slice(7),bg:'kadife',fl:'dogal',cap:0};sfx.tap();render();$('#main').scrollTop=0;return true}
+  if(a.startsWith('pgBg:')){if(PGC)PGC.bg=a.slice(5);sfx.tap();render();return true}
+  if(a.startsWith('pgFl:')){if(PGC)PGC.fl=a.slice(5);sfx.tap();render();return true}
+  if(a.startsWith('pgCap:')){if(PGC)PGC.cap=+a.slice(6);sfx.tap();render();return true}
+  if(a==='pgPost'){pgPost();return true}
+  if(a==='pgDmOk'){pgDm(true);return true}
+  if(a==='pgDmNo'){pgDm(false);return true}
+  if(a==='pgBack'){PGC=null;PGV=null;PGL=null;sfx.tap();render();$('#main').scrollTop=0;return true}
+  if(a.startsWith('pgView:')){PGV=a.slice(7);sfx.tap();render();$('#main').scrollTop=0;return true}
+  if(a.startsWith('pgShare:')){pgShare(a.slice(8));return true}
+  if(a==='pgAd'){if(pgS().ext===S.day)return true;adShow(()=>{adUse();pgToday();pgS().ext=S.day;save();render()},'Pazargram ek gönderi');return true}
+  if(a==='pgLive'){if(!pgLiveOk())return true;PGL=[];PGC=null;PGV=null;sfx.tap();render();$('#main').scrollTop=0;return true}
+  if(a.startsWith('pgLSel:')){const id=a.slice(7);PGL=PGL.includes(id)?PGL.filter(x=>x!==id):PGL.length<3?[...PGL,id]:PGL;sfx.tap();render();return true}
+  if(a==='pgLStart'){pgLiveStart();return true}
+  if(a==='pgEnd'){clearInterval(PGIV);MZ=null;eve='gram';save();render();$('#main').scrollTop=0;return true}
+  return false}
+
 function dblBonus(cash){return r10(Math.min(cash,2000+S.day*250))}
 function renderEveHub(){ensureShip();genLots();
   const cash=S.money-S.stats.start,invNow=invValue(),invD=invNow-(S.stats.startInv||0),net=cash+invD,st=dayStars(net);
-  const LBL={mz:'Mezat gecesi',web:'Web mağaza',cirak:'Çırak sattı',buy:'Dükkân alış',sell:'Dükkân satış',fee:'Masraf',auc:'Mezat alış',aus:'Mezat satış',gift:'Hediye'};
+  const LBL={mz:'Mezat gecesi',gram:'Pazargram',web:'Web mağaza',cirak:'Çırak sattı',buy:'Dükkân alış',sell:'Dükkân satış',fee:'Masraf',auc:'Mezat alış',aus:'Mezat satış',gift:'Hediye'};
   const log=S.log||[];
   const rows=log.length?log.map(l=>`<div class="lrow"><span class="li">${l.k?icon({k:l.k,pl:l.pl,id:l.id||"lg",cond:l.c||3,i:l.i,known:{}}):l.i}</span><span class="ln">${esc(l.n)}<small>${LBL[l.t]||''}</small></span><b class="${l.amt>=0?'pos':'neg'}">${l.amt>=0?'+':'−'}${fmt(Math.abs(l.amt))}</b></div>`).join(''):'<p class="sub" style="margin:0">Bugün hiç alışveriş yapmadın.</p>';
   const open=S.lots.list.filter(l=>l.status==='open').length,lab=S.inv.filter(x=>x.lab).length,rp=S.inv.filter(x=>!x.lab&&!x.cert&&!x.chest&&x.cond<5).length,B=S.bank,us=unsent().length,web=S.inv.filter(x=>x.web).length,unread=Math.max(0,S.reviews.length-(S.seenRev||0));
@@ -2921,7 +3146,8 @@ function renderEveHub(){ensureShip();genLots();
    <section class="grp"><h3>Satış</h3>
     ${(unlocked('gece')?mzRow():lockRow('mezat','Mezat Gecesi','gece'))+R('auction','mezat','#c23a2f','Online Mezat','Teklif ver, mal sat',open?`${open} açık`:'Bitti')}
     ${R('web','web','#5fd1b8','Web Mağazam','Sabit fiyatla sat',unread?`${unread} yeni yorum`:web?`${web} ilan`:'İlan ver',unread?'info':'')}
-    ${R('kargo','kargo','#e8925a','Kargo Masası','Paketle ve gönder',us?`${us} paket`:'Boş',us?'warn':'')}</section>
+    ${R('kargo','kargo','#e8925a','Kargo Masası','Paketle ve gönder',us?`${us} paket`:'Boş',us?'warn':'')}
+    ${R('gram','gram','#ee2a7b','Pazargram','Paylaş, takipçi topla, canlı sat',`${pgF(pgS().f)} takipçi`,pgLiveOk()?'info':'')}</section>
    <section class="grp"><h3>Atölye</h3>
     ${R('lab','lab','#5fb0f0','ONAY Lab','Sertifikayla değer kat',lab?`${lab} bekliyor`:'')}
     ${R('repair','tamir','#9aa1a8','Tamir Atölyesi','Yıpranmış malı onar',rp?`${rp} ürün`:'')}</section>
@@ -3628,6 +3854,7 @@ function webMorning(){const out=[];for(const x of S.inv.filter(y=>y.web)){const 
 ART.kargo=`<svg viewBox="0 0 64 64"><path d="M8 26 L28 16 L52 26 L32 36Z" fill="#e2b47a"/><path d="M8 26 V46 L32 56 V36Z" fill="#c8925a"/><path d="M32 36 V56 L52 46 V26Z" fill="#a8743f"/>
   <path d="M18 21 L42 31 V38 L38 40 V33 L14 23Z" fill="#e8d3a0" opacity=".9"/><rect x="12" y="36" width="12" height="7" fill="#fff" transform="skewY(22) translate(0 -5)"/>
   <path d="M38 47 l14-6 v-6" stroke="#c8372d" stroke-width="2" fill="none"/><circle cx="54" cy="16" r="7" fill="#78d1a2"/><path d="M50.5 16 l2.5 2.5 4.5-5" stroke="#0e2a1d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+ART.gram=`<svg viewBox="0 0 64 64"><defs><linearGradient id="aPG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9ce34"/><stop offset=".55" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs><rect x="10" y="10" width="44" height="44" rx="13" fill="url(#aPG)"/><rect x="17" y="17" width="30" height="30" rx="9" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="32" r="7.5" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="41.5" cy="22.5" r="2.3" fill="#fff"/></svg>`;
 ART.web=`<svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="32" rx="3" fill="#1d1a17" stroke="#55555c"/><rect x="11" y="15" width="42" height="26" fill="#f4f1ec"/>
   <rect x="11" y="15" width="42" height="5" fill="#12302b"/><circle cx="14" cy="17.5" r="1" fill="#e8ab3c"/><path d="M14 20 h36 l-2 4 h-32z" fill="#c8372d"/>${[0,1,2,3,4,5].map(i=>`<path d="M${14+i*6} 20 h3 l-.5 4 h-3z" fill="#f3e6c8"/>`).join('')}
   <rect x="15" y="27" width="10" height="10" rx="1" fill="#e3b252"/><rect x="27" y="27" width="10" height="10" rx="1" fill="#5fb0f0"/><rect x="39" y="27" width="10" height="10" rx="1" fill="#c8372d"/>
@@ -3646,7 +3873,7 @@ function renderKargo_old(){ensureShip();if(PK)return renderPack();const us=unsen
    ${revs.length?`<div class="ecard"><h3 class="eh">Son Değerlendirmeler</h3>${revs.map(revHtml).join('')}</div>`:''}
    <p class="sub" style="margin:0">Doğru kutu, yeterli balonlu naylon ve sağlam bant iyi puan getirir. Paketi aynı akşam göndermezsen puanın düşer, iki gün gecikirsen sipariş iptal olur.</p>
    <button class="b ghost" data-act="eve:hub">Akşam İşlerine Dön</button></div>`}
-const revHtml=r=>`<div class="rev"><span class="pav" style="background:${avc(r.n)}">${ini(r.n)}</span><div class="rtx"><div class="rtop"><b>${esc(r.n)}</b>${starStr(r.s)}</div><p>${esc(r.t)}</p><small>${esc(r.item||'')} · ${r.ch==='mezat'?'e-Mezat':'Web Mağazam'} · ${r.day}. gün</small></div></div>`;
+const revHtml=r=>`<div class="rev"><span class="pav" style="background:${avc(r.n)}">${ini(r.n)}</span><div class="rtx"><div class="rtop"><b>${esc(r.n)}</b>${starStr(r.s)}</div><p>${esc(r.t)}</p><small>${esc(r.item||'')} · ${r.ch==='mezat'?'e-Mezat':r.ch==='gram'?'Pazargram':'Web Mağazam'} · ${r.day}. gün</small></div></div>`;
 function startPack_old(id){const o=unsent().find(x=>x.id===id);if(!o)return;PK={o,step:0,box:0,wrap:0,frag:false,tape:0,firm:null,go:false};sfx.tap();render();$('#main').scrollTop=0}
 const pkMatCost_old=()=>has('l1')?0:BOXC[PK.box]+PK.wrap*WRAPC;
 function packQ_old(){const it=PK.o.it,sz=sizeOf(it),nw=needWrap(it);const fit=PK.box===sz?1:(PK.wrap>=nw+1?.95:.55);const wr=nw?Math.min(1,PK.wrap/nw):1;const tp=Math.min(1,PK.tape/3);const fg=FRAG.has(it.k)?(PK.frag?1:.6):1;return Math.max(has('l3')?.9:0,(fit+wr+tp+fg)/4)}
@@ -3993,7 +4220,7 @@ function renderKargo(){ensureShip();if(PK)return renderPack();const us=unsent(),
   const qs=(S.pkHist||[]).slice(-10),avgQ=qs.length?qs.reduce((a,b)=>a+b,0)/qs.length:0;
   const card=o=>`<div class="kq-card${o.late?' late':''}"><div class="kq-th">${icon(o.it)}</div>
      <div class="kq-cb"><b>${o.it.n}</b><span class="kq-who"><span class="pav" style="background:${avc(o.buyer)}">${ini(o.buyer)}</span>${esc(o.buyer)} · ${o.city}</span>
-      <span class="kq-tags"><span class="kq-tag ${o.ch==='mezat'?'mz':'wb'}">${o.ch==='mezat'?'e-Mezat':'Web Mağazam'}</span>${FRAG.has(o.it.k)?'<span class="kq-tag fr">Kırılgan</span>':''}<span class="kq-tag ${o.late?'lt':'dd'}">${o.late?'1 gün gecikti!':'Bu akşam'}</span></span></div>
+      <span class="kq-tags"><span class="kq-tag ${o.ch==='mezat'?'mz':o.ch==='gram'?'pg':'wb'}">${o.ch==='mezat'?'e-Mezat':o.ch==='gram'?'Pazargram':'Web Mağazam'}</span>${FRAG.has(o.it.k)?'<span class="kq-tag fr">Kırılgan</span>':''}<span class="kq-tag ${o.late?'lt':'dd'}">${o.late?'1 gün gecikti!':'Bu akşam'}</span></span></div>
      <button class="kq-go" data-act="pack:${o.id}">Paketle<span>›</span></button></div>`;
   const revs=S.reviews.slice(-3).reverse();
   return `<div class="eve kq">
@@ -4229,8 +4456,8 @@ const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today=()=>dstr(new Date());
 function ensureLive(){if(!S.tips){S.tips={};if(S.day>3)Object.keys(TIPS).forEach(k=>S.tips[k]=1)}S.regs=S.regs||{};S.orders=S.orders||[];S.rival=S.rival||{w:0,l:0};if(S.music==null)S.music=true}
 /* ---- unlocks ---- */
-const UNL={gece:4,auction:2,sell:2,kargo:2,live:2,lab:3,repair:3,web:4,bank:5,shop:5};
-const UNLN={auction:['Online Mezat','Tabletten açık artırmalara katıl, mallarını sat.'],kargo:['Kargo Masası','Mezatta sattığın ürünleri paketleyip gönder.'],lab:['ONAY Lab','Ürünlerine sertifika al, değerlerini katla.'],repair:['Tamir Atölyesi','Yıpranmış malları onar.'],web:['Web Mağazam','Kendi sitende sabit fiyatla satış yap.'],bank:['Çarşı Bankası','Birikim yap, kredi çek.'],shop:['Dükkân ve Görünüm','Rafları büyüt, vitrin kur, dükkânını süsle.']};
+const UNL={gece:4,gram:2,auction:2,sell:2,kargo:2,live:2,lab:3,repair:3,web:4,bank:5,shop:5};
+const UNLN={gram:['Pazargram','Parçalarını paylaş, takipçi topla, canlı yayında sat.'],auction:['Online Mezat','Tabletten açık artırmalara katıl, mallarını sat.'],kargo:['Kargo Masası','Mezatta sattığın ürünleri paketleyip gönder.'],lab:['ONAY Lab','Ürünlerine sertifika al, değerlerini katla.'],repair:['Tamir Atölyesi','Yıpranmış malları onar.'],web:['Web Mağazam','Kendi sitende sabit fiyatla satış yap.'],bank:['Çarşı Bankası','Birikim yap, kredi çek.'],shop:['Dükkân ve Görünüm','Rafları büyüt, vitrin kur, dükkânını süsle.']};
 const unlocked=k=>!UNL[k]||S.day>=UNL[k];
 const lockRow=(art,t,act)=>`<div class="erow2 locked"><span class="ri">${ART[art]}</span><span class="rt"><b>${t}</b><small>${UNL[act]}. günde açılır</small></span><span class="lk">🔒</span></div>`;
 /* ---- tips ---- */
@@ -4239,6 +4466,7 @@ const TIPS={
  buyer:['💡','Alıcı geldi','Bu müşteri rafındaki bir malı istiyor. Fiyatını söyle. Yüzüne bak: kaşları çatılıyorsa çok pahalı. Karşı teklif gelirse <b>Kabul</b> edebilir ya da diretebilirsin.'],
  evening:['🌙','Kepenk indi','Gün bitti. Akşamları dükkânını büyütmek için yeni işler açılacak. İlk gün sadece günü değerlendir ve <b>Kepenkleri Aç</b>.'],
  auction:['📱','Online Mezat','Canlı açık artırmalara katıl. Son saniyelerde gelen teklif süreyi uzatır. <b>Hemen Al</b> ile beklemeden de alabilirsin. Kurnaz Cemil bazı mezatlarda sana rakip olur!'],
+ gram:['📸','Pazargram','Dükkânının sosyal medya hesabı! Rafından bir parça seç, fon ve filtreyle fotoğrafla, paylaş. Beğeni ve takipçi gelir, takipçilerin DM’den teklif yollar. <b>100 takipçiye</b> ulaşınca akşamları <b>canlı yayında</b> kendi mezatını açarsın.'],
  kargo:['📦','Kargo Masası','Mezatta ya da sitende sattığın ürünü aynı akşam paketle. Kutu seç, ürünü yerleştir, sar, bantla, etiketle. Ne kadar özenli olursan o kadar yüksek puan alırsın.'],
  lab:['🔬','ONAY Lab','Orijinal ürünlere 1–10 arası not verilir ve slab kutuya konur. Yüksek not değeri katlar.'],
  web:['🛒','Web Mağazam','Ürünlerini sabit fiyatla sitene koy. Satışlar sabah gelir, %10 vergi kesilir. Satılanı kargolamayı unutma.'],
@@ -5080,6 +5308,7 @@ document.addEventListener('click',e=>{
   if(a.startsWith('mzSel:')){const id=a.slice(6);MZSEL=MZSEL.includes(id)?MZSEL.filter(x=>x!==id):MZSEL.length<3?[...MZSEL,id]:MZSEL;if(MZSEL.length===3&&!MZSEL.includes(id))toast('En fazla 3 lot');sfx.tap();render();return}
   if(a.startsWith('mzOpen:')){MZOPEN=+a.slice(7);sfx.tap();render();return}
   if(a==='mzStart'){mzStart();return}
+  if(a.startsWith('pg')&&pgAct(a))return;
   if(a==='mzCall'){mzCall();return}
   if(a==='mzHype'){mzHype();return}
   if(a==='mzPull'){mzPull();return}
@@ -5146,7 +5375,7 @@ document.addEventListener('click',e=>{
   if(a==='goSkills'){b.remove&&b.classList.contains('lvlup')&&b.remove();closeModal();S.tab='skills';sfx.tap();render();return}
   if(a==='persuade'){persuade();return}
   if(a.startsWith('eve:')&&!unlocked(a.slice(4))){toast(UNL[a.slice(4)]+'. günde açılacak');sfx.bad();return}
-  if(a.startsWith('eve:')){if((AU&&!AU.done)||(HA&&!HA.done)||(MZ&&!MZ.done&&a!=='eve:mezat')){toast('Mezat bitene kadar bekle');return}AU=null;eve=a.slice(4);if(eve!=='kargo')PK=null;sfx.tap();render();$('#main').scrollTop=0;return}
+  if(a.startsWith('eve:')){if((AU&&!AU.done)||(HA&&!HA.done)||(MZ&&!MZ.done&&a!==(MZ.live?'eve:gram':'eve:mezat'))){toast('Mezat bitene kadar bekle');return}AU=null;eve=a.slice(4);if(eve!=='kargo')PK=null;sfx.tap();render();$('#main').scrollTop=0;return}
   if(a.startsWith('lot:')){startLot(a.slice(4));return}
   if(a.startsWith('sellLot:')){startSell(a.slice(8));return}
   if(a.startsWith('auBid:')){auBid(+a.slice(6));return}
