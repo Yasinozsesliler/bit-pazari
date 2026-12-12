@@ -3164,7 +3164,7 @@ function mzAssignPt(bd){const used=new Set();bd.forEach(b=>{const g=genderOf(b.n
   const best=free.sort((x,y)=>sc(x)-sc(y))[0];if(best==null)return;used.add(best);b.pt=best;b.no=MZ_PT[best][0]});return bd}
 {const _mzB=mzBidders;mzBidders=function(it){return mzAssignPt(_mzB(it))}}
 function mzStart(){const c=mzCands(),lots=MZSEL.map(id=>c.find(x=>x.id===id)).filter(Boolean).slice(0,3);if(!lots.length||S.money<mzFee())return;
-  S.money-=mzFee();logT('fee',{n:'Mezat gecesi masrafı',i:'🔨'},-mzFee());S.mzDay=S.day;save();T('mezat_start',{lots:lots.length,open:MZOPEN});
+  S.money-=mzFee();logT('fee',{n:'Mezat gecesi masrafı',i:'🔨'},-mzFee());S.mzDay=S.day;save();T('mezat_start',{lots:lots.length,open:MZOPEN});FT('first_mezat');
   MZ={lots:lots.map(it=>({id:it.id,res:null,n:it.n,it})),i:-1,sum:0};mzNext()}
 function mzNext(){if(MZ.i>=0&&MZ.lots[MZ.i])MZ.lots[MZ.i].st=MZ.fin||'unsold';MZ.i++;if(MZ.i>=MZ.lots.length){MZ.done=true;render();return}const it=itemById(MZ.lots[MZ.i].id);if(!it){mzNext();return}
   Object.assign(MZ,{it,cur:r10(val(it)*MZOPEN),lead:null,calls:0,bids:0,hype:false,fin:null,feed:[`Lot ${MZ.i+1}: ${it.n}. Açılış ${fmt(r10(val(it)*MZOPEN))}!`],last:Date.now(),bd:MZ.live?pgBidders(it):mzBidders(it)});
@@ -3588,6 +3588,11 @@ function animFix(){const now=performance.now();
   if(AO.size>300)AO.clear();
   const ph=-(now%2800)/1000+'s';document.querySelectorAll('#main .cust.bob svg,#main img.custArt').forEach(e=>{e.style.animationDelay=ph})}
 {const _r0=render;render=function(){_r0();try{animFix()}catch(e){}try{phDraw()}catch(e){console.error(e)}}}
+/* 1.18.1 · Crashlytics: ekran çizimindeki hatalar + gün bilgisi + son olaylar (iz kaydı) */
+{const _rC=render;render=function(){try{return _rC.apply(this,arguments)}catch(e){try{NATIVE.crashErr&&NATIVE.crashErr(e,'render:'+(screen||'')+'/'+(eve||S&&S.tab||''))}catch(_){}throw e}}}
+{const _sdC=startDay;startDay=function(){const r=_sdC.apply(this,arguments);try{const N=window.NATIVE;if(N&&N.crashKey){N.crashKey('day',S.day);N.crashKey('money',Math.round(S.money||0));N.crashKey('inv',(S.inv||[]).length);N.crashKey('loc',(S.loc||'bit'))}}catch(e){}return r}}
+{const _TC=T;T=function(n,p){try{window.NATIVE&&NATIVE.crashLog&&NATIVE.crashLog(n)}catch(e){}return _TC(n,p)}}
+
 
 /* ===================== 1.18.0 · Faturalar =====================
    Her 7 günde bir faturalar gelir (7. günden itibaren), son ödeme 3 gün sonra. Kira artık her sabah kesilmez, haftalık faturayla gelir.
