@@ -10,6 +10,7 @@ import { ADS } from "./ads.config.js";
 import { NativePurchases, PURCHASE_TYPE } from "@capgo/native-purchases";
 import { Purchases, PURCHASES_ARE_COMPLETED_BY_TYPE, STOREKIT_VERSION } from "@revenuecat/purchases-capacitor";
 import { FirebaseAnalytics } from "@capacitor-firebase/analytics";
+import { FirebaseCrashlytics } from "@capacitor-firebase/crashlytics";
 import { InAppReview } from "@capacitor-community/in-app-review";
 import { Share } from "@capacitor/share";
 import { Filesystem, Directory } from "@capacitor/filesystem";
@@ -239,6 +240,37 @@ N.userProp = (key, value) => {
   if (!N.isNative) return;
   try { FirebaseAnalytics.setUserProperty({ key, value: String(value) }).catch(() => {}); } catch (e) {}
 };
+
+/* ---------- Crashlytics: yerel çökmeler otomatik; JS hataları "non-fatal" olarak gider ---------- */
+let crN = 0; const crSeen = new Set();
+N.crashKey = (key, value) => {
+  if (!N.isNative) return;
+  try { FirebaseCrashlytics.setCustomKey({ key, value: String(value), type: "string" }).catch(() => {}); } catch (e) {}
+};
+N.crashLog = (msg) => {
+  if (!N.isNative) return;
+  try { FirebaseCrashlytics.log({ message: String(msg).slice(0, 300) }).catch(() => {}); } catch (e) {}
+};
+N.crashErr = (err, where) => {
+  if (!N.isNative) return;
+  try {
+    const msg = String((err && (err.message || err.reason)) || err || "hata").slice(0, 300);
+    if (/ResizeObserver|Script error\.?$|NotAllowedError|AbortError|vibrate/i.test(msg)) return;
+    const sig = msg + "|" + (where || ""); if (crSeen.has(sig) || crN >= 8) return; crSeen.add(sig); crN++;
+    const st = String((err && err.stack) || "").split("\n").slice(0, 12).map((l) => {
+      const m = l.match(/at (?:(.*?) \()?(.*?):(\d+):(\d+)\)?$/) || l.match(/(.*?)@(.*?):(\d+):(\d+)$/);
+      return m ? { functionName: m[1] || "?", fileName: (m[2] || "").split("/").pop(), lineNumber: +m[3], columnNumber: +m[4] } : null;
+    }).filter(Boolean);
+    const o = { message: (where ? "[" + where + "] " : "") + msg };
+    if (st.length) o.stacktrace = st;
+    FirebaseCrashlytics.recordException(o).catch(() => {});
+  } catch (e) {}
+};
+if (isNative) {
+  window.addEventListener("error", (e) => N.crashErr(e.error || e.message, "onerror"));
+  window.addEventListener("unhandledrejection", (e) => N.crashErr(e.reason, "promise"));
+  try { App.getInfo().then((i) => { N.crashKey("app_version", i.version + " (" + i.build + ")"); N.crashKey("lang", N.lang); }).catch(() => {}); } catch (e) {}
+}
 
 /* ---------- Mağaza puanı (Apple/Google kendi penceresini gösterir; sıklığı sistem sınırlar) ---------- */
 N.askReview = () => {
