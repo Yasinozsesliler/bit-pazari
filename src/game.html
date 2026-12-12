@@ -2423,6 +2423,60 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:214748
 .st-fig{display:flex;gap:4px;justify-content:center}.st-fig img{width:15%;max-width:56px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 /* 1.17.0: 3B sahne panel değişince büyüyüp küçülmesin (satış anında WebGL tamponları yeniden ayrılıyordu = takılma) */
 .scene.s3{flex-grow:0}
+/* ===== 1.18.0 · Ahşap tabela üst çubuk ===== */
+.top{padding:8px 8px 8px!important;background:
+  radial-gradient(120% 80% at 50% 0%,rgba(255,200,130,.10),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .1 0 0 0 0 .04 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 1.5px,transparent 1.5px 58px,rgba(255,220,170,.05) 58px 60px),
+  linear-gradient(180deg,#7a4d2c,#5e3a20 55%,#4b2d18)!important;
+ box-shadow:inset 0 0 0 2px #2b1a0d,inset 0 0 18px rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.5)!important;overflow:visible}
+.top::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 9px 9px,#9a9ea5 0 1.6px,transparent 2.2px),radial-gradient(circle at calc(100% - 9px) 9px,#9a9ea5 0 1.6px,transparent 2.2px),
+  radial-gradient(circle at 9px calc(100% - 9px),#9a9ea5 0 1.6px,transparent 2.2px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#9a9ea5 0 1.6px,transparent 2.2px),
+  linear-gradient(135deg,#34373c 0 16px,transparent 16px),linear-gradient(225deg,#34373c 0 16px,transparent 16px),linear-gradient(45deg,#34373c 0 16px,transparent 16px),linear-gradient(315deg,#34373c 0 16px,transparent 16px)}
+.top::after{display:none!important}
+.h2{position:relative;display:flex;flex-direction:column;gap:7px}
+.h2row{display:flex;align-items:stretch;gap:6px;height:84px}
+.h2sign{position:relative;flex:1.05;min-width:0;padding-top:14px}
+.h2bar{position:absolute;left:0;top:0;width:100%;height:24px}
+.h2sealw{position:absolute;left:-2px;top:20px;width:46px;height:46px;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}.h2seal{width:100%;height:100%}
+.h2board{position:relative;margin:4px 0 0 30px;height:44px;border-radius:7px;display:flex;align-items:center;justify-content:center;padding:0 8px 0 16px;
+ background:repeating-linear-gradient(180deg,rgba(0,0,0,.12) 0 1px,transparent 1px 7px),linear-gradient(180deg,#8a5634,#6a3f22 60%,#56331b);
+ box-shadow:inset 0 0 0 2px #3b2210,inset 0 0 0 3.5px #b8863a,inset 0 0 0 5px #3b2210,0 3px 6px rgba(0,0,0,.5)}
+.h2board::before,.h2board::after{content:"";position:absolute;top:-14px;width:4px;height:14px;border-radius:2px;background:repeating-linear-gradient(180deg,#e6be6a 0 1.5px,#8a5a1a 1.5px 3px,transparent 3px 3.6px,#b8863a 3.6px 5.4px,transparent 5.4px 6px);box-shadow:0 1px 1px rgba(0,0,0,.4)}.h2board::before{left:30%}.h2board::after{right:16%}
+.h2name{font-family:Cinzel,Georgia,serif;font-weight:900;font-size:13.5px;line-height:1.05;letter-spacing:.04em;text-align:center;color:#f3d79a;text-shadow:0 1px 0 #2a1608,0 -1px 0 rgba(255,240,200,.25);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:normal;overflow-wrap:normal;hyphens:none}
+.h2name.sm{font-size:11px;letter-spacing:.02em}
+.h2lv{position:absolute;left:44px;bottom:0;display:flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:900 10px Cinzel,Georgia,serif;color:#f0d49a;text-shadow:0 1px 0 #000}
+.h2lv i{width:46px;height:8px;border-radius:5px;display:block;background:#1c1f24;box-shadow:0 0 0 1.5px #b8863a,inset 0 1px 2px #000;overflow:hidden}.h2lv i b{display:block;height:100%;background:linear-gradient(180deg,#ffd08a,#e0682a)}
+.h2lv em{width:7px;height:7px;border-radius:50%;background:#ff4b3a;box-shadow:0 0 6px #ff4b3a}
+.h2cash{position:relative;flex:1.15;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;padding:2px 4px 4px;
+ background:radial-gradient(90% 80% at 50% 45%,#9b1f2c,#6d1019 65%,#4a0a10);
+ box-shadow:inset 0 0 0 2px #3a2108,inset 0 0 0 4px #d9a64b,inset 0 0 0 5px #6b4310,inset 0 0 10px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.5)}
+.h2cash::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,166,75,.35);border-radius:3px;pointer-events:none}
+.h2key{width:62%;max-width:96px;height:auto;margin-bottom:-1px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.h2cash .num{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:22px;line-height:1.05;color:#fbecc8;text-shadow:0 2px 0 rgba(0,0,0,.45);font-variant-numeric:tabular-nums;white-space:nowrap}
+.h2cash .cap{font:800 11px Fraunces,Georgia,serif;color:#e2b25a;line-height:1}
+.h2cash.gain .num{animation:h2gain .6s}.h2cash.loss .num{animation:h2loss .6s}
+@keyframes h2gain{40%{color:#9ff0c0}}@keyframes h2loss{40%{color:#ffb0a0}}
+.h2rep{position:relative;flex:0 0 74px;display:flex;flex-direction:column;align-items:center}
+.h2watch{width:70px;height:76px;margin-top:-6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.h2rep .num{position:absolute;left:0;right:0;top:31px;text-align:center;font:800 19px Fraunces,Georgia,serif;color:#fbecc8;text-shadow:0 1px 2px #000}
+.h2rib{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);max-width:86px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 9px;font:800 10px Fraunces,Georgia,serif;color:#4a2a0c;
+ background:linear-gradient(180deg,#f4e2b8,#d6b77a);border-radius:3px;box-shadow:0 0 0 1px #7a5410,0 2px 3px rgba(0,0,0,.45)}
+.h2day{display:flex;align-items:center;gap:5px}
+.h2plate{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:34px;padding:0 9px;border-radius:7px;
+ background:linear-gradient(180deg,#2c2f34,#1b1d21);box-shadow:inset 0 0 0 1.5px #6b4b1c,inset 0 0 0 3px #1a1408,inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,220,160,.15)}
+.h2plate .dlabel{font:900 12px Cinzel,Georgia,serif!important;color:#e9b85a!important;white-space:nowrap;letter-spacing:.02em}
+.h2plate .dcount{font:800 12px Fraunces,Georgia,serif;color:#f1e2c2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.h2lans{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;position:relative;padding:0 2px}
+.h2lans::before{content:"";position:absolute;left:0;right:0;top:55%;height:3px;border-radius:2px;background:#3a3d42;z-index:0}
+.h2lan{position:relative;z-index:1;width:12px;height:19px;flex:0 1 auto;min-width:7px}
+.h2lan.on rect{filter:drop-shadow(0 0 3px #ffb347)}.h2lan.cur{animation:h2cur 1.2s ease-in-out infinite}@keyframes h2cur{50%{opacity:.45}}
+.h2btn{position:relative;width:34px;height:34px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;padding:0;color:#5a3a12;
+ background:radial-gradient(circle at 40% 35%,#fbf3de,#e4d0a2 70%,#c9ad72);box-shadow:0 0 0 2px #b8863a,0 0 0 3.5px #5a3a10,0 3px 4px rgba(0,0,0,.5)}
+.h2btn svg{width:21px;height:21px}.h2btn.muted svg{opacity:.4}.h2btn.muted::after{content:"";position:absolute;width:24px;height:2.5px;background:#a8392f;border-radius:2px;transform:rotate(-40deg)}
+.h2btn.due::before{content:"";position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 1.5px #3b2210;z-index:2}
+@media (max-width:370px){.h2cash .num{font-size:19px}.h2name{font-size:12px}.h2btn{width:30px;height:30px}.h2btn svg{width:19px;height:19px}.h2rep{flex-basis:66px}.h2watch{width:64px}}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -5382,18 +5436,50 @@ function ringSvg(v){const C=2*Math.PI*12;const col=v<30?'#d9473e':v<60?'#e8ab3c'
 function speakerSvg(){return S.mute
  ?'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 7h3l4-3.5v13L6 13H3z"/><path d="M13 7l5 6M18 7l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
  :'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 7h3l4-3.5v13L6 13H3z"/><path d="M13 6.5q3 3.5 0 7M15.5 4.5q5 5.5 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'}
+/* 1.18.0 · Ahşap tabela üst çubuk */
+const HUD_SEAL=`<svg viewBox="0 0 64 64" class="h2seal" aria-hidden="true"><defs><radialGradient id="h2sR" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5a5f66"/><stop offset="1" stop-color="#25282d"/></radialGradient><linearGradient id="h2sB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".5" stop-color="#d9a64b"/><stop offset="1" stop-color="#7a5410"/></linearGradient></defs>
+ <path d="M32 2l4 14 12-8-6 13 14 1-12 7 12 7-14 1 6 13-12-8-4 14-4-14-12 8 6-13-14-1 12-7-12-7 14-1-6-13 12 8z" fill="url(#h2sB)" stroke="#5a3a10" stroke-width="1"/>
+ <circle cx="32" cy="32" r="19" fill="url(#h2sR)" stroke="url(#h2sB)" stroke-width="3"/><circle cx="32" cy="32" r="14.5" fill="none" stroke="#c99a3e" stroke-width=".8" stroke-dasharray="2 2"/>
+ <text x="32" y="37.5" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="900" font-size="15" fill="url(#h2sB)" stroke="#2a1a08" stroke-width=".6">BP</text></svg>`;
+const HUD_KEY=`<svg viewBox="0 0 120 26" class="h2key" aria-hidden="true"><defs><linearGradient id="h2kB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".5" stop-color="#d9a64b"/><stop offset="1" stop-color="#7a5410"/></linearGradient></defs>
+ <g fill="url(#h2kB)" stroke="#4a2e08" stroke-width=".7"><circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="3.2" fill="#6b1420"/><rect x="19" y="11" width="88" height="4" rx="1.5"/><path d="M92 15h5v7h-5zM100 15h5v5h-5z"/><circle cx="58" cy="13" r="10"/></g>
+ <circle cx="58" cy="13" r="6.5" fill="none" stroke="#7a5410" stroke-width="1"/><path d="M54 13h8M58 9v8" stroke="#7a5410" stroke-width="1"/></svg>`;
+function hudLantern(st){return `<svg viewBox="0 0 16 24" class="h2lan ${st}" aria-hidden="true"><path d="M5 3.5a3 3 0 0 1 6 0" fill="none" stroke="#b88a3a" stroke-width="1.4"/><path d="M3 6h10l-1.5 2.5h-7z" fill="#c99a3e" stroke="#5a3a10" stroke-width=".6"/>
+ <rect x="4" y="8.5" width="8" height="10" rx="1.2" fill="${st==='off'?'#2b2f35':'#ffd77a'}" stroke="#7a5410" stroke-width="1"/>${st==='off'?'<path d="M8 11v5" stroke="#4a5058" stroke-width="1.6" stroke-linecap="round"/>':'<path d="M8 10.5c2 2.4 1.6 4.6 0 6-1.6-1.4-2-3.6 0-6z" fill="#fff6d0"/>'}
+ <path d="M4 8.5v10M12 8.5v10" stroke="#7a5410" stroke-width="1.4"/><path d="M3 18.5h10l-1 2.5H4z" fill="#c99a3e" stroke="#5a3a10" stroke-width=".6"/></svg>`}
+function hudWatch(v){const r=21,C=2*Math.PI*r,arc=C*.75,p=Math.max(0,Math.min(1,v/100));
+  return `<svg viewBox="0 0 64 70" class="h2watch" aria-hidden="true"><defs><radialGradient id="h2wC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1c1"/><stop offset=".45" stop-color="#c99a3e"/><stop offset="1" stop-color="#5a3a10"/></radialGradient><radialGradient id="h2wD" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a3d43"/><stop offset="1" stop-color="#17191d"/></radialGradient><linearGradient id="h2wG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff8a1e"/><stop offset="1" stop-color="#ffe08a"/></linearGradient><filter id="h2wF" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+   <circle cx="32" cy="7" r="5.5" fill="none" stroke="url(#h2wC)" stroke-width="2.6"/><rect x="28.5" y="10" width="7" height="5" rx="1.2" fill="url(#h2wC)" stroke="#4a2e08" stroke-width=".6"/><rect x="51" y="21" width="4" height="5" rx="1" transform="rotate(40 53 23)" fill="url(#h2wC)"/>
+   <circle cx="32" cy="41" r="27" fill="url(#h2wC)" stroke="#4a2e08" stroke-width="1"/><circle cx="32" cy="41" r="23.5" fill="url(#h2wD)" stroke="#7a5410" stroke-width="1.2"/>
+   <g opacity=".35" fill="none" stroke="#c99a3e" stroke-width="1.2"><circle cx="45" cy="34" r="5" stroke-dasharray="1.6 1.4"/><circle cx="20" cy="48" r="4" stroke-dasharray="1.4 1.3"/></g>
+   <g transform="rotate(135 32 41)"><circle cx="32" cy="41" r="${r}" fill="none" stroke="#2c2f35" stroke-width="5" stroke-dasharray="${arc} ${C}"/>
+    <circle cx="32" cy="41" r="${r}" fill="none" stroke="url(#h2wG)" stroke-width="5" stroke-dasharray="${arc*p} ${C}" filter="url(#h2wF)" opacity=".8"/><circle cx="32" cy="41" r="${r}" fill="none" stroke="url(#h2wG)" stroke-width="3.6" stroke-dasharray="${arc*p} ${C}"/></g>
+   ${Array.from({length:12},(_,i)=>{const a=(i/12)*Math.PI*2;return `<path d="M${32+Math.cos(a)*23.5} ${41+Math.sin(a)*23.5}L${32+Math.cos(a)*25.5} ${41+Math.sin(a)*25.5}" stroke="#4a2e08" stroke-width="1"/>`}).join('')}</svg>`}
+const HUD_IC={phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2.5 6l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z" fill="#efe0bd"/><path d="M8 4v13M14 6v13"/><path d="M4.5 12c2-1 3 1 5 0s3-2 5-1" stroke-dasharray="1.6 1.4"/><circle cx="18" cy="17.5" r="3.6" fill="#f3e4c4"/><path d="M18 15.3l.9 2.2-.9 2.2-.9-2.2z" fill="#c0392b" stroke="none"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3.5h11a2 2 0 0 1 2 2v13a2.5 2.5 0 0 1-2.5 2.5H7.5A2.5 2.5 0 0 1 5 18.5V5" fill="#efe0bd"/><path d="M5 5a1.5 1.5 0 1 1 3 0v2H5z" fill="#e2cf9f"/><path d="M9 9h7M9 12h7M9 15h5"/></svg>',
+ saz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><g transform="rotate(-40 12 12)"><ellipse cx="12" cy="16.6" rx="4.4" ry="5.4" fill="#c98a4a"/><circle cx="12" cy="16" r="1.25" fill="#4a2e08" stroke="none"/><path d="M11 11.4V3.6h2v7.8" fill="#8a5a2b"/><path d="M10.1 1.6h3.8v2.6h-3.8z" fill="#6b4325"/><path d="M9.4 2.4h-1M9.4 3.6h-1M14.6 2.4h1M14.6 3.6h1"/><path d="M12 20.6V11" stroke-width=".6"/></g></svg>'};
 function renderTop(){
-  const served=S.phase==='dayEnd'?dayLen():Math.max(0,S.ci-(S.cust&&!S.cust.done?1:0));
-  const segs=Array.from({length:dayLen()},(_,k)=>`<i class="${k<served?'on':(k===served&&S.cust&&S.phase!=='dayEnd'?'cur':'')}"></i>`).join('');
-  $('#top').innerHTML=`<div class="hud">
-    <div class="crest"><span class="seal">${sealSvg()}</span><div class="ctx"><div class="ttl">${esc((S.shop||'Bit Pazarı').toLocaleUpperCase('tr-TR'))}</div><button class="lvchip" data-act="tab:skills" aria-label="Seviye ${S.lv}, ustalık">SV ${S.lv}<i><b style="width:${Math.min(100,(S.xp||0)/xpNeed(S.lv)*100)}%"></b></i>${S.sp?'<em></em>':''}</button></div></div>
-    <div class="pill money" id="moneyPill">${coinSvg()}<div><span class="num" id="moneyV">${fmt(shownMoney==null?S.money:shownMoney)}</span><span class="cap">Kasa</span></div></div>
-    <div class="pill rep">${ringSvg(S.rep)}<div><span class="num">${S.rep}</span><span class="cap">${rankOf(S.rep)}</span></div></div></div>
-   <div class="dayStrip"><span class="dlabel">GÜN ${S.day}</span><div class="segs" aria-label="Bugün ${Math.min(S.ci,dayLen())} / ${dayLen()} müşteri">${segs}</div><span class="dcount">${Math.min(S.ci,dayLen())}/${dayLen()}</span>
-   <button class="mutebtn phbtn${billDue().length?' due':''}" data-act="phone" aria-label="Telefon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5.5" y="2" width="9" height="16" rx="2.2"/><path d="M9 15.2h2"/></svg></button>
-   <button class="mutebtn" data-act="mapOpen" aria-label="Şehir haritası"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/><path d="M7 3v12M13 5v12"/></svg></button>
-   <button class="mutebtn" data-act="toMenu" aria-label="Ana menü"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
-   <button class="mutebtn" data-act="mute" aria-label="${S.mute?'Sesi aç':'Sesi kapat'}">${speakerSvg()}</button></div>`;
+  const served=S.phase==='dayEnd'?dayLen():Math.max(0,S.ci-(S.cust&&!S.cust.done?1:0)),n=dayLen();
+  const lans=Array.from({length:n},(_,k)=>hudLantern(k<served?'on':(k===served&&S.cust&&S.phase!=='dayEnd'?'cur':'off'))).join('');
+  const nm=esc((S.shop||'Bit Pazarı').toLocaleUpperCase('tr-TR'));
+  $('#top').innerHTML=`<div class="h2">
+   <div class="h2row">
+    <div class="h2sign"><svg class="h2bar" viewBox="0 0 150 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 4v24" stroke="#2a2d32" stroke-width="3"/><path d="M3 6h138" stroke="#3a3d42" stroke-width="3.4"/><path d="M141 2l8 4-8 4z" fill="#b88a3a"/><path d="M3 18q10-12 22-12" fill="none" stroke="#2a2d32" stroke-width="2"/></svg>
+     <span class="h2sealw">${HUD_SEAL}</span>
+     <div class="h2board"><b class="h2name" style="font-size:${(()=>{const raw=(S.shop||'Bit Pazarı').toLocaleUpperCase('tr-TR'),mw=Math.max(...raw.split(/\s+/).map(w=>w.length));return Math.max(8.5,Math.min(raw.length>16?11.5:13.5,13.5*8/Math.max(8,mw))).toFixed(1)})()}px">${nm}</b></div>
+     <button class="h2lv" data-act="tab:skills" aria-label="Seviye ${S.lv}, ustalık">SV ${S.lv}<i><b style="width:${Math.min(100,(S.xp||0)/xpNeed(S.lv)*100)}%"></b></i>${S.sp?'<em></em>':''}</button></div>
+    <div class="h2cash" id="moneyPill">${HUD_KEY}<span class="num" id="moneyV">${fmt(shownMoney==null?S.money:shownMoney)}</span><span class="cap">${'Kasa'}</span></div>
+    <div class="h2rep">${hudWatch(S.rep)}<span class="num">${S.rep}</span><span class="h2rib">${rankOf(S.rep)}</span></div>
+   </div>
+   <div class="h2day">
+    <div class="h2plate"><span class="dlabel">${`GÜN ${S.day}`}</span><div class="h2lans" aria-label="Bugün ${Math.min(S.ci,n)} / ${n} müşteri">${lans}</div><span class="dcount">${Math.min(S.ci,n)}/${n}</span></div>
+    <button class="h2btn phbtn${billDue().length?' due':''}" data-act="phone" aria-label="Telefon">${HUD_IC.phone}</button>
+    <button class="h2btn" data-act="mapOpen" aria-label="Şehir haritası">${HUD_IC.map}</button>
+    <button class="h2btn" data-act="toMenu" aria-label="Ana menü">${HUD_IC.menu}</button>
+    <button class="h2btn${S.mute?' muted':''}" data-act="mute" aria-label="${S.mute?'Sesi aç':'Sesi kapat'}">${HUD_IC.saz}</button>
+   </div></div>`;
+  {const e=$('#top .h2name');if(e){let f=parseFloat(e.style.fontSize)||13;while(f>8&&(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)){f-=.5;e.style.fontSize=f+'px'}}}
   animMoney()}
 let moneyAnim=0;
 function animMoney(){const from=shownMoney==null?S.money:shownMoney,to=S.money;if(Math.round(from)===to){shownMoney=to;return}

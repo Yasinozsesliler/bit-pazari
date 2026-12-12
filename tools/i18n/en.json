@@ -5075,5 +5075,6 @@
  "otomatik": "autopay",
  "Haftalık kira": "Weekly rent",
  "Ödenecek faturalar": "Bills due",
- "{0} ödenmemiş fatura · {1}": "{0} unpaid bills · {1}"
+ "{0} ödenmemiş fatura · {1}": "{0} unpaid bills · {1}",
+ "GÜN {0}": "DAY {0}"
 }

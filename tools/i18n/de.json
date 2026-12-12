@@ -5075,5 +5075,6 @@
  "otomatik": "Dauerauftrag",
  "Haftalık kira": "Wochenmiete",
  "Ödenecek faturalar": "Offene Rechnungen",
- "{0} ödenmemiş fatura · {1}": "{0} offene Rechnungen · {1}"
+ "{0} ödenmemiş fatura · {1}": "{0} offene Rechnungen · {1}",
+ "GÜN {0}": "TAG {0}"
 }
