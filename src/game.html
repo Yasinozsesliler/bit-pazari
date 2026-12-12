@@ -3455,7 +3455,14 @@ function phAct(a){
   if(a.startsWith('phM:')){phBuyPhone(a.slice(4));return true}
   if(a.startsWith('phWp:')){phS().wp=+a.slice(5);sfx.tap();save();phDraw();return true}
   return false}
-{const _r0=render;render=function(){_r0();try{phDraw()}catch(e){console.error(e)}}}
+/* Titreme düzeltmesi: ekran her yeniden çizildiğinde tezgâhtaki eşyanın, balonun ve müşterinin giriş animasyonu baştan oynuyor,
+   müşterinin nefes alma animasyonu da başa sarıp sıçrıyordu. Aynı öğe için animasyon yalnızca ilk kez oynar, nefes kaldığı yerden sürer. */
+const AO=new Map();
+function animFix(){const now=performance.now();
+  document.querySelectorAll('#main .onCounter .big,#main .shelf .sitem.new,#main .bubble.pulse,#main .react.pop,#main .cust.enter,#main .lres').forEach(el=>{const k=el.className.trim().replace(/\s+/g,'.')+'|'+(el.textContent.trim().slice(0,80)||el.innerHTML.slice(0,160));const t=AO.get(k);if(t==null)AO.set(k,now);else if(now-t>60)el.style.animation='none'});
+  if(AO.size>300)AO.clear();
+  const ph=-(now%2800)/1000+'s';document.querySelectorAll('#main .cust.bob svg,#main img.custArt').forEach(e=>{e.style.animationDelay=ph})}
+{const _r0=render;render=function(){_r0();try{animFix()}catch(e){}try{phDraw()}catch(e){console.error(e)}}}
 
 /* ===================== 1.18.0 · Faturalar =====================
    Her 7 günde bir faturalar gelir (7. günden itibaren), son ödeme 3 gün sonra. Kira artık her sabah kesilmez, haftalık faturayla gelir.
