@@ -3591,6 +3591,10 @@ function animFix(){const now=performance.now();
 /* 1.18.1 · Crashlytics: ekran çizimindeki hatalar + gün bilgisi + son olaylar (iz kaydı) */
 {const _rC=render;render=function(){try{return _rC.apply(this,arguments)}catch(e){try{NATIVE.crashErr&&NATIVE.crashErr(e,'render:'+(screen||'')+'/'+(eve||S&&S.tab||''))}catch(_){}throw e}}}
 {const _sdC=startDay;startDay=function(){const r=_sdC.apply(this,arguments);try{const N=window.NATIVE;if(N&&N.crashKey){N.crashKey('day',S.day);N.crashKey('money',Math.round(S.money||0));N.crashKey('inv',(S.inv||[]).length);N.crashKey('loc',(S.loc||'bit'))}}catch(e){}return r}}
+/* 1.18.2 · ekran takibi: hangi oyun ekranında olunduğunu 2 sn'de bir kontrol edip Analytics'e bildir */
+function scrName(){try{if(typeof PHN!=='undefined'&&PHN)return 'telefon_'+(PHN.app||'ana');const mv=document.getElementById('mapv');if(mv&&mv.offsetParent!==null)return 'harita';
+  if(typeof V3!=='undefined'&&V3)return 'inceleme';if(screen!=='game')return String(screen||'menu');const tb=(S&&S.tab)||'shop';if(tb!=='shop')return 'sekme_'+tb;if(S.phase==='dayEnd')return 'aksam_'+(eve||'hub');if(S.cust)return S.cust.kind==='seller'?'pazarlik_alis':'pazarlik_satis';return 'dukkan'}catch(e){return ''}}
+setInterval(()=>{try{if(!document.hidden&&window.NATIVE&&NATIVE.screen)NATIVE.screen(scrName())}catch(e){}},2000);
 {const _TC=T;T=function(n,p){try{window.NATIVE&&NATIVE.crashLog&&NATIVE.crashLog(n)}catch(e){}return _TC(n,p)}}
 
 
@@ -4105,8 +4109,14 @@ const MH_SHOW=[
 /* gölgelendirici derlemesinde eşzamanlı hata kontrolü kapalı (derleme sırasında işlemciyi bekletmesin) */
 try{if(window.THREE&&!THREE.__bpw){const _R=THREE.WebGLRenderer,_W=function(o){const r=new _R(o);try{r.debug.checkShaderErrors=false}catch(e){}return r};_W.prototype=_R.prototype;THREE.WebGLRenderer=_W;THREE.__bpw=1}}catch(e){}
 const GFX=(()=>{let lv=0;try{const dm=navigator.deviceMemory||8,hc=navigator.hardwareConcurrency||8,an=/Android/i.test(navigator.userAgent||'');if(dm<=3||(an&&hc<=4))lv=1}catch(e){}
+  /* 1.18.2 · ANR: zayıf ekran kartlarında (Mali, PowerVR, eski Adreno) hafif ayarla başla; sonuç bir kez ölçülüp saklanır */
+  try{const an=/Android/i.test(navigator.userAgent||'');if(an&&lv<1){let g=localStorage.getItem('bitpazari.gpu');
+    if(g==null){g='';try{const c=document.createElement('canvas'),gl=c.getContext('webgl');if(gl){const x=gl.getExtension('WEBGL_debug_renderer_info');g=String(x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)||'');const l=gl.getExtension('WEBGL_lose_context');l&&l.loseContext()}}catch(e){}try{localStorage.setItem('bitpazari.gpu',g)}catch(e){}}
+    if(/Mali-(T|G[0-9]{2}\b|G5[0-9]|G6[0-9]|G7[0-6])|PowerVR|Adreno \(TM\) [3-5][0-9]{2}|Adreno [3-5][0-9]{2}/i.test(g))lv=1}}catch(e){}
   try{const v=+localStorage.getItem('bitpazari.gfx');if(v>lv&&v<=2)lv=v}catch(e){}
   return{get lv(){return lv},dpr(){return Math.min([2,1.5,1.2][lv],window.devicePixelRatio||1)},soft(){return lv===0},
+    /* yüksek çözünürlükte kenar yumuşatma görünmez ama ekran kartını çok yorar */
+    aa(){if(!/Android/i.test(navigator.userAgent||''))return true;return lv===0&&Math.min([2,1.5,1.2][lv],window.devicePixelRatio||1)<1.5},
     down(){if(lv>=2)return false;lv++;try{localStorage.setItem('bitpazari.gfx',String(lv))}catch(e){}return true}}})();
 /* kare süresi izleyici: ~3 sn boyunca ortalama 26 ms üstündeyse kaliteyi bir kademe düşür */
 function gfxWatch(o,dt){if(!(dt>0)||dt>250)return false;o._fs=o._fs==null?dt:o._fs*.95+dt*.05;o._fn=(o._fn||0)+1;if(o._fn>120&&o._fs>26){o._fn=0;o._fs=null;return GFX.down()}return false}
@@ -4163,7 +4173,7 @@ function mhMount(){const slot=document.getElementById('mhSlot');
   slot.appendChild(MH.cv);mhSize();mhDrag(document.getElementById('mhStage'));
   if(!MH.run){MH.run=true;MH.last=performance.now();requestAnimationFrame(mhLoop)}}
 function mhInit(){const T=THREE,cv=document.createElement('canvas');cv.className='m3-cv';
-  const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});r.setPixelRatio(GFX.dpr());
+  const r=new T.WebGLRenderer({canvas:cv,antialias:GFX.aa(),alpha:true,powerPreference:'low-power'});r.setPixelRatio(GFX.dpr());
   r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.2;r.shadowMap.enabled=true;r.shadowMap.type=GFX.soft()?T.PCFSoftShadowMap:T.PCFShadowMap;
   const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);cam.position.set(0,1.35,8.4);cam.lookAt(0,.05,0);
   const env=ctex(512,256,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#fff3d8');gr.addColorStop(.3,'#d49a55');gr.addColorStop(.55,'#3a2412');gr.addColorStop(1,'#050302');g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -7565,7 +7575,7 @@ function buildModel(it){const T=THREE,g=new T.Group();curCond=it.cond||3;ensureP
   return it.cert&&it.cert.auth?slabWrap(g,it):g}
 
 function v3open(canvas,it){const T=THREE;const w=canvas.clientWidth||320,h=canvas.clientHeight||300;
-  const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true});r.setPixelRatio(GFX.dpr());r.setSize(w,h,false);
+  const r=new T.WebGLRenderer({canvas,antialias:GFX.aa(),alpha:true});r.setPixelRatio(GFX.dpr());r.setSize(w,h,false);
   r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;r.shadowMap.enabled=true;r.shadowMap.type=GFX.soft()?T.PCFSoftShadowMap:T.PCFShadowMap;
   const sc=new T.Scene();const cam=new T.PerspectiveCamera(30,w/h,.1,60);cam.position.set(0,1.1,8.2);cam.lookAt(0,.15,0);
   const env=ctex(512,256,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#fff0d0');gr.addColorStop(.35,'#c98a4a');gr.addColorStop(.55,'#1f4a42');gr.addColorStop(1,'#050c0b');g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -7680,7 +7690,7 @@ function s3WoodTex(base,line,w,h,n){return ctex(w,h,(q,W,H)=>{q.fillStyle=base;q
   for(let i=0;i<n;i++){const y=r()*H;q.strokeStyle=`rgba(0,0,0,${.06+r()*.1})`;q.lineWidth=1+r()*2;q.beginPath();q.moveTo(0,y);for(let x=0;x<=W;x+=W/8)q.lineTo(x,y+Math.sin(x*.02+i)*3);q.stroke()}
   q.fillStyle=line;for(let x=0;x<W;x+=W/6)q.fillRect(x,0,2,H)})}
 function s3Init(){const T=THREE,cv=document.createElement('canvas');cv.className='s3cv';
-  const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+  const r=new T.WebGLRenderer({canvas:cv,antialias:GFX.aa(),alpha:true,powerPreference:'low-power'});
   r.setPixelRatio(GFX.dpr());r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
   r.shadowMap.enabled=true;r.shadowMap.type=GFX.soft()?T.PCFSoftShadowMap:T.PCFShadowMap;
   const sc=new T.Scene();sc.background=new T.Color('#0e0805');try{sc.environment=makeEnv(r)}catch(e){}
@@ -7691,7 +7701,7 @@ function s3Init(){const T=THREE,cv=document.createElement('canvas');cv.className
   const room=new T.Group(),items=new T.Group();sc.add(room);sc.add(items);
   /* ön plan: tezgâh ve tezgâhtaki mal. Aynı WebGL ile çizilip müşterinin önündeki 2B tuvale kopyalanır. */
   const fg=document.createElement('canvas');fg.className='s3fg';let r2=null;
-  try{r2=new T.WebGLRenderer({canvas:fg,antialias:true,alpha:true,powerPreference:'low-power'});r2.setPixelRatio(GFX.dpr());r2.outputEncoding=T.sRGBEncoding;r2.toneMapping=T.ACESFilmicToneMapping;r2.toneMappingExposure=1.1;r2.shadowMap.enabled=true;r2.shadowMap.type=GFX.soft()?T.PCFSoftShadowMap:T.PCFShadowMap;fg.addEventListener('webglcontextlost',e=>{e.preventDefault();S3=false;try{render()}catch(_){}})}catch(e){r2=null}
+  try{r2=new T.WebGLRenderer({canvas:fg,antialias:GFX.aa(),alpha:true,powerPreference:'low-power'});r2.setPixelRatio(GFX.dpr());r2.outputEncoding=T.sRGBEncoding;r2.toneMapping=T.ACESFilmicToneMapping;r2.toneMappingExposure=1.1;r2.shadowMap.enabled=true;r2.shadowMap.type=GFX.soft()?T.PCFSoftShadowMap:T.PCFShadowMap;fg.addEventListener('webglcontextlost',e=>{e.preventDefault();S3=false;try{render()}catch(_){}})}catch(e){r2=null}
   const fs=new T.Scene();try{fs.environment=r2?makeEnv(r2):sc.environment}catch(e){}
   fs.add(new T.HemisphereLight('#ffe2b8','#1a0f08',.5));
   const fk=new T.SpotLight('#ffe3b8',1.5,14,.55,.7,1.2);fk.position.set(.6,5.2,5.4);fk.target.position.set(0,.6,2.2);fk.castShadow=true;fk.shadow.mapSize.set(1024,1024);fk.shadow.bias=-.0015;fs.add(fk);fs.add(fk.target);
@@ -8389,7 +8399,7 @@ function mahSize(){if(!MAH)return;const h=MAH.host,w=h.clientWidth,hh=h.clientHe
 function mahOpen(kind,arg){if(!window.THREE){toast('3B görünüm bu cihazda açılamadı');return}mahClose();const T=THREE;
   const v=document.createElement('div');v.id='mahv';v.className='mahv '+kind;v.innerHTML=`<div class="mah3"></div><div class="mahui"></div>`;$('#app').appendChild(v);
   const host=v.querySelector('.mah3'),cv=document.createElement('canvas');host.appendChild(cv);
-  const r=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'});r.setPixelRatio(GFX.dpr());cv.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>{if(MAH&&MAH.cv===cv){mahClose();toast('3B görünüm yeniden yükleniyor, tekrar açabilirsin')}},0)});r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=GFX.soft()?T.PCFSoftShadowMap:T.PCFShadowMap;
+  const r=new T.WebGLRenderer({canvas:cv,antialias:GFX.aa(),powerPreference:'low-power'});r.setPixelRatio(GFX.dpr());cv.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>{if(MAH&&MAH.cv===cv){mahClose();toast('3B görünüm yeniden yükleniyor, tekrar açabilirsin')}},0)});r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=GFX.soft()?T.PCFSoftShadowMap:T.PCFShadowMap;
   const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,160);
   MAH={aniso:r.capabilities.getMaxAnisotropy(),kind,arg,v,host,cv,r,sc,cam,x:0,tx:0,min:0,max:0,picks:[],t0:performance.now(),night:S.phase==='dayEnd',drag:null,sel:-1,anim:[]};
   try{sc.environment=makeEnv(r)}catch(e){}

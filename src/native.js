@@ -81,8 +81,17 @@ if (isNative) {
 
 /* ---------- Ödüllü reklam (AdMob + UMP/GDPR onayı) ---------- */
 let adsReady = null, canAds = true;
+/* 1.18.2 · ANR: reklam SDK'sını yalnızca uygulama ekrandayken ve odaktayken başlat */
+function waitForeground() {
+  return new Promise((res) => {
+    const ok = () => document.visibilityState === "visible" && (!document.hasFocus || document.hasFocus());
+    if (ok()) return res();
+    const t = setInterval(() => { if (ok()) { clearInterval(t); setTimeout(res, 800); } }, 500);
+  });
+}
 async function initAds() {
   try {
+    await waitForeground();
     await AdMob.initialize({ initializeForTesting: AD_CFG.testing });
     try {
       const info = await AdMob.requestConsentInfo();
@@ -232,6 +241,13 @@ if (N.iapOn) {
 
 
 /* ---------- Firebase Analytics (yalnızca telefonda; tarayıcıda sessiz) ---------- */
+/* 1.18.2 · oyun içi ekran takibi (Analytics'te "Sayfalar ve ekranlar" raporunda görünür) */
+let lastScr = "";
+N.screen = (name) => {
+  if (!isNative || !name || name === lastScr) return;
+  lastScr = name;
+  try { FirebaseAnalytics.setCurrentScreen({ screenName: name, screenClassOverride: name }).catch(() => {}); } catch (e) {}
+};
 N.track = (name, params) => {
   if (!N.isNative) return;
   try { FirebaseAnalytics.logEvent({ name, params: params || {} }).catch(() => {}); } catch (e) {}
