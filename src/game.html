@@ -2076,6 +2076,21 @@ nav button{letter-spacing:.03em;text-transform:none}
 .mzrc .r b{font-family:var(--serif);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.mzrc .r b.no{font-family:var(--body);font-size:12px;color:#52678b}
 .mzrc .t{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px}
 .mzrc .t small{font-size:12px;font-weight:900;color:#3a517a}.mzrc .t b{font-family:var(--serif);font-weight:700;font-size:26px;color:#1f5a3a}
+/* 1.19 · akşam fırsatları + Arşiv Masası */
+.grp.opp{border:1.5px solid rgba(214,165,76,.55);background:linear-gradient(180deg,rgba(214,165,76,.14),rgba(214,165,76,.04));border-radius:16px;padding:10px 10px 6px}
+.grp.opp h3{color:#f3d38a}
+.oppr .oppi{display:grid;place-items:center;font-size:24px;background:rgba(0,0,0,.25);border-radius:12px}
+.chip.pvtag{background:#f1dfb5;color:#5a3a14;border:1px solid #c9a062;font-weight:700}
+.chip.pvtag.wip{opacity:.75}
+.pvbench svg{width:44px;height:44px}
+.pvq{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pvq .ico,.pvq svg,.pvq img{max-width:88px;max-height:88px}
+.pvq p{margin:2px 0 0;font-weight:700}
+.pvopts{display:flex;flex-direction:column;gap:7px;width:100%}
+.pvopts .b{width:100%;justify-content:center}
+.pvq small{opacity:.75}
+.pvdays{display:flex;flex-direction:column;align-items:center;min-width:54px}.pvdays b{font-size:22px;color:#f3d38a}.pvdays small{font-size:11px;opacity:.75}
+.pvdone p{margin:-2px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(201,160,98,.16);font-size:12.5px;line-height:1.4;color:#4a3520}
 /* 1.18.1 · Mezat Gecesi: tiyatro salonu görünümü (kırmızı perde, ahşap, parşömen) */
 .mzwood{--wd1:#6b4223;--wd2:#4a2c15;--wd3:#2e1a0b;--gd:#d6a54c;--gd2:#f3d38a;--cr:#f4e6c8;gap:12px}
 .mzwood .mzcu,.mzwood .mzfl{display:block}
@@ -2798,12 +2813,16 @@ function fermanAct(a){const c=S.cust,it=c.itemId&&itemById(c.itemId);
   addRep(-5);S.story.ferman='done';finish('leave','Peki… Ama tarih bunu unutmayacak.')}
 function chestSeller(){return mkSeller(chestItem(),'kurnaz',{name:'Paltolu Adam',seed:777,ask:350,minAccept:250,line:'Ne içinde olduğunu ben de bilmiyorum. Anahtarı kayıp. 350 ₺, açarsan şansına.',tag:'Gizemli'})}
 
+/* 1.19 · ilk satış: ilk alıştan sonra gelen ilk alıcı, alınan eşyayı kârla almaya istekli olsun */
+function firstSellBuyer(){const it=S.inv.filter(x=>!x.chest&&!x.lab&&x.paid>0).sort((a,b)=>a.paid-b.paid)[0];const b=spawnBuyer();if(!b||!it)return b;
+  b.itemId=it.id;b.maxPay=r10(Math.max(it.paid*rf(1.55,1.8),val(it)*1.02));b.patience=Math.max(b.patience,5);b.maxPat=Math.max(b.maxPat,5);b.line=tpl(pick(L.bhi),{i:it.n});b.fsb=1;return b}
 function nextCustomer(){
   if(S.cust)rivAfter(S.cust);
   if(S.ci>=dayLen()){if(S.day<=3)FT('day'+S.day+'_end');T('day_end',{cash:Math.round(S.money),rep:Math.round(S.rep||0),inv:S.inv.length});if([3,7,14,30,60].includes(S.day))T('day_reached_'+S.day,{});S.cust=null;S.phase='dayEnd';eve='hub';AU=null;apprenticeSell();shutterSfx(false);save();render();setTimeout(()=>showTip('evening'),700);setTimeout(()=>notifAsk('dayend'),2600);return}
   let c;
   if(S.day===1&&S.ci===0&&!S.ft0){S.ft0=1;c=spawnSeller();const v=val(c.item);c.ask=r10(v*.55);c.minAccept=r10(v*.42);c.patience=Math.max(c.patience,4);c.maxPat=Math.max(c.maxPat,4)}
   else if(S.day===1&&S.ci===1&&S.story.riza==='none')c=rizaSeller();
+  else if(S.day<=2&&S.ci>=2&&S.ft&&S.ft.first_buy&&!(S.ft&&S.ft.first_sell)&&!S.fsB&&S.inv.some(x=>!x.chest&&!x.lab&&x.paid>0)){S.fsB=1;c=firstSellBuyer()}
   else if(S.day===3&&S.ci===0&&(S.story.riza==='bought'||S.story.riza==='sold'))c=rizaReturn();
   else if((c=fermanNext()));
   else if(S.vipDay===S.day&&S.ci===0&&S.inv.some(x=>!x.chest&&!x.lab)){c=spawnBuyer(1);S.vipDay=0}
@@ -3012,7 +3031,7 @@ function doBuy(price){
   const tv=c.trade?tradeValOf(c):0,cash=Math.max(0,price-tv);
   if(S.money<cash){const short=cash-Math.max(0,S.money);if(!c.shortAd&&adOk()&&short<=Math.max(300,r10(cash*.35))){SHORT={c,price,short};modal({icon:'💸',title:'Kasada '+fmt(short)+' eksik',body:'Kısa bir reklam izlersen eksik para tamamlanır ve malı hemen alırsın.',btns:[{t:'Vazgeç',cls:'ghost',a:'closeModal'},{t:'<svg class="adic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="3" fill="currentColor" opacity=".22"/><rect x="2.5" y="5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>Eksiği tamamla',cls:'brass',a:'shortAd'}]});return}toast('Kasada yeterli para yok!');sfx.bad();return}
   if(tv){const ti=itemById(c.trade);S.inv=S.inv.filter(x=>x.id!==c.trade);stat('trade');if(ti&&ti.fake&&!(c.type==='bilir'||c.type==='kurnaz')&&R()<.35)S.pending.push({n:ti.n,i:ti.i,fine:r10(tv*1.2),rep:10});setTimeout(()=>toast('🔄 Takas yapıldı: '+(ti?ti.n:'')+' verildi'),300)}
-  S.money-=cash;it.paid=price;it.isNew=true;S.stats.buys++;logT('buy',it,-price);FT('first_buy');gainXP(10);
+  S.money-=cash;it.paid=price;it.isNew=true;S.stats.buys++;logT('buy',it,-price);FT('first_buy');gainXP(10);if(S.stats.buys===1&&!(S.ft&&S.ft.first_sell))setTimeout(()=>{try{showTip('firstsell')}catch(e){}},1100);else ctxTips(it);
   sfx.cash();flt('−'+fmt(cash),'var(--pom)');
   if(c.story)S.story.riza='bought';
   const fairV=it.appear/(it.rar?RMUL[it.rar]:1);if(c.type==='acemi'&&price<fairV*.38){addRep(-1);setTimeout(()=>toast('Ucuza kapattın. Mahallede konuşulur: itibar −1'),400)}else if(!c.story&&price>=fairV*.6&&R()<.2){addRep(1);setTimeout(()=>toast('Adil esnaf: itibar +1'),400)}
@@ -3588,6 +3607,7 @@ function animFix(){const now=performance.now();
   if(AO.size>300)AO.clear();
   const ph=-(now%2800)/1000+'s';document.querySelectorAll('#main .cust.bob svg,#main img.custArt').forEach(e=>{e.style.animationDelay=ph})}
 {const _r0=render;render=function(){_r0();try{animFix()}catch(e){}try{phDraw()}catch(e){console.error(e)}}}
+
 /* 1.18.1 · Crashlytics: ekran çizimindeki hatalar + gün bilgisi + son olaylar (iz kaydı) */
 {const _rC=render;render=function(){try{return _rC.apply(this,arguments)}catch(e){try{NATIVE.crashErr&&NATIVE.crashErr(e,'render:'+(screen||'')+'/'+(eve||S&&S.tab||''))}catch(_){}throw e}}}
 {const _sdC=startDay;startDay=function(){const r=_sdC.apply(this,arguments);try{const N=window.NATIVE;if(N&&N.crashKey){N.crashKey('day',S.day);N.crashKey('money',Math.round(S.money||0));N.crashKey('inv',(S.inv||[]).length);N.crashKey('loc',(S.loc||'bit'))}}catch(e){}return r}}
@@ -3662,7 +3682,7 @@ function renderEveHub(){ensureShip();genLots();
    ${cash>0&&S.dblDay!==S.day&&adOk()?`<button class="b brass adwide" data-act="dblAd"><svg class="adic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="3" fill="currentColor" opacity=".22"/><rect x="2.5" y="5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>Bugünkü kârı 2 katına çıkar<small>+${fmt(dblBonus(cash))} ekstra</small></button>${premHint()}`:''}
    ${monCard()}${giftRow()}
    ${alerts.length?`<div class="alerts">${alerts.map(a=>`<button class="al ${a[0]}" data-act="${a[2].startsWith('phone:')?a[2]:'eve:'+a[2]}"><i></i>${a[1]}<span>›</span></button>`).join('')}</div>`:''}
-   ${marketLine()}${ordersSec()}
+   ${oppCard()}${marketLine()}${ordersSec()}
    <section class="grp"><h3>Satış</h3>
     ${(unlocked('gece')?mzRow():lockRow('mezat','Mezat Gecesi','gece'))+R('auction','mezat','#c23a2f','Online Mezat','Teklif ver, mal sat',open?`${open} açık`:'Bitti')}
     ${R('web','web','#5fd1b8','Web Mağazam','Sabit fiyatla sat',unread?`${unread} yeni yorum`:web?`${web} ilan`:'İlan ver',unread?'info':'')}
@@ -3670,7 +3690,7 @@ function renderEveHub(){ensureShip();genLots();
     ${unlocked('gram')?`<button class="erow2" style="--tc:#ee2a7b" data-act="phone:gram"><span class="ri">${ART.gram}</span><span class="rt"><b>Pazargram</b><small>${'Paylaş, takipçi topla, canlı sat'}</small></span><span class="rs ${pgLiveOk()?'info':''}">${pgLiveOk()?'Canlı yayın hazır':`${pgF(pgS().f)} takipçi`}</span><span class="chev">›</span></button>`:lockRow('gram','Pazargram','gram')}</section>
    <section class="grp"><h3>Atölye</h3>
     ${R('lab','lab','#5fb0f0','ONAY Lab','Sertifikayla değer kat',lab?`${lab} bekliyor`:'')}
-    ${R('repair','tamir','#9aa1a8','Tamir Atölyesi','Yıpranmış malı onar',rp?`${rp} ürün`:'')}</section>
+    ${R('repair','tamir','#9aa1a8','Tamir Atölyesi','Yıpranmış malı onar',rp?`${rp} ürün`:'')}${provRow()}</section>
    ${hubExtra()}${hubExtra3()}${hubExtra4()}${hubExtra2()}
    <section class="grp"><h3>İşletme</h3>
     ${R('bank','banka','#e8ab3c','Çarşı Bankası','Birikim ve kredi',B.loan?`Borç ${fmt(B.loan)}`:B.sav?fmt(B.sav):'',B.loan&&B.due-S.day<=1?'warn':'')}
@@ -4309,7 +4329,7 @@ function renderNav(){mysState();const items=[['shop','Dükkân'],['inv','Raflar'
 function renderInv(){ensureEcon();const cap=invCap(),tot=S.inv.reduce((a,x)=>a+(x.chest?0:(x.known.expert&&x.fake?x.worth:x.known.insp||x.known.expert?val(x):0)),0),paid=S.inv.reduce((a,x)=>a+x.paid,0);
   const cards=S.inv.map(x=>{const k=x.known;const est=x.chest?'?':k.expert?fmt(x.fake?x.worth:val(x)):k.insp?`${fmt(k.lo)}–${fmt(k.hi)}`:'?';
     const tag=x.cert?certTag(x):x.lab?certTag(x):k.expert?(x.fake?'<span class="chip bad">Sahte</span>':'<span class="chip good">Orijinal</span>'):k.suspect?'<span class="chip warn">Şüpheli</span>':'';
-    return `<button class="icard" data-act="viewInv:${x.id}"><span class="iimg">${icon(x)}</span><span class="itg">${tag}${rarTag(x)}${trendTag(x)}${orderTag(x)}</span><b class="inm">${x.n}</b><span class="stars">${stars(x.cond)}</span>
+    return `<button class="icard" data-act="viewInv:${x.id}"><span class="iimg">${icon(x)}</span><span class="itg">${tag}${rarTag(x)}${trendTag(x)}${orderTag(x)}${provTag(x)}</span><b class="inm">${x.n}</b><span class="stars">${stars(x.cond)}</span>
       <span class="iprc"><span><small>Ödenen</small>${fmt(x.paid)}</span><span><small>Tahmin</small>${est}</span></span></button>`}).join('');
   const empty=Array.from({length:Math.max(0,Math.min(4,cap-S.inv.length))},()=>'<div class="icard empty"><span class="iimg"></span><b class="inm">Boş raf</b></div>').join('');
   return `<div class="page invp"><div class="ihead"><div><span class="lbl">Raflar</span><h2 class="h">${S.inv.length} / ${cap}</h2><div class="capbar"><i style="width:${Math.min(100,S.inv.length/cap*100)}%"></i></div></div>
@@ -4988,6 +5008,7 @@ const unlocked=k=>!UNL[k]||S.day>=UNL[k];
 const lockRow=(art,t,act)=>`<div class="erow2 locked"><span class="ri">${ART[art]}</span><span class="rt"><b>${t}</b><small>${UNL[act]}. günde açılır</small></span><span class="lk">🔒</span></div>`;
 /* ---- tips ---- */
 const TIPS={
+ firstsell:['🏷️','İlk malın rafta!','Aldığın eşya artık rafında. Birazdan onu almak isteyen bir <b>alıcı</b> gelecek. Ödediğin fiyatın üstündeki her teklif <b>kâr</b> demek: hemen kabul etme, biraz pazarlık edip fiyatı yükselt.'],
  seller:['💡','Satıcı geldi','Müşteri sana mal satmak istiyor. Önce ürüne dokunup <b>incele</b>: arkasını çevir, damgaya bak. Sonra tutarı seç ve <b>Teklif Ver</b>. Çok düşük teklif müşteriyi kızdırır, sabrı biter.<br><br><b>Konuş</b> düğmesiyle kusur gösterebilir, blöf yapabilir ya da gönlünü alabilirsin.'],
  buyer:['💡','Alıcı geldi','Bu müşteri rafındaki bir malı istiyor. Fiyatını söyle. Yüzüne bak: kaşları çatılıyorsa çok pahalı. Karşı teklif gelirse <b>Kabul</b> edebilir ya da diretebilirsin.'],
  evening:['🌙','Kepenk indi','Gün bitti. Akşamları dükkânını büyütmek için yeni işler açılacak. İlk gün sadece günü değerlendir ve <b>Kepenkleri Aç</b>.'],
@@ -5883,6 +5904,7 @@ document.addEventListener('click',e=>{
   if(a==='musicT'){S.music=S.music===false;if(S.music===false)musicStop();save();render();return}
   if(a==='mapOpen'){mapOpen();return}
   if(a==='goCol'){closeModal();S.phase!=='dayEnd'||(eve='hub');S.tab='skills';ustTab='col';sfx.tap();render();const m=$('#main');if(m)m.scrollTop=0;return}
+  if(a.startsWith('pvStart:')){pvStart(a.slice(8));return}if(a.startsWith('pvAns:')){pvAnswer(a.slice(6));return}if(a==='pvWiki'){const it=PVQ&&itemById(PVQ.id);if(it){closeModal();wikiOpen(it.k);setTimeout(()=>{if(PVQ)pvStart(PVQ.id)},0)}return}
   if(a==='eksStart'){eksStart();return}
   if(a==='eksAd'){const e=S.eks=S.eks||{};if(e.ad===S.day)return;adShow(()=>{adUse();e.ad=S.day;e.extra=1;eksStart()},'Bir ekspertiz masası daha');return}
   if(a.startsWith('eksT:')){eksTool(a.slice(5));return}
@@ -10378,6 +10400,74 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="y6:"
   if(p[0]==='tema')y6TemaSet(p[1]);else if(p[0]==='expall')y6ExpAll();else if(p[0]==='buy'){closeModal();iapBuy(p[1])}else if(p[0]==='keall')keAll();else if(p[0]==='keprem')kePrem();else if(p[0]==='ke')keClaim(+p[1])},true);
 
 
+/* ===================== 1.19 · Arşiv Masası (eşyanın geçmişi) + akşam fırsatları ===================== */
+UNL.arsiv=4;
+ART.arsiv=`<svg viewBox="0 0 64 64"><defs><linearGradient id="aPv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c4"/><stop offset="1" stop-color="#d9bd86"/></linearGradient></defs><rect x="14" y="10" width="36" height="44" rx="3" fill="url(#aPv)" stroke="#8a6331" stroke-width="2"/><circle cx="14" cy="12" r="5" fill="#c9a062" stroke="#8a6331" stroke-width="2"/><circle cx="50" cy="52" r="5" fill="#c9a062" stroke="#8a6331" stroke-width="2"/><path d="M21 22h22M21 29h22M21 36h15" stroke="#7a5a30" stroke-width="2.4" stroke-linecap="round"/><circle cx="41" cy="42" r="6" fill="#b3342b" stroke="#6e1a14" stroke-width="1.6"/><path d="M38 47l-2 7 5-3 5 3-2-7" fill="#b3342b"/></svg>`;
+const PV_T=[{t:'none',m:1,n:'İz bulunamadı'},{t:'doc',m:1.2,n:'Belgeli geçmiş'},{t:'famous',m:1.45,n:'Ünlü sahip'},{t:'palace',m:1.9,n:'Saray kaydı'}];
+const PV_OWN=['Beyoğlu’nun ünlü terzisi Hayk Efendi','bir İzmir tütün tüccarı','eski bir Galata bankeri','Kadıköy’de bir köşkte yaşayan paşa ailesi','tanınmış bir tiyatro oyuncusu','bir Boğaz yalısının sahibi','Pera’da bir elçilik tercümanı','Selanikli bir kumaş tüccarı'];
+const PV_PLACE=['Kapalıçarşı esnaf defterinde','Beyoğlu’ndaki eski bir müzayede defterinde','bir konağın çeyiz listesinde','eski bir gümrük kaydında','bir rehinci dükkânının defterinde'];
+function pvS(){S.pv=S.pv||{act:null,n:0};return S.pv}
+function pvFee(it){return Math.max(100,r10(val(it)*.05))}
+function pvOk(it){return it&&!it.chest&&!it.lab&&!it.prov&&!it.pvIn&&WIKI[it.k]&&!(it.known&&it.known.expert&&it.fake)&&val(it)>=400}
+function pvCands(){return S.inv.filter(pvOk).sort((a,b)=>val(b)-val(a))}
+function pvStory(it,t){const d=WIKI[it.k]||['?','?'],r=seeded(String(it.id).split('').reduce((a,c)=>a+c.charCodeAt(0),0)+S.day);
+  const own=PV_OWN[Math.floor(r()*PV_OWN.length)],pl=PV_PLACE[Math.floor(r()*PV_PLACE.length)];
+  if(t==='doc')return tpl('{n}, {y} yıllarına ait {o} kökenli bir parça olarak {p} kayıtlı. Alım satım izi eksiksiz.',{n:it.n,y:d[0],o:d[1],p:pl});
+  if(t==='famous')return tpl('Arşiv şaşırttı: {n} yıllarca {w} koleksiyonunda kalmış. Hikâyesi olan parçaya koleksiyoncu fazladan öder.',{n:it.n,w:own});
+  if(t==='palace')return tpl('İnanılmaz! {n}, eski bir saray envanterinde kayıtlı çıktı. Bu belge onu müzelik bir parçaya dönüştürüyor.',{n:it.n});
+  return tpl('{n} için arşivde bir kayıt bulunamadı. Belki de geçmişi henüz kimsenin yazmadığı bir hikâyedir.',{n:it.n})}
+/* değer: belgeli geçmiş çarpanı */
+{const _valPv=val;val=function(it){let v=_valPv(it);if(it&&it.prov&&it.prov.m>1)v=r10(v*it.prov.m);return v}}
+const provTag=it=>it&&it.prov&&it.prov.m>1?`<span class="chip pvtag">📜 ${PV_T.find(x=>x.t===it.prov.t).n}</span>`:it&&it.pvIn?'<span class="chip pvtag wip">📜 Arşivde</span>':'';
+/* soru: ansiklopediden dönem veya köken */
+function pvQuiz(it){const d=WIKI[it.k];const byEra=R()<.6;const key=byEra?0:1;const right=d[key];
+  const pool=[...new Set(Object.keys(WIKI).map(k=>WIKI[k][key]).filter(v=>v&&v!==right))];const wrong=[];while(wrong.length<2&&pool.length){const i=Math.floor(R()*pool.length);wrong.push(pool.splice(i,1)[0])}
+  const opts=[right,...wrong].sort(()=>R()-.5);return{right,q:byEra?'Arşiv memuru soruyor: bu parça hangi döneme ait?':'Arşiv memuru soruyor: bu parçanın kökeni neresi?',opts,ans:opts.indexOf(right)}}
+let PVQ=null;
+function pvStart(id){const it=itemById(id);const P=pvS();if(!it||!pvOk(it))return;if(P.act){toast('Arşiv memuru şu an başka bir parçayla uğraşıyor');sfx.bad();return}
+  const fee=pvFee(it);if(S.money<fee){toast('Kasada yeterli para yok');sfx.bad();return}
+  PVQ=Object.assign({id},pvQuiz(it));sfx.tap();
+  modal({icon:'📜',title:'Arşiv Masası',body:`<div class="pvq">${icon(it)}<b>${it.n}</b><p>${PVQ.q}</p><div class="pvopts">${PVQ.opts.map((o,i)=>`<button class="b ghost sm" data-act="pvAns:${i}">${esc(o)}</button>`).join('')}</div><small>${'Doğru bilirsen ünlü bir kayıt bulma şansın artar. Emin değilsen ansiklopediye bakabilirsin.'}</small><button class="b ghost sm" data-act="pvWiki">${'📖 Ansiklopediye bak'}</button></div>`,btns:[{t:'Vazgeç',cls:'ghost',a:'closeModal'}]})}
+function pvAnswer(i){if(!PVQ)return;const it=itemById(PVQ.id);const P=pvS();if(!it||P.act){closeModal();PVQ=null;return}const ok=+i===PVQ.ans;const fee=pvFee(it);
+  S.money-=fee;logT('fee',{n:'Arşiv: '+it.n,i:'📜'},-fee);it.pvIn=S.day+2;P.act={id:it.id,until:S.day+2,q:ok?1:0,start:S.day};P.n++;T('prov_start',{item:it.k,quiz:ok?1:0});
+  const right=PVQ.right;closeModal();PVQ=null;ok?sfx.ok():sfx.tap();
+  modal({icon:ok?'✅':'🤔',title:ok?'Doğru bildin!':'Yanlış cevap',body:ok?tpl('Arşiv memuru etkilendi. {n} için kayıtları 2 gün içinde inceleyip sonucu sabah haber verecek.',{n:'<b>'+it.n+'</b>'}):tpl('Doğru cevap: {a}. Yine de arşiv {n} için kayıtları 2 gün içinde tarayacak; şansın biraz daha düşük.',{a:'<b>'+esc(right)+'</b>',n:'<b>'+it.n+'</b>'}),btns:[{t:'Tamam',cls:'brass',a:'closeModal'}]});save();render()}
+function pvResolve(){const P=pvS(),a=P.act;if(!a||S.day<a.until)return[];P.act=null;const it=itemById(a.id);if(!it)return[tpl('📜 Arşiv araştırması bitti ama parça artık rafında değil.',{})];
+  delete it.pvIn;let t;
+  if(it.fake){t='none';it.known.suspect=true}
+  else{const rr=R(),rb=Math.min(.05,(it.rar||0)*.02),w=a.q?[.2,.45,.27-rb,.08+rb]:[.38,.44,.15,.03];let acc=0;t='none';for(let i=0;i<4;i++){acc+=w[i];if(rr<acc){t=PV_T[i].t;break}}if(rr>=acc)t='palace'}
+  const T0=PV_T.find(x=>x.t===t);const before=val(it);it.prov={t,m:T0.m,s:pvStory(it,t),d:S.day};const after=val(it);
+  if(it.known.insp&&T0.m>1){it.known.lo=r10(it.known.lo*T0.m);it.known.hi=r10(it.known.hi*T0.m)}
+  T('prov_done',{item:it.k,tier:t});if(T0.m>1){gainXP(t==='palace'?60:t==='famous'?35:20);try{if(t!=='doc')happyMoment&&happyMoment('repair')}catch(e){}}
+  if(it.fake)return[tpl('📜 <b>Arşiv:</b> {n} için hiçbir kayıt yok. Arşiv memuru “Bu parçada bir tuhaflık var” dedi: şüpheli olarak işaretlendi.',{n:it.n})];
+  return[T0.m>1?tpl('📜 <b>Arşiv sonucu: {t}!</b> {s} Değeri {a} → {b}.',{t:T0.n,s:it.prov.s,a:fmt(before),b:fmt(after)}):tpl('📜 <b>Arşiv:</b> {s}',{s:it.prov.s})]}
+{const _lmPv=liveMorning;liveMorning=function(){const o=_lmPv();try{return o.concat(pvResolve())}catch(e){return o}}}
+function renderProv(){const P=pvS(),c=pvCands(),done=S.inv.filter(x=>x.prov);const a=P.act&&itemById(P.act.id);
+  return `<div class="eve"><div class="labHead"><div class="bench pvbench">${ART.arsiv}</div><div style="min-width:0"><h2 class="h">${'Arşiv Masası'}</h2><p class="sub" style="margin:0">${'Değerli parçaların geçmişini araştır. Belgeli bir geçmiş, ünlü bir sahip ya da saray kaydı çıkarsa değeri %20 ile %90 arasında artar.'}</p></div></div>
+   ${a?`<div class="ecard pvact"><h3 class="eh">${'Araştırılıyor'}</h3>${erow(a,`<div class="pvdays"><b>${Math.max(0,P.act.until-S.day)}</b><small>${'gün kaldı'}</small></div>`)}<p class="sub" style="margin:0">${'Sonuç sabah, dükkânı açarken gelecek.'}</p></div>`:''}
+   <div class="ecard"><h3 class="eh">${'Araştırılabilir parçalar'}</h3>${c.length?c.slice(0,8).map(x=>erow(x,`<button class="b brass sm" data-act="pvStart:${x.id}" ${P.act?'disabled':''}>${'Araştır'}<small>${fmt(pvFee(x))}</small></button>`)).join(''):`<p class="sub" style="margin:0">${'Rafında 400 ₺ üstü, geçmişi araştırılmamış bir parça yok.'}</p>`}</div>
+   ${done.length?`<div class="ecard"><h3 class="eh">${'Belgeli parçaların'}</h3>${done.map(x=>`<div class="pvdone">${erow(x,provTag(x)||'<span class="chip">—</span>')}<p>${x.prov.s}</p></div>`).join('')}</div>`:''}
+   <p class="sub" style="margin:0">${'Aynı anda tek parça araştırılabilir. Sahte parçaların kaydı olmaz: arşiv onları da ele verir.'}</p>
+   <button class="b ghost" data-act="eve:hub">${'Akşam İşlerine Dön'}</button></div>`}
+{const _rePv=renderEvening;renderEvening=function(){if(eve==='prov')return renderProv();return _rePv()}}
+function provRow(){if(!unlocked('arsiv'))return lockRow('arsiv','Arşiv Masası','arsiv');const P=pvS(),n=pvCands().length;setTimeout(()=>{try{if(eve==='hub')showTip('arsivhint')}catch(e){}},900);
+  return `<button class="erow2" style="--tc:#c9a062" data-act="eve:prov"><span class="ri">${ART.arsiv}</span><span class="rt"><b>${'Arşiv Masası'}</b><small>${'Parçanın geçmişini araştır'}</small></span><span class="rs ${P.act?'info':n?'ok':''}">${P.act?tpl('{n} gün',{n:Math.max(0,P.act.until-S.day)}):n?tpl('{n} parça',{n}):''}</span><span class="chev">›</span></button>`}
+/* ---- akşam fırsatları: oyuncuya bu akşam en çok kazandıracak 3 işi göster ---- */
+function oppList(){const out=[];const live=S.inv.filter(x=>!x.chest&&!x.lab);
+  if(unlocked('repair')){const r=live.filter(x=>!x.cert&&x.cond<5&&!(x.known.expert&&x.fake)).map(x=>({x,g:r10(x.appear*(COND[x.cond]/COND[x.cond-1]-1))})).sort((a,b)=>b.g-a.g)[0];
+    if(r&&r.g>=40)out.push({k:'repair',ic:'🛠️',a:'eve:repair',t:tpl('{i} yıpranmış',{i:r.x.n}),s:tpl('Restore edersen değeri ≈ +{g} artar',{g:fmt(r.g)}),w:r.g})}
+  if(unlocked('arsiv')&&!pvS().act){const c=pvCands()[0];if(c)out.push({k:'arsiv',ic:'📜',a:'eve:prov',t:tpl('{i} için arşive bak',{i:c.n}),s:'Geçmişi belgelenirse değeri %20–90 artar',w:val(c)*.3})}
+  if(unlocked('lab')){const l=live.filter(x=>!x.cert&&!(x.known.expert&&x.fake)&&val(x)>=1200).sort((a,b)=>val(b)-val(a))[0];if(l)out.push({k:'lab',ic:'🔬',a:'eve:lab',t:tpl('{i} için sertifika',{i:l.n}),s:'Yüksek not alırsa değeri katlanır',w:val(l)*.25})}
+  const hot=live.filter(x=>trendMul(x)>1);if(hot.length&&unlocked('auction'))out.push({k:'trend',ic:'📈',a:'eve:auction',t:tpl('Rafındaki {n} parça moda',{n:hot.length}),s:'Fiyatlar yüksekken mezata koy',w:hot.reduce((a,x)=>a+val(x)*.3,0)});
+  return out.sort((a,b)=>b.w-a.w).slice(0,3)}
+function oppCard(){if(S.day<3)return'';const L=oppList();if(!L.length)return'';
+  return `<section class="grp opp"><h3>${'Bu akşamın fırsatları'}</h3>${L.map(o=>`<button class="erow2 oppr" data-act="${o.a}" data-opp="${o.k}"><span class="ri oppi">${o.ic}</span><span class="rt"><b>${o.t}</b><small>${o.s}</small></span><span class="chev">›</span></button>`).join('')}</section>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-opp]');if(b)T('opp_click',{k:b.getAttribute('data-opp')})},true);
+/* ---- tek seferlik bağlam ipuçları ---- */
+Object.assign(TIPS,{repairhint:['🛠️','Yıpranmış parça aldın','Bu parçanın durumu zayıf. Akşam <b>Tamir Atölyesi</b>’nde kendin temizleyip yapıştırıp cilalarsan durumu ve değeri yükselir. Ucuza alıp restore etmek, antikacılığın en kârlı işidir.'],
+  labhint:['🔬','Değerli bir parça!','Bu parça epey değerli. Akşam <b>ONAY Lab</b>’a gönderip sertifika alırsan koleksiyoncular çok daha fazlasını öder.'],
+  arsivhint:['📜','Arşiv Masası açıldı','Artık değerli parçaların geçmişini araştırabilirsin. Akşam işlerinden <b>Arşiv Masası</b>’na gir: belgeli bir geçmiş ya da ünlü bir sahip çıkarsa değeri %20 ile %90 arasında artar.']});
+function ctxTips(it){try{if(!it||S.day<3)return;if(it.cond<=2&&unlocked('repair'))setTimeout(()=>showTip('repairhint'),1300);else if(val(it)>=1200&&unlocked('lab'))setTimeout(()=>showTip('labhint'),1300)}catch(e){}}
 render();
 })();
 </script>
