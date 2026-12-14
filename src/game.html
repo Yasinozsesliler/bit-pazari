@@ -2798,12 +2798,16 @@ function fermanAct(a){const c=S.cust,it=c.itemId&&itemById(c.itemId);
   addRep(-5);S.story.ferman='done';finish('leave','Peki… Ama tarih bunu unutmayacak.')}
 function chestSeller(){return mkSeller(chestItem(),'kurnaz',{name:'Paltolu Adam',seed:777,ask:350,minAccept:250,line:'Ne içinde olduğunu ben de bilmiyorum. Anahtarı kayıp. 350 ₺, açarsan şansına.',tag:'Gizemli'})}
 
+/* 1.19 · ilk satış: ilk alıştan sonra gelen ilk alıcı, alınan eşyayı kârla almaya istekli olsun */
+function firstSellBuyer(){const it=S.inv.filter(x=>!x.chest&&!x.lab&&x.paid>0).sort((a,b)=>a.paid-b.paid)[0];const b=spawnBuyer();if(!b||!it)return b;
+  b.itemId=it.id;b.maxPay=r10(Math.max(it.paid*rf(1.55,1.8),val(it)*1.02));b.patience=Math.max(b.patience,5);b.maxPat=Math.max(b.maxPat,5);b.line=tpl(pick(L.bhi),{i:it.n});b.fsb=1;return b}
 function nextCustomer(){
   if(S.cust)rivAfter(S.cust);
   if(S.ci>=dayLen()){if(S.day<=3)FT('day'+S.day+'_end');T('day_end',{cash:Math.round(S.money),rep:Math.round(S.rep||0),inv:S.inv.length});if([3,7,14,30,60].includes(S.day))T('day_reached_'+S.day,{});S.cust=null;S.phase='dayEnd';eve='hub';AU=null;apprenticeSell();shutterSfx(false);save();render();setTimeout(()=>showTip('evening'),700);setTimeout(()=>notifAsk('dayend'),2600);return}
   let c;
   if(S.day===1&&S.ci===0&&!S.ft0){S.ft0=1;c=spawnSeller();const v=val(c.item);c.ask=r10(v*.55);c.minAccept=r10(v*.42);c.patience=Math.max(c.patience,4);c.maxPat=Math.max(c.maxPat,4)}
   else if(S.day===1&&S.ci===1&&S.story.riza==='none')c=rizaSeller();
+  else if(S.day<=2&&S.ci>=2&&S.ft&&S.ft.first_buy&&!(S.ft&&S.ft.first_sell)&&!S.fsB&&S.inv.some(x=>!x.chest&&!x.lab&&x.paid>0)){S.fsB=1;c=firstSellBuyer()}
   else if(S.day===3&&S.ci===0&&(S.story.riza==='bought'||S.story.riza==='sold'))c=rizaReturn();
   else if((c=fermanNext()));
   else if(S.vipDay===S.day&&S.ci===0&&S.inv.some(x=>!x.chest&&!x.lab)){c=spawnBuyer(1);S.vipDay=0}
@@ -3012,7 +3016,7 @@ function doBuy(price){
   const tv=c.trade?tradeValOf(c):0,cash=Math.max(0,price-tv);
   if(S.money<cash){const short=cash-Math.max(0,S.money);if(!c.shortAd&&adOk()&&short<=Math.max(300,r10(cash*.35))){SHORT={c,price,short};modal({icon:'💸',title:'Kasada '+fmt(short)+' eksik',body:'Kısa bir reklam izlersen eksik para tamamlanır ve malı hemen alırsın.',btns:[{t:'Vazgeç',cls:'ghost',a:'closeModal'},{t:'<svg class="adic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="3" fill="currentColor" opacity=".22"/><rect x="2.5" y="5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>Eksiği tamamla',cls:'brass',a:'shortAd'}]});return}toast('Kasada yeterli para yok!');sfx.bad();return}
   if(tv){const ti=itemById(c.trade);S.inv=S.inv.filter(x=>x.id!==c.trade);stat('trade');if(ti&&ti.fake&&!(c.type==='bilir'||c.type==='kurnaz')&&R()<.35)S.pending.push({n:ti.n,i:ti.i,fine:r10(tv*1.2),rep:10});setTimeout(()=>toast('🔄 Takas yapıldı: '+(ti?ti.n:'')+' verildi'),300)}
-  S.money-=cash;it.paid=price;it.isNew=true;S.stats.buys++;logT('buy',it,-price);FT('first_buy');gainXP(10);
+  S.money-=cash;it.paid=price;it.isNew=true;S.stats.buys++;logT('buy',it,-price);FT('first_buy');gainXP(10);if(S.stats.buys===1&&!(S.ft&&S.ft.first_sell))setTimeout(()=>{try{showTip('firstsell')}catch(e){}},1100);
   sfx.cash();flt('−'+fmt(cash),'var(--pom)');
   if(c.story)S.story.riza='bought';
   const fairV=it.appear/(it.rar?RMUL[it.rar]:1);if(c.type==='acemi'&&price<fairV*.38){addRep(-1);setTimeout(()=>toast('Ucuza kapattın. Mahallede konuşulur: itibar −1'),400)}else if(!c.story&&price>=fairV*.6&&R()<.2){addRep(1);setTimeout(()=>toast('Adil esnaf: itibar +1'),400)}
@@ -4988,6 +4992,7 @@ const unlocked=k=>!UNL[k]||S.day>=UNL[k];
 const lockRow=(art,t,act)=>`<div class="erow2 locked"><span class="ri">${ART[art]}</span><span class="rt"><b>${t}</b><small>${UNL[act]}. günde açılır</small></span><span class="lk">🔒</span></div>`;
 /* ---- tips ---- */
 const TIPS={
+ firstsell:['🏷️','İlk malın rafta!','Aldığın eşya artık rafında. Birazdan onu almak isteyen bir <b>alıcı</b> gelecek. Ödediğin fiyatın üstündeki her teklif <b>kâr</b> demek: hemen kabul etme, biraz pazarlık edip fiyatı yükselt.'],
  seller:['💡','Satıcı geldi','Müşteri sana mal satmak istiyor. Önce ürüne dokunup <b>incele</b>: arkasını çevir, damgaya bak. Sonra tutarı seç ve <b>Teklif Ver</b>. Çok düşük teklif müşteriyi kızdırır, sabrı biter.<br><br><b>Konuş</b> düğmesiyle kusur gösterebilir, blöf yapabilir ya da gönlünü alabilirsin.'],
  buyer:['💡','Alıcı geldi','Bu müşteri rafındaki bir malı istiyor. Fiyatını söyle. Yüzüne bak: kaşları çatılıyorsa çok pahalı. Karşı teklif gelirse <b>Kabul</b> edebilir ya da diretebilirsin.'],
  evening:['🌙','Kepenk indi','Gün bitti. Akşamları dükkânını büyütmek için yeni işler açılacak. İlk gün sadece günü değerlendir ve <b>Kepenkleri Aç</b>.'],
