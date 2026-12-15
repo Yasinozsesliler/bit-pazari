@@ -1445,6 +1445,38 @@ input.kpIn{caret-color:transparent}
 .hbig{text-align:center}.hbig small{display:block;font-size:11px;color:var(--muted);letter-spacing:1px}.hbig b{font-size:32px;color:#ffd77a}
 .hfeed{display:flex;flex-direction:column;gap:4px}.hfrow{display:flex;justify-content:space-between;font-size:13px;padding:6px 10px;border-radius:10px;background:#0d131d}.hfrow.me{background:rgba(120,209,162,.12)}
 .hincs{display:flex;gap:8px}.hincs .b{flex:1}
+.dps{position:relative;isolation:isolate;z-index:0;height:270px;flex-shrink:0;border-radius:14px;overflow:hidden;background:#1a1410;margin:8px 0;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 0 0 1px var(--line)}
+.dpwall{position:absolute;inset:0 0 42% 0;background:repeating-linear-gradient(90deg,#3d342c 0 22px,#2f2721 22px 25px)}
+.dps.t-ev .dpwall{background:repeating-linear-gradient(90deg,#5b4a3c 0 18px,#53443a 18px 36px)}.dps.t-kosk .dpwall{background:linear-gradient(90deg,#4a2f1d,#5f3d26 50%,#4a2f1d)}
+.dpfloor{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#4a4038,#251f1a)}
+.dpi{position:absolute;transform:translate(-50%,-50%) scale(var(--s));width:78px;height:78px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.dpi img,.dpi .tico{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 5px 4px rgba(0,0,0,.65))}
+.dpbox{width:78px;height:64px;background:linear-gradient(#c79c63,#a17644);border-radius:3px;box-shadow:inset 0 -7px 0 rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.2),0 5px 6px rgba(0,0,0,.55);position:relative;display:block}
+.dpbox i{position:absolute;left:43%;width:14%;top:0;bottom:0;background:rgba(236,214,160,.6)}
+.dpbox.sm{width:46px;height:38px}
+.dpsheet{position:relative;display:block}.dpsheet img,.dpsheet .tico{opacity:0}.dpsheet i{position:absolute;inset:-4px -10px 0;background:radial-gradient(ellipse at 45% 25%,#e3dccd,#9a9182);border-radius:46% 46% 14% 14%;box-shadow:0 5px 6px rgba(0,0,0,.55)}
+.dpsafe{font-size:30px;display:grid;place-items:center;width:58px;height:62px;background:linear-gradient(#69727c,#353b43);border-radius:6px;box-shadow:inset 0 0 0 2px #2a2f35,0 5px 6px rgba(0,0,0,.6)}
+.dpdark{position:absolute;inset:0;pointer-events:none;z-index:150;background:radial-gradient(circle 112px at var(--x) var(--y),rgba(255,236,190,.12) 0,rgba(0,0,0,.22) 68px,rgba(6,5,4,.93) 112px)}
+.dpdoor{position:absolute;left:0;right:0;top:0;height:18px;z-index:151;background:repeating-linear-gradient(#8d9298 0 3px,#5b6066 3px 6px);box-shadow:0 3px 8px rgba(0,0,0,.7);pointer-events:none}
+.dptags{position:absolute;inset:0;pointer-events:none;z-index:160}.dptags em{position:absolute;transform:translate(-50%,-100%);background:#f1dfb5;color:#3a2610;font:600 10px/1.2 system-ui,sans-serif;font-style:normal;padding:2px 6px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.dpi.tg::after{content:'';position:absolute;inset:-3px;border:2px dashed #f1dfb5;border-radius:10px}
+.dps.lit .dpwall,.dps.lit .dpfloor{filter:brightness(1.3)}
+.dpthumb .dps{height:118px;pointer-events:none;margin:0 0 8px}.dpthumb .dpi{transform:translate(-50%,-50%) scale(calc(var(--s) * .55))}.dpthumb .dptags{display:none}
+.dptime{font:700 16px system-ui,sans-serif;color:#ffd77a}
+.dpnote{display:flex;justify-content:space-between;gap:8px;font-size:12px;flex-wrap:wrap;color:var(--muted)}
+.dplist{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.dplist span{background:rgba(241,223,181,.12);border:1px solid rgba(241,223,181,.3);border-radius:8px;padding:2px 7px;font-size:11px}
+.dpbds{display:flex;gap:8px;justify-content:center;margin:8px 0}.dpbd{width:31%;text-align:center;transition:transform .2s,opacity .3s}.dpbd img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:3px solid #6b4a2a;background:#2a1d12}.dpbd b{display:block;font-size:11px;line-height:1.2}.dpbd small{font-size:10px;color:var(--muted)}
+.dpbd.lead img{border-color:#ffd77a;box-shadow:0 0 14px rgba(255,215,122,.6)}.dpbd.up{transform:translateY(-5px)}.dpbd.out{opacity:.35;filter:grayscale(1)}
+.hfrow i{font-size:10px;opacity:.75;font-style:italic}.dpp .hlive .hfrow{background:rgba(58,38,16,.08);color:#3a2610}.dpp .hlive .hfrow.me{background:rgba(79,209,138,.18)}.dpp .hhead .lbl{display:block}.dpp .hlive .dplist span{color:#3a2610;background:rgba(58,38,16,.08);border-color:rgba(58,38,16,.2)}.dpcard .hhead .lbl{display:block}
+.dpsort{flex-shrink:0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0}
+.dpc{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;min-height:122px;animation:dpin .35s ease;color:var(--fg)}
+.dpc .ic img,.dpc .ic .tico{width:50px;height:50px;object-fit:contain}
+.dpc small{font-size:10.5px;line-height:1.15}.dpc.shut{cursor:pointer;justify-content:center;font:inherit}.dpc.shut b{font-size:12px;color:#ffd77a}
+.dpc.r2{box-shadow:inset 0 0 0 2px #c06ae0}.dpc.r3{box-shadow:inset 0 0 0 2px #ffb020,0 0 16px rgba(255,176,32,.5)}
+.dpc.keep{opacity:.75}.dpc.scrap{opacity:.45}.dpc em{font-size:10px;font-style:normal;color:var(--muted)}
+.dpcb{display:flex;gap:4px}.dpcb .b.sm{padding:4px 8px;font-size:11px;min-height:0}
+@keyframes dpin{from{transform:scale(.85);opacity:0}}
+.dpfull{color:#ffb07a;text-align:center;margin:0}
 .hopen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;background:#0d131d;box-shadow:inset 0 0 0 1px var(--line);text-align:center;opacity:0;transform:scale(.6) rotateY(90deg);animation:hopIn .5s cubic-bezier(.2,1.4,.4,1) forwards}
 .hop img,.hop .tico{width:58px;height:58px;object-fit:contain}.hop small{font-size:10.5px;line-height:1.2}.hop .rtag{position:absolute;top:4px;right:4px;font-size:9px}.hop em{font-size:9.5px;color:#ff9d93;font-style:normal}
@@ -5920,6 +5952,7 @@ document.addEventListener('click',e=>{
   if(a==='stallUp'){stallAct('up');return}
   if(a.startsWith('stallIn:')){stallIn(a.slice(8));return}
   if(a.startsWith('stallOut:')){stallOut(a.slice(9));return}
+  if(a.startsWith('dpLook:')){dpLook(a.slice(7));return}if(a.startsWith('dpTag:')){dpTag(a.slice(6));return}if(a==='dpAd'){dpAd();return}if(a==='dpStop'){dpStop();return}if(a.startsWith('dpOpen:')){dpOpen(a.slice(7));return}if(a==='dpAll'){dpAll();return}if(a.startsWith('dpKeep:')){dpKeep(a.slice(7));return}if(a.startsWith('dpScrap:')){dpScrap(a.slice(8));return}if(a==='dpDone'){dpDone();return}
   if(a.startsWith('hGo:')){hGo(a.slice(4));return}
   if(a.startsWith('hPeekAd:')){hPeekAd(a.slice(8));return}
   if(a==='hBid'){hBid(1);return}
@@ -6769,7 +6802,7 @@ function hubExtra3(){const H=houseEnsure(),r=rehinEnsure(),g=garEnsure(),d=digEn
   const row=(act,ic,c,t,sub,st,cls,lockDay)=>S.day<lockDay?`<div class="erow2 locked"><span class="ri" style="font-size:22px">${ic}</span><span class="rt"><b>${t}</b><small>${lockDay}. günde açılır</small></span><span class="lk">🔒</span></div>`:`<button class="erow2" style="--tc:${c}" data-act="${act}"><span class="ri" style="font-size:22px">${ic}</span><span class="rt"><b>${t}</b><small>${sub}</small></span>${st?`<span class="rs ${cls||''}">${st}</span>`:''}<span class="chev">›</span></button>`;
   const due=r.act.filter(a=>a.due-S.day<=1).length;
   return `<section class="grp"><h3>Fırsatlar</h3>
-   ${row('eve:house','🏚️','#c8925a','Ev Boşaltma Mezatı','İçini görmeden ev al',open?open+' ilan':'',open?'info':'',5)}
+   ${row('eve:house','📦','#c8925a','Depo & Ev Mezatı','Fenerle bak, teklif ver, ayıkla',open?open+' lot':'',open?'info':'',4)}
    ${row('eve:rehin','🤝','#78d1a2','Rehin Masası',r.act.length?`${r.act.length} rehin kasada`:'Borç ver, faiz kazan',r.req.length?r.req.length+' talep':due?'vade yakın':'',r.req.length?'info':'',6)}
    ${row('eve:dig','⛏️','#d0582a','Anadolu Kazısı','Kaz, bul, müzeye teslim et',d.n<(d.ad?2:1)?'Hazır':'',d.n<(d.ad?2:1)?'info':'',6)}
    ${row('eve:gar','🔧','#9aa1a8','Garaj',g.car?`${CARS[g.car].n} · %${Math.round(garProg()*100)}`:'Klasik araç restore et',g.car&&garProg()>=1?'Satışa hazır':g.car&&g.wd!==S.day?'Çalışılabilir':'',g.car?'ok':'',7)}
@@ -10488,6 +10521,131 @@ function pvAdGo(){const P=pvS();if(!P.act||P.adD===S.day)return;adShow(()=>{adUs
   modal({icon:'📜',title:'Arşiv sonucu',body:m.join('<br>'),btns:[{t:'Harika',cls:'brass',a:'closeModal'}]})},'Arşiv kayıtlarını hemen getir')}
 OFFER_TX.prov=()=>['Arşivden büyük haber!','Değerli parçaların peşindesin. Premium ile Tarih Paketi\'nin 42 tarihi eşyası, Korsan Sandığı ve Figür Paketi de çarşına gelir. Tek seferlik alım.'];
 {const _pr=pvResolve;pvResolve=function(){const a=pvS().act,id=a&&a.id;const r=_pr();try{const it=id&&itemById(id);if(it&&it.prov&&(it.prov.t==='palace'||it.prov.t==='famous'))milestone('prov')}catch(e){}return r}}
+
+/* ---- 1.21 · Depo & Ev Mezatı: fenerle inceleme, kişilikli rakipler, ayıklama ---- */
+const DEPOS=[
+ ['İkitelli\'de 14 numaralı depo','İkitelli',['mutfak','oyuncak'],'Kirası 8 aydır ödenmemiş. Kapıyı açan görevli bile içini merak ediyor.'],
+ ['Kağıthane\'de büyük depo','Kağıthane',['muzik','stad'],'Bir taşınma şirketinden kalma, koliler tavana kadar dizili.'],
+ ['Bayrampaşa\'da köşe depo','Bayrampaşa',['beyefendi','saat'],'Sahibi yurtdışına gitmiş, dönmemiş. Kilidi paslanmış.'],
+ ['Topkapı\'da bodrum deposu','Topkapı',['osmanli','konak'],'Eski bir antikacının yedek deposuymuş, rutubet kokuyor.'],
+ ['Esenyurt\'ta kiralık depo','Esenyurt',['oyuncak','sampiyon'],'Doksanlardan kalma koliler, üstlerinde çocuk yazısıyla isimler.']];
+const KOSKS=[
+ ['Çengelköy\'de köşk müştemilatı','Çengelköy',['konak','osmanli','kasif'],'Paşa torunlarının mirası. Müştemilatın anahtarı yıllardır kayıpmış.'],
+ ['Büyükada\'da köşk bodrumu','Büyükada',['konak','beyefendi','muzik'],'Rum bir ailenin köşkü, bodrumda sandıklar ve örtülü mobilyalar.'],
+ ['Yeniköy\'de yalı mahzeni','Yeniköy',['kasif','takı','saat'],'Denize bakan mahzende pirinç aletler ve kilitli sandıklar.']];
+const DPT={depo:{lbl:'DEPO',ic:'📦',n:[9,13],box:.42,sheet:.12,rar:.85,hint:'Depo görevlisi'},ev:{lbl:'EV BOŞALTMA',ic:'🏚️',n:[7,10],box:.28,sheet:.18,rar:1,hint:'Emlakçı'},kosk:{lbl:'KÖŞK',ic:'🏛️',n:[8,11],box:.25,sheet:.22,rar:1.35,hint:'Mirasçıların avukatı'}};
+const DP_SLOTS=[[13,40,.66],[31,37,.66],[51,39,.66],[70,36,.66],[88,40,.66],[21,56,.82],[43,54,.82],[63,57,.82],[83,55,.82],[11,75,1],[30,77,1],[50,74,1],[70,78,1],[89,75,1]];
+const DP_RIV=[
+ {n:'Kurnaz Cemil',pt:4,lo:.6,hi:1.02,tag:'Rakibin',say:['Bu depo benim kokumu almış!','Cemil bırakmaz, bilirsin.','Ben de varım!']},
+ {n:'Hurdacı Rıfat',pt:0,lo:.3,hi:.58,tag:'Kiloyla alır',say:['Hurda bunlar, bu kadar etmez!','Rıfat çekildi, “benden bu kadar”.']},
+ {n:'Koleksiyoncu Feride',pt:5,lo:.5,hi:.95,tag:'Nadir parça avcısı',say:['O örtünün altındaki bana lazım.','Feride Hanım kararlı görünüyor.']},
+ {n:'Blöfçü Kenan',pt:2,lo:.45,hi:.75,tag:'Blöf yapar',say:['İkiye katlıyorum, korkan çekilsin!','Kenan sırıtıyor, cebi boş olabilir…']},
+ {n:'Eskici Nuri Amca',pt:7,lo:.42,hi:.8,tag:'Usta göz',say:['Ben bu işi kırk yıldır yaparım evlat.','Nuri Amca gözlüğünü düzeltti.']}];
+function dpType(){const r=R();return S.day>=12&&r<.2?'kosk':r<.55?'depo':'ev'}
+function houseGen(ty){ty=ty||dpType();const T=DPT[ty],src=ty==='depo'?DEPOS:ty==='kosk'?KOSKS:HOUSES,h=pick(src),n=T.n[0]+Math.floor(R()*(T.n[1]-T.n[0]+1)),items=[];
+  for(let i=0;i<n;i++){let cat;const sid=pick(h[2]),s=SERIES.find(x=>x.id===sid);
+    if(ty==='depo'&&R()<.3){cat=pick(catPool().filter(c=>c.v<=260))}
+    else if(s&&R()<.6){const k=pick(s.ks);cat=CAT.find(c=>c.k===k)}
+    if(!cat||(cat.pack&&!packOwned(cat.pack))||cat.ev)cat=pick(catPool().filter(c=>!c.ev));
+    const x=R()/(locRare()*T.rar);const it=newItem(cat,{fake:!!cat.f&&R()<.12,rar:x<.02?3:x<.10?2:x<.30?1:0});items.push(it)}
+  if(R()<(ty==='kosk'?.35:.14))items.push(chestItem());
+  const slots=DP_SLOTS.map((s,i)=>i).sort(()=>R()-.5);
+  items.forEach((it,i)=>{const sl=DP_SLOTS[slots[i%slots.length]];it.dp={x:sl[0]+rf(-3,3),y:sl[1]+rf(-2,2),s:sl[2],cov:it.chest?null:R()<T.box?'box':R()<T.sheet?'sheet':null}});
+  const total=items.reduce((a,it)=>a+(it.chest?600:it.fake?it.worth:val(it)),0);
+  return{id:uid(),ty,t:h[0],loc:h[1],note:h[3],items,total,tags:[],looked:0,open:[],peek:[],start:r10(Math.max(250,total*rf(.13,.2))),est:[r10(total*rf(.4,.65)),r10(total*rf(1.15,1.6))],status:'open'}}
+function houseEnsure(){S.house=S.house||{};if(S.house.d!==S.day||!S.house.v2){const n=S.day<4?0:S.day<8?1:S.day<14?2:3;
+  const list=[];for(let i=0;i<n;i++)list.push(houseGen(i===0&&S.day<8?'depo':null));S.house={d:S.day,v2:1,list,ad:0}}return S.house}
+function dpLot(id){return houseEnsure().list.find(x=>x.id===id)}
+function dpScene(l,mode){const lit=mode==='open';
+  return `<div class="dps${lit?' lit':''} t-${l.ty}" id="dpS" style="--x:50%;--y:62%"><i class="dpwall"></i><i class="dpfloor"></i>
+   ${l.items.map((it,i)=>{const d=it.dp,tg=l.tags.includes(i);const inner=it.chest?`<span class="dpsafe">🔒</span>`:d.cov==='box'&&!lit?`<span class="dpbox"><i></i></span>`:d.cov==='sheet'&&!lit?`<span class="dpsheet">${icon(it)}<i></i></span>`:icon(it);
+     return `<button class="dpi${tg?' tg':''}" data-act="dpTag:${i}" style="left:${d.x}%;top:${d.y}%;--s:${d.s};z-index:${Math.round(d.y)}">${inner}</button>`}).join('')}
+   ${lit?'':'<i class="dpdark"></i>'}<i class="dpdoor"></i>
+   <div class="dptags">${l.tags.map(i=>{const it=l.items[i],d=it.dp;return `<em style="left:${d.x}%;top:${d.y-8*d.s}%">${dpGuess(it)}</em>`}).join('')}</div></div>`}
+function dpBand(it){const v=it.fake?it.appear:val(it);return [r10(v*.55),r10(v*1.4)]}
+function dpGuess(it){if(it.chest)return 'Kilitli kasa';if(it.dp.cov==='box')return it.dp.h||(it.dp.h=pick(['Ağır bir koli','Şıngırdıyor','Hafif bir koli','İçinde kâğıt hışırtısı']));
+  if(it.dp.cov==='sheet')return 'Örtülü bir şey';const b=dpBand(it);return `${esc(it.n)} · ~${fmt(b[0])}`}
+let DPL=null;
+function dpLook(id){const H=houseEnsure(),l=dpLot(id);if(!l||l.status!=='open')return;if(l.looked){eve='dpLook';DPL={id,end:0,notes:0};render();return}
+  DPL={id,end:Date.now()+15000,notes:5};eve='dpLook';T('depo_look',{ty:l.ty});sfx.door();render();
+  clearInterval(dpLook.t);dpLook.t=setInterval(dpTick,200)}
+function dpTick(){if(!DPL||eve!=='dpLook'){clearInterval(dpLook.t);return}const left=DPL.end-Date.now(),t=$('#dpT');
+  if(left<=0){clearInterval(dpLook.t);const l=dpLot(DPL.id);if(l)l.looked=1;DPL.end=0;save();render();return}
+  if(t)t.textContent=(left/1000).toFixed(0)+' sn';const b=$('#dpTB');if(b)b.style.width=Math.min(100,left/150)+'%'}
+function dpTag(i){if(eve!=='dpLook'||!DPL||!DPL.end)return;const l=dpLot(DPL.id);if(!l||l.tags.includes(+i))return;if(DPL.notes<=0){toast('Not defterin doldu');return}
+  l.tags.push(+i);DPL.notes--;tone(620,.05,'triangle',.04);buzz(10);save();render()}
+function dpAd(){const H=houseEnsure();if(H.ad||!DPL)return;adShow(()=>{adUse();H.ad=1;const l=dpLot(DPL.id);if(l)l.looked=0;DPL.end=Math.max(Date.now(),DPL.end)+10000;DPL.notes+=3;save();render();clearInterval(dpLook.t);dpLook.t=setInterval(dpTick,200)},'Fenere yeni pil')}
+function dpLookRender(){const l=DPL&&dpLot(DPL.id);if(!l){eve='house';return renderHouse()}const T=DPT[l.ty],live=DPL.end>Date.now();
+  return `<div class="eve housep dpp"><div class="hhead"><div style="min-width:0"><span class="lbl">${T.lbl}</span><b>${esc(l.t)}</b><small>📍 ${l.loc} · ${'fenerle tara, dikkatini çekene dokun'}</small></div>${live?`<span class="dptime" id="dpT">${Math.ceil((DPL.end-Date.now())/1000)} sn</span>`:''}</div>
+   ${live?'<div class="htbar"><i id="dpTB" style="width:100%"></i></div>':''}
+   ${dpScene(l,'look')}
+   <div class="dpnote"><span>📝 ${live?tpl('{n} not hakkın kaldı',{n:DPL.notes}):'İnceleme bitti'}</span><span>${T.hint}: <b>${fmt(l.est[0])} – ${fmt(l.est[1])}</b></span></div>
+   ${l.tags.length?`<div class="dplist">${l.tags.map(i=>`<span>${dpGuess(l.items[i])}</span>`).join('')}</div>`:''}
+   <div class="dz-main">${live?`<button class="b ghost" data-act="dpStop">İncelemeyi Bitir</button>`:`<button class="b ghost" data-act="eve:house">Geri</button>`}${!live&&!houseEnsure().ad&&adOk()?`<button class="b ghost" data-act="dpAd">${AD_IC}Bir daha bak<small>+10 sn, +3 not</small></button>`:''}<button class="b brass" data-act="hGo:${l.id}">Mezata Gir<small>Açılış ${fmt(l.start)}</small></button></div></div>`}
+function dpStop(){if(!DPL)return;DPL.end=0;const l=dpLot(DPL.id);if(l)l.looked=1;clearInterval(dpLook.t);save();render()}
+document.addEventListener('pointermove',e=>{const s=e.target&&e.target.closest&&e.target.closest('#dpS');if(!s)return;const r=s.getBoundingClientRect();s.style.setProperty('--x',(e.clientX-r.left)+'px');s.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
+document.addEventListener('pointerdown',e=>{const s=e.target&&e.target.closest&&e.target.closest('#dpS');if(!s)return;const r=s.getBoundingClientRect();s.style.setProperty('--x',(e.clientX-r.left)+'px');s.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
+{const _re=renderEvening;renderEvening=function(){if(eve==='dpLook')return dpLookRender();return _re()}}
+function renderHouse(){const H=houseEnsure();
+  return `<div class="eve housep"><div class="rivhead"><span class="houseart">📦</span><div style="min-width:0"><span class="lbl">${'KÖR MEZAT'}</span><h2 class="h">${'Depo & Ev Mezatı'}</h2><p class="sub" style="margin:0">${'Kirası ödenmeyen depolar, mirasçıların boşalttığı evler. Fenerle içeri bak, rakiplerinle yarış, kazanırsan içinden ne çıkarsa senin!'}</p></div></div>
+   ${H.list.length?H.list.map(l=>{const T=DPT[l.ty];return `<div class="ecard hcard dpcard${l.status!=='open'?' closed':''}"><div class="dpthumb">${dpScene(l,'thumb')}</div>
+     <div class="hhead"><div style="min-width:0"><span class="lbl">${T.ic} ${T.lbl}</span><b>${esc(l.t)}</b><small>📍 ${l.loc}</small></div>${l.status==='won'?`<span class="rs ok">${'Kazandın'}</span>`:l.status==='lost'?`<span class="rs">${'Kapandı'}</span>`:''}</div>
+     <p class="hnote">“${l.note}”</p>
+     <div class="hest"><span>${T.hint}: <b>${fmt(l.est[0])} – ${fmt(l.est[1])}</b></span><span>${'Açılış'}: <b>${fmt(l.start)}</b></span></div>
+     ${l.status==='open'?`<div class="pbtns2"><button class="b ghost" data-act="dpLook:${l.id}">🔦 ${l.looked?'Notlarına Bak':'Fenerle İncele'}</button><button class="b brass" data-act="hGo:${l.id}">${'Mezata Gir'}</button></div>`:''}</div>`}).join('')
+     :`<div class="ecard" style="text-align:center"><span style="font-size:40px">🔒</span><p class="sub" style="margin:0">${S.day<4?'Depo mezatları 4. günde başlıyor.':'Bugünkü mezatlar bitti. Yarın yeni depolar açılacak.'}</p></div>`}
+   <button class="b ghost" data-act="eve:hub">Akşam İşlerine Dön</button></div>`}
+function hGo(id){const l=dpLot(id);if(!l||l.status!=='open')return;const now=performance.now();clearInterval(dpLook.t);DPL=null;
+  const pool=DP_RIV.slice().sort(()=>R()-.5),n=2+(l.ty!=='depo'||R()<.4?1:0);const bd=[];
+  if(S.day>=3&&!pool.slice(0,n).some(b=>b.n==='Kurnaz Cemil')&&R()<.5)pool.unshift(DP_RIV[0]);
+  pool.slice(0,n).forEach(r=>{let m=l.total*rf(r.lo,r.hi);if(r.n==='Koleksiyoncu Feride'&&!l.items.some(it=>it.rar>=2||it.dp.cov==='sheet'))m*=.7;bd.push({n:r.n,pt:r.pt,tag:r.tag,say:r.say,max:r10(m),out:false,up:0,bl:r.n==='Blöfçü Kenan'})});
+  HA={l,bid:l.start,leader:'—',you:false,dur:15000,end:now+15000,bd,rivals:bd.map(b=>b.n),feed:[],nextNpc:now+rf(900,1700),done:false};
+  eve='houseLive';sfx.door();T('depo_auction',{ty:l.ty});render();HA.tk=setInterval(hTick,100)}
+function hTick(){if(!HA)return;const now=performance.now();
+  if(!HA.done&&now>=HA.nextNpc){if(HA.you||HA.leader==='—'){const base=HA.leader==='—'?HA.bid:HA.bid+inc(HA.bid);
+      const can=HA.bd.filter(b=>!b.out&&b.n!==HA.leader);const b=pick(can.filter(b=>b.max>=base));
+      can.filter(b=>b.max<base&&!b.out).forEach(b=>{if(R()<.5){b.out=true;HA.feed.unshift({w:b.n,v:0,t:b.say[b.say.length-1]})}});
+      if(b){let nb=base;if(b.bl&&R()<.45)nb=Math.min(b.max*1.15,HA.bid+inc(HA.bid)*3);nb=r10(nb);HA.bid=nb;HA.you=false;HA.leader=b.n;b.up=now;HA.feed.unshift({w:b.n,v:nb,t:R()<.35?b.say[0]:''});if(HA.end-now<4000)HA.end+=2200;tone(380,.06,'triangle',.04)}}
+    HA.nextNpc=now+rf(800,1600)}
+  if(!HA.done&&now>=HA.end)hEnd();else hPaint()}
+{const _hp=hPaint;hPaint=function(){_hp();if(!HA)return;const fd=$('#hlFeed');if(fd&&fd.dataset.m!==String(HA.feed.length)){fd.dataset.m=HA.feed.length;fd.innerHTML=HA.feed.slice(0,3).map(f=>`<div class="hfrow${f.w==='Sen'?' me':''}"><span>${esc(f.w)}${f.t?` <i>“${f.t}”</i>`:''}</span><b>${f.v?fmt(f.v):'çekildi'}</b></div>`).join('')}
+  const now=performance.now();(HA.bd||[]).forEach((b,i)=>{const e=$('#dpb'+i);if(e)e.className='dpbd'+(HA.leader===b.n?' lead':'')+(b.out?' out':'')+(now-b.up<800?' up':'')})}}
+function renderHouseLive(){const a=HA;if(!a){eve='house';return renderHouse()}const l=a.l;
+  if(a.done){if(a.result==='lost')return `<div class="eve housep"><div class="ecard" style="text-align:center"><span style="font-size:44px">🔑</span><h2 class="h">${l.ty==='depo'?'Depo başkasına gitti':'Lot başkasına gitti'}</h2><p class="sub" style="margin:0">${a.leader==='—'?'Teklif vermedin.':tpl('{w} {p} ile kaptı.',{w:a.leader,p:fmt(a.bid)})} ${'İçinde ne vardı, hiç bilemeyeceksin…'}</p></div><button class="b ghost" data-act="eve:house">${'Tamam'}</button></div>`;
+    return renderHouseOpen()}
+  return `<div class="eve housep dpp"><div class="ecard hlive"><div class="hhead"><div style="min-width:0"><b>${esc(l.t)}</b><small>📍 ${l.loc} · ${tpl('{n} not aldın',{n:l.tags.length})}</small></div><span class="lvlive"><i></i>${'CANLI'}</span></div>
+    <div class="dpbds">${(a.bd||[]).map((b,i)=>`<div class="dpbd" id="dpb${i}"><img src="cust/tk${b.pt}.webp" alt="" draggable="false"><b>${esc(b.n)}</b><small>${b.tag}</small></div>`).join('')}</div>
+    <div class="htbar"><i id="hlBar" style="width:100%"></i></div><div class="hrow2"><span id="hlT">—</span><span id="hlLead" class="hlead">—</span></div>
+    <div class="hbig"><small>${'Güncel teklif'}</small><b id="hlBid">${fmt(a.bid)}</b></div><div id="hlFeed" class="hfeed"></div>
+    ${l.tags.length?`<div class="dplist">${l.tags.map(i=>`<span>${dpGuess(l.items[i])}</span>`).join('')}</div>`:''}</div>
+   <div class="dz-main"><button class="b ghost" data-act="hQuit">${'Çekil'}</button><button class="b brass" id="hlBtn" data-act="hBid">${'Teklif Ver'}</button></div>
+   <div class="hincs">${[2,5].map(k=>`<button class="b ghost sm" data-act="hBid:${k}">${tpl('+{k} kat artır',{k})}</button>`).join('')}</div></div>`}
+function dpScrapP(it){if(it.chest)return 0;const c=CAT.find(x=>x.k===it.k);return r10(Math.max(20,(c?c.v:it.appear)*COND[(it.cond||3)-1]*.3))}
+function renderHouseOpen(){const a=HA,l=a.l;l.srt=l.srt||{op:[],dec:{}};const s=l.srt,all=s.op.length>=l.items.length,room=invCap()-S.inv.length;
+  const keep=Object.values(s.dec).filter(x=>x==='keep').length,scr=Object.entries(s.dec).filter(([i,x])=>x==='scrap').reduce((t,[i])=>t+dpScrapP(l.items[i]),0);
+  return `<div class="eve housep dpp"><div class="ecard" style="text-align:center;padding-bottom:8px"><span class="lbl">${'AYIKLAMA'}</span><h2 class="h">${l.ty==='depo'?'Depo senin! Kepenk açıldı…':'Lot senin! Kapı açıldı…'}</h2><p class="sub" style="margin:0">${tpl('{p} ödedin. {n} parça var, kutuları tek tek aç.',{p:fmt(a.bid),n:l.items.length})}</p></div>
+   ${dpScene(l,'open')}
+   <div class="dpsort">${l.items.map((it,i)=>{const op=s.op.includes(i),d=s.dec[i];
+     if(!op)return `<button class="dpc shut" data-act="dpOpen:${i}"><span class="dpbox sm"><i></i></span><small>${it.chest?'Kilitli kasa':it.dp.cov==='box'?'Koli':it.dp.cov==='sheet'?'Örtülü':'Eşya'}</small><b>${'Aç'}</b></button>`;
+     return `<div class="dpc${d?' '+d:''}${it.rar?' r'+it.rar:''}"><span class="ic">${icon(it)}</span><small>${esc(it.n)}</small>${it.rar?`<i class="rtag r${it.rar}">${RN[it.rar]}</i>`:''}
+      ${d==='keep'?`<em>${'Rafta'}</em>`:d==='scrap'?`<em>${tpl('Hurdacıya {p}',{p:fmt(dpScrapP(it))})}</em>`:`<div class="dpcb"><button class="b brass sm" data-act="dpKeep:${i}" ${room-keep<=0&&!(it.chest&&false)?'disabled':''}>${'Rafa'}</button>${it.chest?'':`<button class="b ghost sm" data-act="dpScrap:${i}">${fmt(dpScrapP(it))}</button>`}</div>`}</div>`}).join('')}</div>
+   ${room-keep<=0&&!all?`<p class="sub dpfull">${'Rafın doldu. Hurdacıya ver ya da Mağaza’dan Arka Oda Deposu ile raf aç.'}</p>`:''}
+   <div class="ecard rivst"><div><small>${'Ödenen'}</small><b>${fmt(a.bid)}</b></div><div><small>${'Rafa'}</small><b>${keep}</b></div><div><small>${'Hurdacıdan'}</small><b class="pos">${fmt(scr)}</b></div></div>
+   <div class="dz-main">${all?'':`<button class="b ghost" data-act="dpAll">${'Hepsini Aç'}</button>`}<button class="b brass" data-act="dpDone" ${all?'':'disabled'}>${'Ayıklamayı Bitir'}</button></div></div>`}
+function dpOpen(i){const l=HA&&HA.l;if(!l)return;l.srt=l.srt||{op:[],dec:{}};if(l.srt.op.includes(+i))return;l.srt.op.push(+i);const it=l.items[+i];
+  if(it.rar>=2){burst(it.rar>=3?50:22);sfx.ok()}else tone(300+60*(it.rar||0),.07,'triangle',.05);buzz(12);render()}
+function dpAll(){const l=HA&&HA.l;if(!l)return;l.items.forEach((_,i)=>{if(!l.srt.op.includes(i))l.srt.op.push(i)});if(l.items.some(it=>it.rar>=3))burst(40);sfx.ok();render()}
+function dpKeep(i){const l=HA&&HA.l;if(!l)return;const keep=Object.values(l.srt.dec).filter(x=>x==='keep').length;if(S.inv.length+keep>=invCap()){toast(fullMsg());return}l.srt.dec[+i]='keep';render()}
+function dpScrap(i){const l=HA&&HA.l;if(!l)return;l.srt.dec[+i]='scrap';tone(200,.05,'square',.04);render()}
+function dpDone(){const a=HA,l=a&&a.l;if(!l||l.cleared)return;l.cleared=1;let hT=0,kept=0,bestV=0;const per=r10(a.bid/l.items.length);
+  l.items.forEach((it0,i)=>{let d=l.srt.dec[i];if(!d)d=S.inv.length<invCap()?'keep':'scrap';const it=Object.assign({},it0);delete it.dp;it.paid=per;it.isNew=true;
+    if(d==='keep'&&S.inv.length<invCap()){S.inv.push(it);if(!it.chest)colAdd(it);stat('buy');kept++}else{const p=it.chest?r10(150+S.day*10):dpScrapP(it);S.money+=p;hT+=p;logT('sell',it,p)}
+    if(!it.chest)bestV=Math.max(bestV,it.fake?it.worth:val(it))});
+  const v=l.items.reduce((s,it)=>s+(it.chest?600:it.fake?it.worth:val(it)),0);T('depo_sort',{kept,scrap:hT,bid:a.bid,ratio:Math.round(v/a.bid*100)/100});
+  if(v>=a.bid*2){burst(50);setTimeout(sfx.cash,200)}else if(v>=a.bid)burst(20);
+  HA=null;eve='house';save();render();
+  modal({icon:v>=a.bid?'📦':'🫤',title:v>=a.bid*1.5?'Büyük vurgun!':v>=a.bid?'Kârlı bir depo':'Bu sefer tutmadı',
+    body:tpl('{k} parça rafına kondu, hurdacıdan {h} geldi. İçeriğin tahmini değeri: <b>{v}</b> (ödenen {p}).',{k:kept,h:fmt(hT),v:fmt(v),p:fmt(a.bid)})+'<br><small>'+'Rafa koyduklarını incelemeyi unutma, aralarında sahte olabilir.'+'</small>',btns:[{t:'Tamam',cls:'brass',a:'closeModal'}]})}
 
 render();
 })();
