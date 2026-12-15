@@ -1,0 +1,16 @@
+name: App Store ürünleri
+on:
+  workflow_dispatch:
+    inputs:
+      script: {required: false, default: asc_iap_list.py}
+jobs:
+  iap:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID: 6328BZ8U27
+      ASC_ISSUER_ID: 92538e79-b529-4f31-b67e-b78ad2429c3d
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests pillow
+      - run: python scripts/${{ inputs.script }}
