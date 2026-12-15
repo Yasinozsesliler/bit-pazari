@@ -3,13 +3,15 @@
 import cv2, numpy as np, subprocess, sys, os
 from PIL import Image, ImageDraw, ImageFont
 HD, SES, SFX, MUZ, OUT = sys.argv[1:6]
+# isteğe bağlı: bazı sahneler başka çekim klasöründen (ör. pazarlik=/yol,inceleme=/yol)
+KAYNAK = dict(x.split('=') for x in sys.argv[6].split(',')) if len(sys.argv) > 6 else {}
 FF = '/usr/local/bin/ffmpeg'; W, H, FPS = 1080, 1920, 30
 F = lambda n: ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf', int(n))
 def ease(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
 def lin(t, a, b, x, y): return x + (y - x) * ease((t - a) / (b - a))
 _c = {}
 def ham(d, n):
-    p = f'{HD}/{d}/{int(n):05d}.jpg'
+    p = f'{KAYNAK.get(d, HD)}/{d}/{int(n):05d}.jpg'
     if p not in _c:
         if len(_c) > 40: _c.clear()
         _c[p] = cv2.imread(p)
@@ -18,7 +20,7 @@ def kucuk(im): return cv2.resize(im, (54, 96)).astype(np.int16)
 def kare(d, n):
     # tek karelik geçiş parlamalarını (yeniden çizim anı) komşu kareyle değiştir
     a = ham(d, n)
-    if n > 1 and os.path.exists(f'{HD}/{d}/{int(n)+1:05d}.jpg'):
+    if n > 1 and os.path.exists(f'{KAYNAK.get(d, HD)}/{d}/{int(n)+1:05d}.jpg'):
         p, q = ham(d, n - 1), ham(d, n + 1)
         if np.abs(kucuk(a) - kucuk(p)).mean() > 12 and np.abs(kucuk(p) - kucuk(q)).mean() < 8: return p
     return a
@@ -26,8 +28,8 @@ def kirp(img, cx, cy, gen, z=1.0, s=4):
     g = gen / z; h = g * 16 / 9; k = W / (g * s)
     return cv2.warpAffine(img, np.float32([[k, 0, -(cx - g / 2) * s * k], [0, k, -(cy - h / 2) * s * k]]), (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
 TEL = lambda im, z=1.0: bant(kirp(im, 216, 398, 396, z, 4))          # telefon ekranı (çekim 432×768 @4x)
-TAM = lambda im, z=1.0, cy=384: bant(kirp(im, 216, cy, 432, z, 5))
-TAMB = lambda im, z=1.0, cy=384: kirp(im, 216, cy, 432, z, 5)     # tam ekran (@5x)
+TAM = lambda im, z=1.0, cy=384, sk=4: bant(kirp(im, 216, cy, 432, z, sk))
+TAMB = lambda im, z=1.0, cy=384: kirp(im, 216, cy, 432, z, 4)     # tam ekran (@5x)
 ARKA = np.zeros((H, W, 3), np.uint8)
 for y in range(H): ARKA[y] = (int(18 + 10 * y / H), int(14 + 8 * y / H), int(28 + 12 * y / H))
 def bant(fr):
@@ -52,33 +54,37 @@ def yazi(fr, og):
         im = Image.alpha_composite(im, lay)
     return cv2.cvtColor(np.array(im.convert('RGB')), cv2.COLOR_RGB2BGR)
 ALTIN, BEYAZ, KIRMIZI = (255, 205, 60), (255, 255, 255), (255, 80, 90)
-B = [0, 1.6, 4.7, 7.6, 10.9, 15.0]
+B = [0, 1.6, 4.1, 7.0, 9.6, 12.9, 17.0]
 def cerceve(T):
     if T < B[1]:
-        t = T; fr = TEL(kare('mezat', 1 + round(t * 30)), 1.0)
+        t = T; fr = TEL(kare('mezat', 1 + round(t * 30)), lin(t, 0, 1.6, 1.0, 1.18))
         b, o = pop(t, 0.1, 1.6, 88)
         return yazi(fr, [('BİT PAZARINDAN', 540, 110, b, BEYAZ, 9, o), ('UCUZA ALDIM...', 540, 215, b, ALTIN, 9, o)])
     if T < B[2]:
-        t = T - B[1]; fr = TEL(kare('mezat', 48 + round(t * 30)), lin(t, 0, 3.1, 1.0, 1.03)); fr = flas(fr, t, 0, 0.5, 0.2)
-        b, o = pop(t, 0.15, 3.1, 86)
+        t = T - B[1]; fr = TEL(kare('mezat', 48 + round(t * 30)), lin(t, 0, 2.5, 1.0, 1.03)); fr = flas(fr, t, 0, 0.5, 0.2)
+        b, o = pop(t, 0.15, 2.5, 86)
         return yazi(fr, [('CANLI YAYINDA', 540, 110, b, BEYAZ, 9, o), ('MEZATA ÇIKARDIM!', 540, 215, b, KIRMIZI, 9, o)])
     if T < B[3]:
-        t = T - B[2]; fr = TEL(kare('satis', 10 + round(t * 30)), lin(t, 0, 2.9, 1.0, 1.04)); fr = flas(fr, t, 2.0, 0.55, 0.25)
+        t = T - B[2]; fr = TEL(kare('satis', 10 + round(t * 30)), lin(t, 0, 2.9, 1.0, 1.04)); fr = flas(fr, t, 1.8, 0.55, 0.25)
         og = []
-        for (m, a, b, r, by) in [('BİR!', 0.3, 1.1, BEYAZ, 150), ('İKİ!', 1.1, 1.95, BEYAZ, 150), ('SATILDI!', 1.95, 2.9, ALTIN, 170)]:
+        for (m, a, b, r, by) in [('BİR!', 0.2, 1.0, BEYAZ, 150), ('İKİ!', 1.0, 1.77, BEYAZ, 150), ('SATILDI!', 1.77, 2.9, ALTIN, 170)]:
             bb, oo = pop(t, a, b, by); og.append((m, 540, 165, bb * 0.85, r, 11, oo))
         return yazi(fr, og)
     if T < B[4]:
-        t = T - B[3]
-        if t < 1.1: fr = TAM(kare('pazarlik', 40 + round(t * 30)), lin(t, 0, 1.1, 1.1, 1.18), 330)
-        elif t < 2.2: fr = TAM(kare('inceleme', 85 + round((t - 1.1) * 30)), lin(t, 1.1, 2.2, 1.12, 1.2), 300)
+        t = T - B[3]; fr = TEL(kare('harita', 8 + round(t * 30)), lin(t, 0, 2.6, 1.0, 1.03)); fr = flas(fr, t, 0, 0.5, 0.2)
+        b, o = pop(t, 0.1, 2.6, 84)
+        return yazi(fr, [("İSTANBUL'UN DÖRT BİR", 540, 110, b, BEYAZ, 9, o), ('YANINDA DÜKKÂN AÇ!', 540, 215, b, ALTIN, 9, o)])
+    if T < B[5]:
+        t = T - B[4]
+        if t < 1.1: fr = TAM(kare('pazarlik', 40 + round(t * 30)), lin(t, 0, 1.1, 1.1, 1.18), 330, 5 if 'pazarlik' in KAYNAK else 4)
+        elif t < 2.2: fr = TAM(kare('inceleme', 85 + round((t - 1.1) * 30)), lin(t, 1.1, 2.2, 1.12, 1.2), 300, 5 if 'inceleme' in KAYNAK else 4)
         else: fr = TEL(kare('satis', 95 + round((t - 2.2) * 30)), lin(t, 2.2, 3.3, 1.0, 1.04))
         fr = flas(fr, t, 1.1, 0.4, 0.15); fr = flas(fr, t, 2.2, 0.4, 0.15)
         og = []
         for (m, a, b, r) in [('PAZARLIK ET', 0.0, 1.1, BEYAZ), ('SAHTESİNİ AYIR', 1.1, 2.2, (190, 140, 255)), ('PAHALIYA SAT!', 2.2, 3.3, ALTIN)]:
             bb, oo = pop(t, a, b, 104); og.append((m, 540, 165, bb, r, 10, oo))
         return yazi(fr, og)
-    t = T - B[4]
+    t = T - B[5]
     fr = TAMB(kare('menu', min(105, 1 + round(t * 30))), lin(t, 0, 4.1, 1.0, 1.06), 384); fr = flas(fr, t, 0, 0.6, 0.3)
     fr[1300:] = (fr[1300:] * 0.35).astype(np.uint8)
     p = 1 + 0.04 * np.sin(t * 7) if t > 1.2 else 1; op = min(1, max(0, (t - 0.9) / 0.25))
@@ -97,9 +103,9 @@ ins, fc, lab = [], [], []
 def ekle(src, o, v, f=''):
     i = 1 + sum(1 for x in ins if x == '-i'); ins.extend(src)
     fc.append(f'[{i}:a]{f}{"," if f else ""}adelay={int(o*1000)}|{int(o*1000)},volume={v}[s{i}]'); lab.append(f'[s{i}]')
-for k, o in [('bp1', 0.1), ('bp2', 1.8), ('bp3', 4.95), ('bp4', 7.7), ('bp5', 11.1)]: ekle(['-i', f'{SES}/anlatici-{k}.mp3'], o, 1.9)
+for k, o in [('bp1', 0.1), ('bp2', 1.7), ('bp3', 4.3), ('bp6', 7.15), ('bp4', 9.7), ('bp5', 13.1)]: ekle(['-i', f'{SES}/anlatici-{k}.mp3'], o, 1.9)
 ekle(['-i', MUZ], 0, 0.4, f'afade=t=out:st={TOPLAM - 1}:d=1')
-for (f, o, v) in [('whoosh', 1.55, 0.5), ('click', 1.3, 0.5), ('tap', 5.03, 0.6), ('tap', 5.85, 0.6), ('slam', 6.68, 0.7), ('cash', 6.72, 0.8), ('applause', 6.75, 0.35), ('whoosh', 7.55, 0.5), ('whoosh', 8.7, 0.4), ('chime', 9.85, 0.6), ('cash', 9.95, 0.5), ('whoosh', 10.85, 0.6), ('win', 11.0, 0.4)]:
+for (f, o, v) in [('whoosh', 1.55, 0.5), ('click', 1.3, 0.5), ('tap', 4.3, 0.6), ('tap', 5.1, 0.6), ('slam', 5.87, 0.7), ('cash', 5.9, 0.8), ('applause', 5.95, 0.35), ('whoosh', 6.95, 0.5), ('click', 8.3, 0.5), ('click', 9.3, 0.5), ('whoosh', 9.55, 0.5), ('whoosh', 10.7, 0.4), ('chime', 11.85, 0.6), ('cash', 11.95, 0.5), ('whoosh', 12.85, 0.6), ('win', 13.0, 0.4)]:
     ekle(['-i', f'{SFX}/{f}.wav'], o, v)
 fcs = ';'.join(fc) + ';' + ''.join(lab) + f'amix=inputs={len(lab)}:normalize=0,alimiter=limit=0.95,atrim=0:{TOPLAM}[a]'
 subprocess.run([FF, '-y', '-v', 'error', '-i', tmpv, *ins, '-filter_complex', fcs, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], check=True)

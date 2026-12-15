@@ -18,7 +18,12 @@ const SAAT = () => {
   const d0 = oD() - oP();
   window.__dondur = () => { vb = v(); durdu = true; };
   window.__coz = () => { rb = oP(); durdu = false; };
-  window.__ilerle = (ms) => new Promise((res) => { vb += ms; kos(); oRAF(() => oRAF(() => res())); });
+  // CSS animasyonları da (yorum kayması, kalpler, damga) oyun saatiyle birlikte kare kare ilerletilir
+  window.__ilerle = (ms) => new Promise((res) => {
+    vb += ms; kos();
+    for (const an of document.getAnimations()) { try { if (!an.__k) { an.__k = 1; const tg = an.effect && an.effect.target; const r = tg && tg.getBoundingClientRect ? tg.getBoundingClientRect() : null; if (r && r.width > 300 && r.height > 500) an.finish(); else an.pause(); } else if (an.playState !== 'finished') { an.currentTime = (an.currentTime || 0) + ms; } } catch (e) {} }
+    oRAF(() => oRAF(() => { for (const an of document.getAnimations()) { try { if (!an.__k) { an.__k = 1; const tg = an.effect && an.effect.target; const r = tg && tg.getBoundingClientRect ? tg.getBoundingClientRect() : null; if (r && r.width > 300 && r.height > 500) an.finish(); else an.pause(); } } catch (e) {} } res(); }));
+  });
   performance.now = v; Date.now = () => Math.round(d0 + v());
   const q = []; let no = 1;
   const kos = () => { const t = v(); for (const x of q.filter((x) => x.due <= t)) { if (x.tekrar) x.due += Math.max(1, x.ms); else q.splice(q.indexOf(x), 1); try { x.fn(...x.a); } catch (e) { console.error(e); } } };
@@ -35,15 +40,19 @@ const ac = async () => {
   page = await browser.newPage();
   await page.setViewport({ width: 432, height: 768, deviceScaleFactor: +(process.env.DPR || 5), isMobile: true, hasTouch: true });
   await page.evaluateOnNewDocument(SAAT);
+  // aynı tohum → iki çekimde aynı açılış fiyatı ve teklif sırası (mezat ve satış sahneleri birbirini tutsun)
+  if (process.env.TOHUM) await page.evaluateOnNewDocument((sd) => { let a = sd >>> 0; Math.random = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }, +process.env.TOHUM);
   await page.evaluateOnNewDocument(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', 1); localStorage.clear(); } localStorage.setItem('bitpazari.lang', 'tr'); });
   page.on('pageerror', (e) => console.log('sayfa hatası:', e.message.slice(0, 140)));
   await page.goto(URL, { waitUntil: 'load', timeout: 90000 }); await sleep(2500);
   cdp = await page.createCDPSession(); await cdp.send('Animation.enable');
+  // telefon kaplaması her yeniden çizimde 0,2 sn'lik solmayla yeniden doğuyor; çekimde bu tek karelik titremeyi kapat
+  await page.addStyleTag({ content: '#phone{animation:none!important}' });
 };
 const tik = (act, onEk = false) => page.evaluate((act, onEk) => { const e = [...document.querySelectorAll('[data-act]')].find((e) => e.getBoundingClientRect().width > 0 && (onEk ? e.dataset.act.startsWith(act) : e.dataset.act === act)); if (!e) return false; e.click(); return true; }, act, onEk);
 const kayit = async (ad, sure, plan = []) => {
   const dir = `${OUT}/${ad}`; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-  await page.evaluate(() => window.__dondur()); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0.06 });
+  await page.evaluate(() => window.__dondur());
   let pi = 0; const n = Math.round(sure * 30);
   for (let i = 0; i < n; i++) {
     const t = i / 30;
@@ -51,7 +60,7 @@ const kayit = async (ad, sure, plan = []) => {
     await page.evaluate(() => window.__ilerle(1000 / 30));
     await page.screenshot({ path: `${dir}/${String(i + 1).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 92 });
   }
-  await page.evaluate(() => window.__coz()); await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 });
+  await page.evaluate(() => { window.__coz(); for (const an of document.getAnimations()) { try { an.__k = 0; an.play(); } catch (e) {} } });
   console.log('✓', ad, n);
 };
 const yeniOyun = async () => { await ac(); await tik('menuNew'); await sleep(500); await tik('nm:', true); await sleep(200); await tik('nameGo'); await sleep(1500); await tik('intro'); await sleep(800); if (await tik('y4:zor:', true)) await sleep(800); };
@@ -87,13 +96,18 @@ if (hedef.includes('satis')) {
   await kayit('satis', 4.6, [[0.2, () => page.evaluate(() => { const z = window.__BP.MZ; z.bd.forEach((b) => { b.max = 0; b.out = true; }); })], [0.5, () => tik('mzCall')], [1.3, () => tik('mzCall')], [2.1, () => tik('mzCall')]]);
   await page.screenshot({ path: `${OUT}/satis-son.jpg`, type: 'jpeg', quality: 92 });
 }
+if (hedef.includes('harita')) {
+  await yeniOyun(); await durumKur('dayEnd');
+  await tik('phone'); await sleep(900);
+  await kayit('harita', 3.4, [[0.2, () => tik('phApp:harita')], [1.3, () => tik('mapSel:kapali')], [2.3, () => tik('mapSel:galata')]]);
+}
 if (hedef.includes('pazarlik')) {
   await yeniOyun(); await durumKur('shop', KURNAZ);
-  await kayit('pazarlik', 6, [[1.3, () => tik('trz:', true)], [2.6, () => tik('offer')]]);
+  await kayit('pazarlik', 3.2, [[1.3, () => tik('trz:', true)], [2.6, () => tik('offer')]]);
 }
 if (hedef.includes('inceleme')) {
   await yeniOyun(); await durumKur('shop', KURNAZ);
-  await kayit('inceleme', 6.5, [[0.2, () => tik('inspect')], [1.6, () => tik('vright')], [2.8, () => tik('xt:uv')], [4.3, () => tik('vback')], [5.4, () => tik('xt:mag')]]);
+  await kayit('inceleme', 4.3, [[0.2, () => tik('inspect')], [1.6, () => tik('vright')], [2.8, () => tik('xt:uv')], [4.3, () => tik('vback')], [5.4, () => tik('xt:mag')]]);
 }
 if (hedef.includes('menu')) {
   await ac();
