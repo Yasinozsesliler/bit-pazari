@@ -13,8 +13,8 @@ jobs:
       ASC_ISSUER_ID: 92538e79-b529-4f31-b67e-b78ad2429c3d
       VER: ${{ inputs.version }}
       BUILD: ${{ inputs.build }}
-      NOTES_TR: "Yeni: Arşiv Masası!\n• Değerli parçalarının geçmişini araştır: belgeli geçmiş, ünlü bir sahip ya da saray kaydı çıkarsa değeri %90'a kadar artar\n• Akşamları “Bu akşamın fırsatları”: o gece en çok kazandıracak işler tek bakışta\n• Yeni başlayanlar için ilk satışta yol gösterme\n• Yeni Mezat Gecesi, Pazargram, cep telefonu, haftalık faturalar ve Korsan Sandığı\n• Performans iyileştirmeleri"
-      NOTES_EN: "New: the Archive Desk!\n• Research the history of your valuable pieces: a documented history, a famous owner or a palace record raises their value by up to 90%\n• Tonight’s opportunities: the most profitable evening tasks at a glance\n• Guidance for your first sale\n• New Auction Night, Pazargram, a phone in your pocket, weekly bills and the Pirate Chest\n• Performance improvements"
+      NOTES_TR: "Yeni: Korsan Sandığı ve Figür Paketi mağazada!\n• Kasada para yetmediğinde hızlı destek seçenekleri\n• Arşiv Masası'nda sonucu hemen öğrenme imkânı\n• Daha anlaşılır mağaza sayfası ve Premium karşılaştırması\n• İngilizce mağaza sayfası çevirisi\n• Küçük düzeltmeler ve iyileştirmeler"
+      NOTES_EN: "New: the Pirate Chest and Figure Pack are in the store!\n• Quick help when you are short of cash\n• Get Archive Desk results right away\n• A clearer store page and Premium comparison\n• Fully translated store page\n• Small fixes and improvements"
       SHOTS_DIR: store/appstore-1.18
       REPLACE_OLD: "1"
     steps:
