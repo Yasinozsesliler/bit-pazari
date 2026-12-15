@@ -10561,7 +10561,7 @@ function dpScene(l,mode){const lit=mode==='open';
    ${l.items.map((it,i)=>{const d=it.dp,tg=l.tags.includes(i);const inner=it.chest?`<span class="dpsafe">🔒</span>`:d.cov==='box'&&!lit?`<span class="dpbox"><i></i></span>`:d.cov==='sheet'&&!lit?`<span class="dpsheet">${icon(it)}<i></i></span>`:icon(it);
      return `<button class="dpi${tg?' tg':''}" data-act="dpTag:${i}" style="left:${d.x}%;top:${d.y}%;--s:${d.s};z-index:${Math.round(d.y)}">${inner}</button>`}).join('')}
    ${lit?'':'<i class="dpdark"></i>'}<i class="dpdoor"></i>
-   <div class="dptags">${l.tags.map(i=>{const it=l.items[i],d=it.dp;return `<em style="left:${d.x}%;top:${d.y-8*d.s}%">${dpGuess(it)}</em>`}).join('')}</div></div>`}
+   <div class="dptags">${l.tags.map(i=>{const it=l.items[i],d=it.dp;return `<em style="left:${Math.min(83,Math.max(17,d.x))}%;top:${d.y-8*d.s}%">${dpGuess(it)}</em>`}).join('')}</div></div>`}
 function dpBand(it){const v=it.fake?it.appear:val(it);return [r10(v*.55),r10(v*1.4)]}
 function dpGuess(it){if(it.chest)return 'Kilitli kasa';if(it.dp.cov==='box')return it.dp.h||(it.dp.h=pick(['Ağır bir koli','Şıngırdıyor','Hafif bir koli','İçinde kâğıt hışırtısı']));
   if(it.dp.cov==='sheet')return 'Örtülü bir şey';const b=dpBand(it);return `${esc(it.n)} · ~${fmt(b[0])}`}
