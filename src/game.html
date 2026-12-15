@@ -1623,6 +1623,7 @@ input.kpIn{caret-color:transparent}
 .st-ks.pop{box-shadow:inset 0 0 0 1.5px rgba(255,205,110,.85),0 4px 0 #04070b;transform:translateY(-3px)}
 .st-ks i{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;font-weight:900;white-space:nowrap;padding:2px 8px;border-radius:99px;background:#dda447;color:#05183a}
 .st-ks:active{transform:translateY(2px)}
+.st-card .st-ks small{color:#e8cf95!important;-webkit-text-fill-color:#e8cf95!important}.st-card .st-ks b{color:#ffd77a!important;-webkit-text-fill-color:#ffd77a!important}
 .moncard.bs{background:linear-gradient(135deg,#1c4a60,#0c1628);box-shadow:inset 0 0 0 1px rgba(120,200,240,.6),0 6px 18px rgba(0,0,0,.35)}
 
 /* 1.9.0 · yapay zeka izlerini temizleme: aralıklı büyük harf, yaldız yazı (otomatik) */
@@ -3029,7 +3030,7 @@ function doBuy(price){
   const c=S.cust,it=c.item;
   if(!it.chest&&S.inv.length-(c.trade?1:0)>=invCap()){toast(fullMsg());sfx.bad();return}
   const tv=c.trade?tradeValOf(c):0,cash=Math.max(0,price-tv);
-  if(S.money<cash){const short=cash-Math.max(0,S.money);if(!c.shortAd&&adOk()&&short<=Math.max(300,r10(cash*.35))){SHORT={c,price,short};modal({icon:'💸',title:'Kasada '+fmt(short)+' eksik',body:'Kısa bir reklam izlersen eksik para tamamlanır ve malı hemen alırsın.',btns:[{t:'Vazgeç',cls:'ghost',a:'closeModal'},{t:'<svg class="adic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="3" fill="currentColor" opacity=".22"/><rect x="2.5" y="5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>Eksiği tamamla',cls:'brass',a:'shortAd'}]});return}toast('Kasada yeterli para yok!');sfx.bad();return}
+  if(S.money<cash){const short=cash-Math.max(0,S.money);if(!c.shortAd&&adOk()&&short<=Math.max(500,r10(cash*.5))){SHORT={c,price,short};modal({icon:'💸',title:'Kasada '+fmt(short)+' eksik',body:'Kısa bir reklam izlersen eksik para tamamlanır ve malı hemen alırsın.',btns:[{t:'Vazgeç',cls:'ghost',a:'closeModal'},{t:'<svg class="adic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="3" fill="currentColor" opacity=".22"/><rect x="2.5" y="5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>Eksiği tamamla',cls:'brass',a:'shortAd'}]});return}if(shortOffer(c,price,short))return;toast('Kasada yeterli para yok!');sfx.bad();return}
   if(tv){const ti=itemById(c.trade);S.inv=S.inv.filter(x=>x.id!==c.trade);stat('trade');if(ti&&ti.fake&&!(c.type==='bilir'||c.type==='kurnaz')&&R()<.35)S.pending.push({n:ti.n,i:ti.i,fine:r10(tv*1.2),rep:10});setTimeout(()=>toast('🔄 Takas yapıldı: '+(ti?ti.n:'')+' verildi'),300)}
   S.money-=cash;it.paid=price;it.isNew=true;S.stats.buys++;logT('buy',it,-price);FT('first_buy');gainXP(10);if(S.stats.buys===1&&!(S.ft&&S.ft.first_sell))setTimeout(()=>{try{showTip('firstsell')}catch(e){}},1100);else ctxTips(it);
   sfx.cash();flt('−'+fmt(cash),'var(--pom)');
@@ -5904,7 +5905,7 @@ document.addEventListener('click',e=>{
   if(a==='musicT'){S.music=S.music===false;if(S.music===false)musicStop();save();render();return}
   if(a==='mapOpen'){mapOpen();return}
   if(a==='goCol'){closeModal();S.phase!=='dayEnd'||(eve='hub');S.tab='skills';ustTab='col';sfx.tap();render();const m=$('#main');if(m)m.scrollTop=0;return}
-  if(a.startsWith('pvStart:')){pvStart(a.slice(8));return}if(a.startsWith('pvAns:')){pvAnswer(a.slice(6));return}if(a==='pvWiki'){const it=PVQ&&itemById(PVQ.id);if(it){closeModal();wikiOpen(it.k);setTimeout(()=>{if(PVQ)pvStart(PVQ.id)},0)}return}
+  if(a.startsWith('pvStart:')){pvStart(a.slice(8));return}if(a==='pvAd'){pvAdGo();return}if(a.startsWith('shortBuy:')){closeModal();iapBuy(a.slice(9));return}if(a.startsWith('pvAns:')){pvAnswer(a.slice(6));return}if(a==='pvWiki'){const it=PVQ&&itemById(PVQ.id);if(it){closeModal();wikiOpen(it.k);setTimeout(()=>{if(PVQ)pvStart(PVQ.id)},0)}return}
   if(a==='eksStart'){eksStart();return}
   if(a==='eksAd'){const e=S.eks=S.eks||{};if(e.ad===S.day)return;adShow(()=>{adUse();e.ad=S.day;e.extra=1;eksStart()},'Bir ekspertiz masası daha');return}
   if(a.startsWith('eksT:')){eksTool(a.slice(5));return}
@@ -6062,13 +6063,13 @@ const keseAmtOf=k=>r10(keseAmt()*(KESE[k]||KESE.kese).m);
 function keseGrantK(k){const v=keseAmtOf(k),n=(KESE[k]||KESE.kese).n;S.money+=v;logT('gift',{n,i:'💰'},v);closeModal();sfx.cash&&sfx.cash();try{burst(k==='kese_l'?44:30)}catch(e){}flt('+'+fmt(v),'var(--mint)');toast(`${n} açıldı! ${fmt(v)} kasana geçti.`)}
 /* 1.9.0 · Başlangıç Paketi: 2. günden itibaren 48 saat. Mağazada tüketilebilir (consumable) ürün, çünkü içinde para var; bir kez alınabilmesini oyun sağlar. */
 const BS_H=48;
-const bsAmt=()=>r10(Math.max(4000,S.day*700));
+const bsAmt=()=>r10(Math.max(5000,S.day*850));
 function bsOwned(){return !!MON.bsG}
 function bsLive(){return !!MON.bs&&Date.now()<MON.bs+BS_H*MON_H}
 function bsOn(){return iapLive()&&!isPrem()&&!bsOwned()&&bsLive()&&(!(window.NATIVE&&NATIVE.isNative)||!!priceOf('baslangic'))}
 function bsStart(){if(MON.bs||isPrem()||bsOwned()||S.day<2||!iapLive())return false;const N=window.NATIVE;if(N&&N.isNative&&!priceOf('baslangic'))return false;
   MON.bs=Date.now();monSave();T('deal_start',{k:'baslangic'});
-  setTimeout(()=>{if(modalEl)return;modal({icon:'🧳',title:'Başlangıç Paketi',body:`Dükkânı yeni açanlara bir kerelik destek, <b>48 saat</b> geçerli:<div class="offlist"><span>💰 ${fmt(bsAmt())}</span><span>💎 Nadir bir parça</span><span>🚫 3 gün reklamsız</span></div><div class="offdeal"><b>${priceOf('baslangic')||'₺49,99'}</b></div>`,btns:[{t:'Sonra',cls:'ghost',a:'closeModal'},{t:'Paketi Gör',cls:'brass',a:'store'}]})},2500);return true}
+  setTimeout(()=>{if(modalEl)return;modal({icon:'🧳',title:'Başlangıç Paketi',body:`Dükkânı yeni açanlara bir kerelik destek, <b>48 saat</b> geçerli:<div class="offlist"><span>💰 ${fmt(bsAmt())}</span><span>💎 Nadir bir parça</span><span>🚫 3 gün reklamsız</span></div><div class="offdeal"><b>${priceOf('baslangic')||'₺59,99'}</b></div>`,btns:[{t:'Sonra',cls:'ghost',a:'closeModal'},{t:'Paketi Gör',cls:'brass',a:'store'}]})},2500);return true}
 function bsGrant(){if(MON.bsG)return;MON.bsG=1;MON.na=Date.now()+72*MON_H;monSave();const v=bsAmt();S.money+=v;logT('gift',{n:'Başlangıç Paketi',i:'🧳'},v);
   let it=null;try{const pool=catPool().filter(c=>!c.ev);it=newItem(pick(pool),{rar:2,cond:4});it.paid=0;it.isNew=true;S.inv.push(it);colAdd(it)}catch(e){}
   save();sfx.cash&&sfx.cash();try{burst(30)}catch(e){}
@@ -6121,7 +6122,7 @@ function renderStore(){
    <div class="st-list">
     ${storeStarterCard()+storeDealCard()}
     <section class="st-card prem">
-     <span class="st-flag">En iyi fırsat</span>
+     <span class="st-flag">⭐ En çok tercih edilen</span>
      <div class="st-ic">👑</div>
      <h2>Premium</h2>
      <p class="st-lead">Hepsi bir arada, tek seferlik.</p>
@@ -6832,7 +6833,7 @@ function monDaily(){if(S.day>=7)milestone('gun7');if((S.st||{}).series)milestone
 function monCard(){if(!iapLive())return'';
   if(isPrem())return `<div class="moncard own"><span>👑</span><b>Premium aktif · Teşekkürler!</b></div>`;
   const deal=dealNow();let h='';
-  if(bsOn())h+=`<button class="moncard deal bs" data-act="store"><div class="mch"><span class="mck">Başlangıç Paketi</span><b class="mct" data-ends="${MON.bs+BS_H*MON_H}">${fmtLeft(MON.bs+BS_H*MON_H-Date.now())}</b></div><div class="mcm"><b>🧳 ${fmt(bsAmt())} + nadir parça</b><span><b>${priceOf('baslangic')||'₺49,99'}</b></span></div><small>Bir kerelik · 3 gün reklamsız da dahil</small></button>`;
+  if(bsOn())h+=`<button class="moncard deal bs" data-act="store"><div class="mch"><span class="mck">Başlangıç Paketi</span><b class="mct" data-ends="${MON.bs+BS_H*MON_H}">${fmtLeft(MON.bs+BS_H*MON_H-Date.now())}</b></div><div class="mcm"><b>🧳 ${fmt(bsAmt())} + nadir parça</b><span><b>${priceOf('baslangic')||'₺59,99'}</b></span></div><small>Bir kerelik · 3 gün reklamsız da dahil</small></button>`;
   else if(deal&&dealReady())h+=`<button class="moncard deal" data-act="store"><div class="mch"><span class="mck">⏳ ${deal.n}</span><b class="mct" data-ends="${deal.ends}">${fmtLeft(deal.ends-Date.now())}</b></div><div class="mcm"><b>Premium</b><span><s>${priceOf('premium')||'₺249,99'}</s> <b>${dealPrice()}</b></span></div><small>Tarih + Çırak Paketi, reklamsız oyun, gelecek tüm paketler</small></button>`;
   else h+=`<button class="moncard" data-act="store"><div class="mch"><span class="mck">Paketler</span><span class="mcpop">En iyi değer</span></div><div class="mcm"><b>👑 Premium</b><span>${priceOf('premium')||''}</span></div><small>Tarih Paketi, Çırak Paketi, reklamsız oyun ve gelecek tüm paketler. Tek seferlik.</small></button>`;
   if(MON.hak)h+=`<button class="moncard hour" data-act="hourStart"><span>⏰</span><div><b>Esnaf Saati hazır!</b><small>1 saat reklamsız oyna, bonuslar videosuz</small></div><span class="rs ok">Başlat</span></button>`;
@@ -6850,12 +6851,12 @@ function storeStarterCard(){if(!bsOn())return'';const end=MON.bs+BS_H*MON_H;
   return `<section class="st-card bs"><span class="st-flag">Bir kerelik · 48 saat</span><div class="st-ic">🧳</div><h2>Başlangıç Paketi</h2><p class="st-lead">Dükkânı yeni açanlara küçük bir sermaye desteği.</p>
    <ul><li>💰 <b>${fmt(bsAmt())}</b> hemen kasana</li><li>💎 Rafına <b>nadir bir parça</b></li><li>🚫 <b>3 gün</b> geçiş reklamı yok</li></ul>
    <div class="st-cd"><span>Kalan süre</span><b class="mct" data-ends="${end}">${fmtLeft(end-Date.now())}</b></div>
-   <button class="st-buy gold" data-act="buy:baslangic" ${storeBusy?'disabled':''}>${storeBusy?'Bekle…':esc(priceOf('baslangic')||'₺49,99')+' · Satın Al'}</button></section>`}
+   <button class="st-buy gold" data-act="buy:baslangic" ${storeBusy?'disabled':''}>${storeBusy?'Bekle…':esc(priceOf('baslangic')||'₺59,99')+' · Satın Al'}</button></section>`}
 /* Premium'un içindeki paketlerin tek tek toplamı: fiyatlar mağazadan gelmişse üstü çizili gösterilir */
-function premAnchor(){const ks=['tarih','cirak','dekor'],ps=ks.map(k=>PROD[IAP[k]]),pp=PROD[IAP.premium];
-  if(!pp||ps.some(p=>!p||!(+p.price>0)))return'';const sum=ps.reduce((a,p)=>a+(+p.price),0);if(!(sum>+pp.price))return'';
+function premAnchor(){const ps=['tarih','cirak','dekor','figur','korsan'].map(k=>PROD[IAP[k]]).filter(p=>p&&+p.price>0),pp=PROD[IAP.premium];
+  if(!pp||ps.length<3)return'';const sum=ps.reduce((a,p)=>a+(+p.price),0);if(!(sum>+pp.price))return'';
   let t;try{t=new Intl.NumberFormat('tr-TR',{style:'currency',currency:pp.currencyCode||'TRY'}).format(sum)}catch(e){t=sum.toFixed(2)}
-  return `<div class="st-anchor"><span>3 paket ayrı ayrı</span><s>${esc(t)}</s><span>Premium'da hepsi</span><b>${esc(pp.priceString)}</b></div>`}
+  return `<div class="st-anchor"><span>${ps.length} paket ayrı ayrı</span><s>${esc(t)}</s><span>Premium'da hepsi</span><b>${esc(pp.priceString)}</b></div>`}
 function storeKese(){const o=['kese_s','kese','kese_l'];
   return `<section class="st-card"><div class="st-ic">💰</div><h2>Esnaf Kesesi</h2><p class="st-lead">Sermaye sıkıştıysa anında nakit. Miktar dükkânın büyüdükçe artar.</p>
    <div class="st-kese">${o.map(k=>{const K=KESE[k];return `<button class="st-ks${K.pop?' pop':''}" data-act="buy:${k}" ${storeBusy?'disabled':''}>${K.pop?'<i>En popüler</i>':''}<small>${K.n}</small><b>${fmt(keseAmtOf(k))}</b><span>${storeBusy?'Bekle…':esc(priceOf(k)||'Satın Al')}</span></button>`}).join('')}</div></section>`}
@@ -6863,6 +6864,8 @@ function storeTable(){return `<div class="st-tbl"><div class="st-tr st-thd"><spa
   <div class="st-tr"><span>Geçiş reklamı</span><span>Var</span><b>Yok</b></div>
   <div class="st-tr"><span>Ödüllü bonuslar</span><span>Video ile</span><b>Anında</b></div>
   <div class="st-tr"><span>Tarih Paketi (42 eşya)</span><span>—</span><b>✓</b></div>
+  <div class="st-tr"><span>Korsan Sandığı (24 eşya)</span><span>—</span><b>✓</b></div>
+  <div class="st-tr"><span>Figür Paketi (15 figür)</span><span>—</span><b>✓</b></div>
   <div class="st-tr"><span>Çırak Paketi</span><span>—</span><b>✓</b></div>
   <div class="st-tr"><span>Dekor Paketi</span><span>—</span><b>✓</b></div>
   <div class="st-tr"><span>Gelecek paketler</span><span>—</span><b>✓</b></div></div>`}
@@ -10444,7 +10447,7 @@ function pvResolve(){const P=pvS(),a=P.act;if(!a||S.day<a.until)return[];P.act=n
 {const _lmPv=liveMorning;liveMorning=function(){const o=_lmPv();try{return o.concat(pvResolve())}catch(e){return o}}}
 function renderProv(){const P=pvS(),c=pvCands(),done=S.inv.filter(x=>x.prov);const a=P.act&&itemById(P.act.id);
   return `<div class="eve"><div class="labHead"><div class="bench pvbench">${ART.arsiv}</div><div style="min-width:0"><h2 class="h">${'Arşiv Masası'}</h2><p class="sub" style="margin:0">${'Değerli parçaların geçmişini araştır. Belgeli bir geçmiş, ünlü bir sahip ya da saray kaydı çıkarsa değeri %20 ile %90 arasında artar.'}</p></div></div>
-   ${a?`<div class="ecard pvact"><h3 class="eh">${'Araştırılıyor'}</h3>${erow(a,`<div class="pvdays"><b>${Math.max(0,P.act.until-S.day)}</b><small>${'gün kaldı'}</small></div>`)}<p class="sub" style="margin:0">${'Sonuç sabah, dükkânı açarken gelecek.'}</p></div>`:''}
+   ${a?`<div class="ecard pvact"><h3 class="eh">${'Araştırılıyor'}</h3>${erow(a,`<div class="pvdays"><b>${Math.max(0,P.act.until-S.day)}</b><small>${'gün kaldı'}</small></div>`)}<p class="sub" style="margin:0">${'Sonuç sabah, dükkânı açarken gelecek.'}</p>${P.adD!==S.day&&adOk()?`<button class="b brass adwide" data-act="pvAd">${AD_IC}${'Kayıtları hemen getir'}<small>${'Kısa reklam · günde 1'}</small></button>`:''}</div>`:''}
    <div class="ecard"><h3 class="eh">${'Araştırılabilir parçalar'}</h3>${c.length?c.slice(0,8).map(x=>erow(x,`<button class="b brass sm" data-act="pvStart:${x.id}" ${P.act?'disabled':''}>${'Araştır'}<small>${fmt(pvFee(x))}</small></button>`)).join(''):`<p class="sub" style="margin:0">${'Rafında 400 ₺ üstü, geçmişi araştırılmamış bir parça yok.'}</p>`}</div>
    ${done.length?`<div class="ecard"><h3 class="eh">${'Belgeli parçaların'}</h3>${done.map(x=>`<div class="pvdone">${erow(x,provTag(x)||'<span class="chip">—</span>')}<p>${x.prov.s}</p></div>`).join('')}</div>`:''}
    <p class="sub" style="margin:0">${'Aynı anda tek parça araştırılabilir. Sahte parçaların kaydı olmaz: arşiv onları da ele verir.'}</p>
@@ -10468,6 +10471,24 @@ Object.assign(TIPS,{repairhint:['🛠️','Yıpranmış parça aldın','Bu parç
   labhint:['🔬','Değerli bir parça!','Bu parça epey değerli. Akşam <b>ONAY Lab</b>’a gönderip sertifika alırsan koleksiyoncular çok daha fazlasını öder.'],
   arsivhint:['📜','Arşiv Masası açıldı','Artık değerli parçaların geçmişini araştırabilirsin. Akşam işlerinden <b>Arşiv Masası</b>’na gir: belgeli bir geçmiş ya da ünlü bir sahip çıkarsa değeri %20 ile %90 arasında artar.']});
 function ctxTips(it){try{if(!it||S.day<3)return;if(it.cond<=2&&unlocked('repair'))setTimeout(()=>showTip('repairhint'),1300);else if(val(it)>=1200&&unlocked('lab'))setTimeout(()=>showTip('labhint'),1300)}catch(e){}}
+/* ---- 1.20 · doğru anda teklif, mağaza netliği, yeni ödüllü reklamlar ---- */
+let PEND_BUY=null;
+const AD_IC='<svg class="adic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="3" fill="currentColor" opacity=".22"/><rect x="2.5" y="5" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>';
+function keseFor(short){return ['kese_s','kese','kese_l'].find(k=>keseAmtOf(k)>=short)||'kese_l'}
+function shortOffer(c,price,short){if(!iapLive()||S.shortOf===S.day)return false;const nat=!!(window.NATIVE&&NATIVE.isNative);
+  const bs=bsOn()&&bsAmt()>=short,k=bs?'baslangic':keseFor(short);if(nat&&!priceOf(k))return false;
+  S.shortOf=S.day;PEND_BUY={c,price};T('short_offer',{k,short});
+  const body=bs?tpl('Bu parçayı kaçırma. {p} ile kasana hemen {m} girer; nadir bir parça ve 3 gün reklamsız oyun da dahil. Paket açılınca alım kendiliğinden tamamlanır.',{p:'<b>'+'Başlangıç Paketi'+'</b>',m:'<b>'+fmt(bsAmt())+'</b>'})
+    :tpl('Bu parçayı kaçırma. {p} ile kasana hemen {m} girer, alım kendiliğinden tamamlanır.',{p:'<b>'+KESE[k].n+'</b>',m:'<b>'+fmt(keseAmtOf(k))+'</b>'});
+  modal({icon:bs?'🧳':'💰',title:tpl('Kasada {m} eksik',{m:fmt(short)}),body,btns:[{t:'Vazgeç',cls:'ghost',a:'closeModal'},{t:(bs?'Başlangıç Paketi':KESE[k].n)+(priceOf(k)?' · '+priceOf(k):''),cls:'brass',a:'shortBuy:'+k}]});return true}
+function pendBuy(){const o=PEND_BUY;PEND_BUY=null;if(!o||S.cust!==o.c||o.c.done)return;setTimeout(()=>{try{if(S.cust===o.c&&!o.c.done){closeModal();doBuy(o.price);render()}}catch(e){}},1400)}
+{const _kg=keseGrantK;keseGrantK=function(k){_kg(k);pendBuy()}}
+{const _bg=bsGrant;bsGrant=function(){_bg();pendBuy()}}
+function pvAdGo(){const P=pvS();if(!P.act||P.adD===S.day)return;adShow(()=>{adUse();const P=pvS();if(!P.act)return;P.adD=S.day;P.act.until=S.day;const m=pvResolve();save();render();
+  modal({icon:'📜',title:'Arşiv sonucu',body:m.join('<br>'),btns:[{t:'Harika',cls:'brass',a:'closeModal'}]})},'Arşiv kayıtlarını hemen getir')}
+OFFER_TX.prov=()=>['Arşivden büyük haber!','Değerli parçaların peşindesin. Premium ile Tarih Paketi\'nin 42 tarihi eşyası, Korsan Sandığı ve Figür Paketi de çarşına gelir. Tek seferlik alım.'];
+{const _pr=pvResolve;pvResolve=function(){const a=pvS().act,id=a&&a.id;const r=_pr();try{const it=id&&itemById(id);if(it&&it.prov&&(it.prov.t==='palace'||it.prov.t==='famous'))milestone('prov')}catch(e){}return r}}
+
 render();
 })();
 </script>
