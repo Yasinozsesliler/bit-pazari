@@ -13,8 +13,8 @@ jobs:
       ASC_ISSUER_ID: 92538e79-b529-4f31-b67e-b78ad2429c3d
       VER: ${{ inputs.version }}
       BUILD: ${{ inputs.build }}
-      NOTES_TR: "Yeni: Korsan Sandığı ve Figür Paketi mağazada!\n• Kasada para yetmediğinde hızlı destek seçenekleri\n• Arşiv Masası'nda sonucu hemen öğrenme imkânı\n• Daha anlaşılır mağaza sayfası ve Premium karşılaştırması\n• İngilizce mağaza sayfası çevirisi\n• Küçük düzeltmeler ve iyileştirmeler"
-      NOTES_EN: "New: the Pirate Chest and Figure Pack are in the store!\n• Quick help when you are short of cash\n• Get Archive Desk results right away\n• A clearer store page and Premium comparison\n• Fully translated store page\n• Small fixes and improvements"
+      NOTES_TR: "Yeni: Depo & Ev Mezatı!\n• Karanlık depoları fenerle tara, kolileri ve örtülü eşyaları not al\n• Cemil, Feride, blöfçü Kenan ve diğer rakiplerle canlı mezat\n• Kazandığın depoyu kutu kutu aç: rafa koy ya da hurdacıya sat\n• Korsan Sandığı ve Figür Paketi mağazada\n• Daha anlaşılır mağaza sayfası ve iyileştirmeler"
+      NOTES_EN: "New: Storage & House Auctions!\n• Sweep dark storage units with a flashlight and take notes on boxes and covered items\n• Live auctions against Cemil, Feride, Kenan the Bluffer and more\n• Open your winning unit box by box: shelve it or sell it for scrap\n• Pirate Chest and Figure Pack now in the store\n• A clearer store page and improvements"
       SHOTS_DIR: store/appstore-1.18
       REPLACE_OLD: "1"
     steps:
