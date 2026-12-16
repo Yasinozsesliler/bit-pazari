@@ -5541,7 +5541,7 @@ function renderMenu(){if(screen!=='name')return renderMenu2();
     <input id="shopIn" maxlength="22" placeholder="Örn. Eski Zaman Antika" autocomplete="off" aria-label="Dükkân adı">
     <div class="nchips">${NAME_SUG.map(n=>`<button class="qc" data-act="nm:${n}"><b>${n}</b></button>`).join('')}</div>
     ${hasSave()?'<p class="mwarn">Yeni oyun, mevcut kaydının yerine geçer.</p>':''}
-    <button class="b brass" data-act="nameGo">Kepenkleri Aç</button><button class="b ghost" data-act="menuBack">Geri</button></div></div>`;
+    <button class="b brass" data-act="nameGo">Kepenkleri Aç</button><p class="msub" style="margin:6px 0 0;font-size:12px">${'İsim yazmazsan “Eski Zaman Antika” olur.'}</p><button class="b ghost" data-act="menuBack">Geri</button></div></div>`;
   return `<div class="menu">${bg}<div class="mhero"><div class="mcrest">${crestSvg()}</div><h1 class="mtitle">BİT<br>PAZARI</h1>
     <p class="mtag">Al, sat, pazarlık et. Sahteye kanma.</p></div>
     <div class="mbtns">${hasSave()?`<button class="b brass" data-act="menuContinue">Devam Et<small>${esc(S.shop||'Bit Pazarı')} · Gün ${S.day} · ${fmt(S.money)}</small></button>`:''}
@@ -5549,9 +5549,9 @@ function renderMenu(){if(screen!=='name')return renderMenu2();
     <button class="b ghost" data-act="howto">Nasıl Oynanır</button>
     <button class="b ghost" data-act="mute">${S.mute?'Ses: Kapalı':'Ses: Açık'}</button></div>
     <p class="mfoot">Bir OZS Studio oyunu</p></div>`}
-function startNamed(){T('new_game',{});const inp=$('#shopIn');let n=(inp&&inp.value||'').trim().slice(0,22);if(!n){toast('Önce dükkânına bir isim ver');sfx.bad();if(inp)inp.focus();return}
+function startNamed(){const inp=$('#shopIn');let n=(inp&&inp.value||'').trim().slice(0,22);T('new_game',{named:n?1:0});if(!n)n=NAME_SUG[0];
   const mute=S.mute;S=fresh();S.mute=mute;S.shop=n;S.intro=false;ensureEcon();ensureLive();S.lastLogin=today();S.streak=1;save();musicStart();lastCustId=null;shownMoney=null;screen='game';sfx.ok();render();
-  modal({icon:'🏺',title:esc(n),body:'Deden emekliye ayrıldı, dükkânı sana bıraktı. Raflar boş, kasada da üç beş kuruş var. Ucuza al, iyi fiyata sat. Yalnız gözünü dört aç: bu çarşıda sahte mal çok, zabıta da sık uğrar.',btns:[{t:'İlk Müşteri',cls:'brass',a:'intro'}]})}
+  modal({icon:'🏺',title:esc(n),body:'Deden dükkânını sana bıraktı. Ucuza al, pahalıya sat, sahteye dikkat et!',btns:[{t:'İlk Müşteri',cls:'brass',a:'intro'}]})}
 
 /* ---------- render ---------- */
 const RANKS=[[20,'Şüpheli Esnaf'],[40,'Çırak'],[60,'Kalfa'],[80,'Usta'],[101,'Çarşı Ağası']];
@@ -7910,11 +7910,16 @@ function artModel(A){const T=THREE,g=new T.Group(),dep=Math.min(.22,.11+.11*Math
   g.add(artFace(T,A._f,A._hf,dep,false,false));
   g.add(A._b&&A._hb?artFace(T,A._b,A._hb,dep*.8,true,true):artFace(T,A._f,A._hf,dep*.8,true,false));return g}
 let ARTN=0,ARTD=0;
-function artPreload(){for(const k in ITEMART){const A=ITEMART[k];['f','b'].forEach(sd=>{if(!A[sd])return;ARTN++;const im=new Image();
-  im.onload=()=>{A['_'+sd]=im;try{A['_h'+sd]=artHeight(im)}catch(e){}if(++ARTD===ARTN)artReady()};im.onerror=()=>{if(++ARTD===ARTN)artReady()};im.src=A[sd]})}}
-function artReady(){try{if(S3){S3.osig=null;S3.isig=null;S3.vsig=null}}catch(e){}try{if(typeof screen!=='undefined'&&screen==='game')render()}catch(e){}}
-setTimeout(artPreload,0);
-const _bm0=buildModel;buildModel=function(it){const A=it&&ITEMART[it.k];if(A&&A._f&&A._hf&&window.THREE){try{return artModel(A)}catch(e){}}return _bm0.apply(this,arguments)};
+const ARTQ=[],ARTL={};let ARTRUN=0,ARTRT=0;
+function artLoad(k,hi){const A=ITEMART[k];if(!A||ARTL[k])return;ARTL[k]=1;['f','b'].forEach(sd=>{if(!A[sd])return;ARTN++;const im=new Image();im.decoding='async';
+  const done=()=>{ARTRUN--;ARTD++;if(hi){clearTimeout(ARTRT);ARTRT=setTimeout(artReady,120)}else if(ARTD===ARTN)artReady();artPump()};
+  im.onload=()=>{A['_'+sd]=im;try{A['_h'+sd]=artHeight(im)}catch(e){}done()};im.onerror=done;ARTRUN++;im.src=A[sd]})}
+function artPump(){if(ARTRUN>=3)return;const k=ARTQ.shift();if(!k)return;const go=()=>{artLoad(k,false);artPump()};(window.requestIdleCallback?requestIdleCallback(go,{timeout:400}):setTimeout(go,30))}
+function artPreload(){for(const k in ITEMART)if(!ARTL[k])ARTQ.push(k);artPump()}
+function artReady(){try{if(S3){S3.osig=null;S3.isig=null;S3.vsig=null;S3.dsig=null;S3.wsig=null;S3.rsig=null;S3.psig=null}}catch(e){}try{if(V3&&V3.it&&!V3.art){const A=ITEMART[V3.it.k];if(A&&A._f&&A._hf){v3set(V3.it);V3.r&&V3.r.render(V3.sc,V3.cam)}}}catch(e){}try{if(typeof screen!=='undefined'&&screen==='game')render()}catch(e){}}
+try{(typeof MH_SHOW!=='undefined'?MH_SHOW:[]).forEach(o=>artLoad(o.k,true));(S.inv||[]).concat(S.cust&&S.cust.item?[S.cust.item]:[]).forEach(x=>x&&artLoad(x.k,true))}catch(e){}
+setTimeout(artPreload,hasSave()?1500:9000);
+const _bm0=buildModel;buildModel=function(it){const A=it&&ITEMART[it.k];if(A&&A._f&&A._hf&&window.THREE){try{return artModel(A)}catch(e){}}if(A&&!ARTL[it.k])artLoad(it.k,true);return _bm0.apply(this,arguments)};
 function s3Vitrin(){const T=THREE,lv=(S.up&&S.up.vitrin)||0,best=lv?S.inv.filter(x=>!x.lab&&!x.chest&&!(x.k==='kart'&&x.pl)).sort((a,b)=>val(b)-val(a)).slice(0,lv+1):[],sig=lv+'|'+best.map(x=>x.id).join(',');
   if(S3.vsig===sig)return;S3.vsig=sig;if(!S3.vit){S3.vit=new T.Group();S3.fs.add(S3.vit)}const g=S3.vit;s3Clear(g);if(!lv)return;const cc=curCond;curCond=5;
   const Wd=1.15,Hd=.55,Dd=.55;g.add(mesh(box(Wd+.06,.07,Dd+.06),wood('#4a2a17'),[0,.035,0]));
@@ -10646,6 +10651,9 @@ function dpDone(){const a=HA,l=a&&a.l;if(!l||l.cleared)return;l.cleared=1;let hT
   HA=null;eve='house';save();render();
   modal({icon:v>=a.bid?'📦':'🫤',title:v>=a.bid*1.5?'Büyük vurgun!':v>=a.bid?'Kârlı bir depo':'Bu sefer tutmadı',
     body:tpl('{k} parça rafına kondu, hurdacıdan {h} geldi. İçeriğin tahmini değeri: <b>{v}</b> (ödenen {p}).',{k:kept,h:fmt(hT),v:fmt(v),p:fmt(a.bid)})+'<br><small>'+'Rafa koyduklarını incelemeyi unutma, aralarında sahte olabilir.'+'</small>',btns:[{t:'Tamam',cls:'brass',a:'closeModal'}]})}
+
+/* ---- 1.22 · ilk dakika ölçümü ---- */
+{const _rm=renderMenu;let _mt=0,_nt=0;renderMenu=function(){try{if(!hasSave()){if(screen==='name'&&!_nt){_nt=1;T('ftue_name_view',{ms:Math.round(performance.now())})}else if(screen!=='name'&&!_mt){_mt=1;T('ftue_menu_view',{ms:Math.round(performance.now())})}}}catch(e){}return _rm()}}
 
 render();
 })();
