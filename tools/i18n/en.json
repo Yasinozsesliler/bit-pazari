@@ -5455,5 +5455,14 @@
  "Buz Kraliçesi Figürü": "Ice Queen Figure",
  "<div class=\"menu\">{0}<div class=\"mcard\"><h1 class=\"mtitle\">Dükkânına isim ver</h1>\n    <p class=\"msub\">Tabelaya bu isim yazılacak. Mahalle seni bununla tanıyacak.</p>\n    <div class=\"signWrap\"><div class=\"sign\"><span class=\"signTx\" id=\"signTx\">Dükkânının Adı</span></div></div>\n    <input id=\"shopIn\" maxlength=\"22\" placeholder=\"Örn. Eski Zaman Antika\" autocomplete=\"off\" aria-label=\"Dükkân adı\">\n    <div class=\"nchips\">{1}</div>\n    {2}\n    <button class=\"b brass\" data-act=\"nameGo\">Kepenkleri Aç</button><p class=\"msub\" style=\"margin:6px 0 0;font-size:12px\">{3}</p><button class=\"b ghost\" data-act=\"menuBack\">Geri</button></div></div>": "<div class=\"menu\">{0}<div class=\"mcard\"><h1 class=\"mtitle\">Name your shop</h1>\n    <p class=\"msub\">This name goes on your sign. The neighborhood will know you by it.</p>\n    <div class=\"signWrap\"><div class=\"sign\"><span class=\"signTx\" id=\"signTx\">Your Shop's Name</span></div></div>\n    <input id=\"shopIn\" maxlength=\"22\" placeholder=\"E.g. Olden Days Antiques\" autocomplete=\"off\" aria-label=\"Shop name\">\n    <div class=\"nchips\">{1}</div>\n    {2}\n    <button class=\"b brass\" data-act=\"nameGo\">Raise the Shutters</button><p class=\"msub\" style=\"margin:6px 0 0;font-size:12px\">{3}</p><button class=\"b ghost\" data-act=\"menuBack\">Back</button></div></div>",
  "İsim yazmazsan “Eski Zaman Antika” olur.": "If you skip it, your shop will be called “Olden Days Antiques”.",
- "Deden dükkânını sana bıraktı. Ucuza al, pahalıya sat, sahteye dikkat et!": "Your grandfather left you his shop. Buy low, sell high, and watch out for fakes!"
+ "Deden dükkânını sana bıraktı. Ucuza al, pahalıya sat, sahteye dikkat et!": "Your grandfather left you his shop. Buy low, sell high, and watch out for fakes!",
+ "Premium {p}: reklam yok, bonuslar videosuz": "Premium {p}: no ads, bonuses without videos",
+ "Harika satış!": "Great sale!",
+ "Premium {p}: tüm paketler ve reklamsız oyun": "Premium {p}: every pack and ad-free play",
+ "Reklam şu an gelmedi": "The ad didn't load",
+ "Biraz sonra tekrar deneyebilirsin. Premium ile bu bonuslar reklam izlemeden, anında gelir. Tek seferlik {p}.": "You can try again in a moment. With Premium these bonuses arrive instantly, no ads to watch. One-time {p}.",
+ "👑 Premium'a Bak": "👑 See Premium",
+ "Bugün 3 reklam izledin": "You watched 3 ads today",
+ "Premium {p}: bonuslar videosuz, anında": "Premium {p}: bonuses instantly, no videos",
+ "Reklamsız oyna": "Play ad-free"
 }

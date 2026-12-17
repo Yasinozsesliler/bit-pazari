@@ -115,7 +115,12 @@ N.rewarded = async () => {
   if (!isNative) return false;
   if (!adsReady) adsReady = initAds();
   if (!(await adsReady) || !canAds) return false;
-  try { await AdMob.prepareRewardVideoAd({ adId: AD_UNIT, isTesting: AD_CFG.testing }); } catch (e) { return false; }
+  /* 1.22.1 · önceden yüklenmiş reklam varsa anında göster; yoksa şimdi yükle (en fazla 12 sn) */
+  if (!rwReady) {
+    const ok = await Promise.race([rwLoad(), new Promise((r) => setTimeout(() => r(false), 12000))]);
+    if (!ok) return false;
+  }
+  rwReady = false;
   return new Promise((resolve) => {
     let got = false, done = false;
     const fin = (v) => { if (done) return; done = true; hs.forEach((h) => h.then((x) => x.remove())); resolve(v); };
@@ -125,8 +130,29 @@ N.rewarded = async () => {
       AdMob.addListener("onRewardedVideoAdFailedToShow", () => fin(false)),
     ];
     AdMob.showRewardVideoAd().then(() => { got = true; }).catch(() => fin(false));
-  });
+  }).then((v) => { setTimeout(rwPreload, 1500); return v; });
 };
+/* 1.22.1 · ödüllü reklamı önceden yükle, gösterildikten sonra yenisini hazırla */
+let rwReady = false, rwLoading = null, rwFails = 0;
+function rwLoad() {
+  if (rwReady) return Promise.resolve(true);
+  if (rwLoading) return rwLoading;
+  rwLoading = AdMob.prepareRewardVideoAd({ adId: AD_UNIT, isTesting: AD_CFG.testing })
+    .then(() => { rwReady = true; rwFails = 0; return true; })
+    .catch(() => { rwFails++; return false; })
+    .finally(() => { rwLoading = null; });
+  return rwLoading;
+}
+async function rwPreload() {
+  if (!isNative || rwReady) return;
+  try {
+    if (!adsReady) adsReady = initAds();
+    if (!(await adsReady) || !canAds) return;
+    const ok = await rwLoad();
+    if (!ok && rwFails < 4) setTimeout(rwPreload, 20000 * rwFails);
+  } catch (e) {}
+}
+N.rewardedReady = () => rwReady;
 
 /* ---------- Geçiş reklamı: her 2 günün sonunda, "Kepenkleri Aç"a basınca ---------- */
 N.interstitial = async () => {
@@ -134,7 +160,8 @@ N.interstitial = async () => {
   try {
     if (!adsReady) adsReady = initAds();
     if (!(await adsReady) || !canAds) return false;
-    await AdMob.prepareInterstitial({ adId: AD_CFG.interstitialId, isTesting: AD_CFG.testing });
+    if (!isReady) await AdMob.prepareInterstitial({ adId: AD_CFG.interstitialId, isTesting: AD_CFG.testing });
+    isReady = false;
     await new Promise((resolve) => {
       let done = false;
       const fin = () => { if (done) return; done = true; hs.forEach((h) => h.then((x) => x.remove())); resolve(); };
@@ -146,9 +173,21 @@ N.interstitial = async () => {
       AdMob.showInterstitial().catch(fin);
       setTimeout(fin, 90000);
     });
+    setTimeout(isPreload, 2000);
     return true;
-  } catch (e) { return false; }
+  } catch (e) { isReady = false; return false; }
 };
+let isReady = false, isLoading = false;
+async function isPreload() {
+  if (!isNative || isReady || isLoading || !AD_CFG.interstitialId) return;
+  try {
+    if (!adsReady) adsReady = initAds();
+    if (!(await adsReady) || !canAds) return;
+    isLoading = true;
+    await AdMob.prepareInterstitial({ adId: AD_CFG.interstitialId, isTesting: AD_CFG.testing });
+    isReady = true;
+  } catch (e) {} finally { isLoading = false; }
+}
 
 
 /* ---------- Uygulama içi satın alma (iOS: StoreKit 2 · Android: Google Play Billing) ---------- */
@@ -397,5 +436,5 @@ if (isNative) {
   StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
   if (!isIOS) StatusBar.setBackgroundColor({ color: "#0d1f1c" }).catch(() => {});
   window.addEventListener("load", () => setTimeout(() => SplashScreen.hide().catch(() => {}), 300));
-  setTimeout(() => { adsReady = adsReady || initAds(); }, 4000);
+  setTimeout(() => { adsReady = adsReady || initAds(); adsReady.then((ok) => { if (ok) setTimeout(() => { rwPreload(); isPreload(); }, 3000); }); }, 4000);
 }

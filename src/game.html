@@ -3118,7 +3118,7 @@ function buyerPropose(price){
   say(tpl(pick(L.bcounter),{p:fmt(c.counter)}));save();render()}
 function doSell(price,honest){
   const c=S.cust,it=itemById(c.itemId);
-  S.money+=price;S.inv=S.inv.filter(x=>x.id!==it.id);S.stats.sells++;logT('sell',it,price);if(price-it.paid>=1500&&price>=it.paid*1.6)happyMoment('sale');kbAdd(price-it.paid);shareSale(it,it.paid,price);stat('sell');S.st.bestProfit=Math.max(S.st.bestProfit||0,price-it.paid);gainXP(10+Math.max(0,price-it.paid)/15);
+  S.money+=price;S.inv=S.inv.filter(x=>x.id!==it.id);S.stats.sells++;logT('sell',it,price);if(price-it.paid>=1500&&price>=it.paid*1.6){happyMoment('sale');try{premNudge('sale','Harika satış!',tpl('Premium {p}: tüm paketler ve reklamsız oyun',{p:priceOf('premium')||'₺199,99'}))}catch(e){}}kbAdd(price-it.paid);shareSale(it,it.paid,price);stat('sell');S.st.bestProfit=Math.max(S.st.bestProfit||0,price-it.paid);gainXP(10+Math.max(0,price-it.paid)/15);
   sfx.cash();flt('+'+fmt(price),'var(--mint)');if(price-it.paid>=Math.max(400,it.paid*.6))setTimeout(()=>burst(),150);
   if(it.story==='riza')S.story.riza='sold';
   if(it.fake){if(honest){stat('honest');addRep(3);finish('deal',pick(L.honest));toast('Dürüst esnaf: itibar +3');return}
@@ -6830,7 +6830,7 @@ function dealNow(){if(isPrem())return null;const now=Date.now();
   if(MON.hos&&now<MON.hos+72*MON_H)return{k:'hos',n:'Hoş Geldin Fırsatı',ends:MON.hos+72*MON_H};return null}
 function dealReady(){const N=window.NATIVE;return !(N&&N.isNative)||!!priceOf(dealPk())}
 function dealStartHos(){if(MON.hos||isPrem()||!iapLive()||!dealReady())return;if(S.day<4&&!MON.paid)return;if(bsLive()&&!bsOwned())return;MON.hos=Date.now();monSave();T('deal_start',{k:'hos'});
-  setTimeout(()=>{if(modalEl)return;modal({icon:'⏳',title:'Hoş Geldin Fırsatı!',body:`Çarşıya hoş geldin! Sadece <b>72 saat</b> boyunca Premium <b>%30 indirimli</b>: Tarih Paketi, Çırak Paketi, reklamsız oyun ve gelecek tüm paketler.<div class="offdeal"><s>${priceOf('premium')||'₺249,99'}</s> <b>${dealPrice()}</b></div>`,btns:[{t:'Sonra',cls:'ghost',a:'closeModal'},{t:'Fırsatı Gör',cls:'brass',a:'store'}]})},2500)}
+  setTimeout(()=>{if(modalEl)return;modal({icon:'⏳',title:'Hoş Geldin Fırsatı!',body:`Çarşıya hoş geldin! Sadece <b>72 saat</b> boyunca Premium <b>%30 indirimli</b>: Tarih Paketi, Çırak Paketi, reklamsız oyun ve gelecek tüm paketler.<div class="offdeal"><s>${priceOf('premium')||'₺199,99'}</s> <b>${dealPrice()}</b></div>`,btns:[{t:'Sonra',cls:'ghost',a:'closeModal'},{t:'Fırsatı Gör',cls:'brass',a:'store'}]})},2500)}
 /* teklif penceresi: oturumda en fazla bir; sıradan teklifler arası 20 saat; kilometre taşları bir kez ve beklemeye takılmaz */
 const OFFER_TX={
  reklam:()=>['Reklamlardan sıkıldın mı?','Premium ile ödüllü reklam bonusları anında, videosuz gelir. Geçiş reklamı da yok.'],
@@ -6845,7 +6845,7 @@ function offerOpen(r,mode,tries){if(isPrem()||!iapLive()||screen!=='game')return
   if(modalEl||document.querySelector('.viewer')||(AU&&!AU.done)||(HA&&!HA.done)){if((tries||0)<8)setTimeout(()=>offerOpen(r,mode,(tries||0)+1),2500);return}
   MON_S.shown=true;MON.last=Date.now();monSave();T('offer_show',{r});
   const tx=OFFER_TX[r](),deal=dealNow();
-  modal({icon:'<span class="bigtrophy">👑</span>',title:tx[0],body:`${tx[1]}<div class="offlist"><span>📜 Tarih Paketi</span><span>🧢 Çırak Paketi</span><span>🚫 Reklamsız</span><span>🎁 Videosuz bonus</span></div>${deal?`<div class="offdeal">⏳ ${deal.n}: <s>${priceOf('premium')||'₺249,99'}</s> <b>${dealPrice()}</b><br><small>${fmtLeft(deal.ends-Date.now())} kaldı</small></div>`:''}`,
+  modal({icon:'<span class="bigtrophy">👑</span>',title:tx[0],body:`${tx[1]}<div class="offlist"><span>📜 Tarih Paketi</span><span>🧢 Çırak Paketi</span><span>🚫 Reklamsız</span><span>🎁 Videosuz bonus</span></div>${deal?`<div class="offdeal">⏳ ${deal.n}: <s>${priceOf('premium')||'₺199,99'}</s> <b>${dealPrice()}</b><br><small>${fmtLeft(deal.ends-Date.now())} kaldı</small></div>`:''}`,
     btns:[{t:'Şimdi değil',cls:'ghost',a:'offerNo:'+r},{t:deal?'Fırsatı Gör':'Premium\'a Bak',cls:'brass',a:'offerGo:'+r}]})}
 function milestone(r){if(isPrem()||MON['m_'+r]||MON_S.shown)return;MON['m_'+r]=1;monSave();setTimeout(()=>offerOpen(r,'milestone'),1800)}
 function monRewarded(){if(isPrem()||hourOn())return;MON_S.ads++;MON.rwTot=(MON.rwTot||0)+1;
@@ -6858,7 +6858,7 @@ function hourCheck(){if(MON.hb&&!hourOn()&&!MON.ho){MON.ho=1;monSave();offerOpen
 setInterval(()=>{try{if(screen==='game')hourCheck()}catch(e){}},30000);
 /* geçiş reklamından sonra günde en fazla bir küçük not */
 function monInter(){if(isPrem()||!iapLive()||Date.now()-(MON.gd||0)<24*MON_H)return;MON.gd=Date.now();monSave();T('nudge_show',{});
-  const el=document.createElement('div');el.className='monnudge';el.innerHTML='<span>👑</span><div><b>Reklamsız oyna</b><small>Premium: reklam yok, bonuslar videosuz</small></div><button class="b brass sm" data-act="store">Bak</button><button class="mnx" aria-label="Kapat">✕</button>';
+  const el=document.createElement('div');el.className='monnudge';el.innerHTML='<span>👑</span><div><b>'+'Reklamsız oyna'+'</b><small>'+tpl('Premium {p}: reklam yok, bonuslar videosuz',{p:priceOf('premium')||'₺199,99'})+'</small></div><button class="b brass sm" data-act="store">Bak</button><button class="mnx" aria-label="Kapat">✕</button>';
   el.querySelector('.mnx').onclick=()=>el.remove();el.querySelector('[data-act=store]').addEventListener('click',()=>el.remove());$('#app').appendChild(el);setTimeout(()=>el.remove(),9000)}
 /* günlük kontroller (sabah) */
 function monDaily(){if(S.day>=7)milestone('gun7');if((S.st||{}).series)milestone('seri');if((S.riv||{}).win)milestone('cemil');if((S.st||{}).grand)milestone('grand');if(bsStart())return;const h0=MON.hos;dealStartHos();if(MON.hos===h0)setTimeout(()=>{try{tarihTease()}catch(e){}},4600)}
@@ -6867,7 +6867,7 @@ function monCard(){if(!iapLive())return'';
   if(isPrem())return `<div class="moncard own"><span>👑</span><b>Premium aktif · Teşekkürler!</b></div>`;
   const deal=dealNow();let h='';
   if(bsOn())h+=`<button class="moncard deal bs" data-act="store"><div class="mch"><span class="mck">Başlangıç Paketi</span><b class="mct" data-ends="${MON.bs+BS_H*MON_H}">${fmtLeft(MON.bs+BS_H*MON_H-Date.now())}</b></div><div class="mcm"><b>🧳 ${fmt(bsAmt())} + nadir parça</b><span><b>${priceOf('baslangic')||'₺59,99'}</b></span></div><small>Bir kerelik · 3 gün reklamsız da dahil</small></button>`;
-  else if(deal&&dealReady())h+=`<button class="moncard deal" data-act="store"><div class="mch"><span class="mck">⏳ ${deal.n}</span><b class="mct" data-ends="${deal.ends}">${fmtLeft(deal.ends-Date.now())}</b></div><div class="mcm"><b>Premium</b><span><s>${priceOf('premium')||'₺249,99'}</s> <b>${dealPrice()}</b></span></div><small>Tarih + Çırak Paketi, reklamsız oyun, gelecek tüm paketler</small></button>`;
+  else if(deal&&dealReady())h+=`<button class="moncard deal" data-act="store"><div class="mch"><span class="mck">⏳ ${deal.n}</span><b class="mct" data-ends="${deal.ends}">${fmtLeft(deal.ends-Date.now())}</b></div><div class="mcm"><b>Premium</b><span><s>${priceOf('premium')||'₺199,99'}</s> <b>${dealPrice()}</b></span></div><small>Tarih + Çırak Paketi, reklamsız oyun, gelecek tüm paketler</small></button>`;
   else h+=`<button class="moncard" data-act="store"><div class="mch"><span class="mck">Paketler</span><span class="mcpop">En iyi değer</span></div><div class="mcm"><b>👑 Premium</b><span>${priceOf('premium')||''}</span></div><small>Tarih Paketi, Çırak Paketi, reklamsız oyun ve gelecek tüm paketler. Tek seferlik.</small></button>`;
   if(MON.hak)h+=`<button class="moncard hour" data-act="hourStart"><span>⏰</span><div><b>Esnaf Saati hazır!</b><small>1 saat reklamsız oyna, bonuslar videosuz</small></div><span class="rs ok">Başlat</span></button>`;
   else if(hourOn())h+=`<div class="moncard hour"><span>⏰</span><div><b>Esnaf Saati sürüyor</b><small class="mct" data-ends="${MON.hb}">${fmtLeft(MON.hb-Date.now())}</small></div></div>`;
@@ -6878,7 +6878,7 @@ setInterval(()=>{document.querySelectorAll('.mct[data-ends]').forEach(el=>{el.te
 function storeDealCard(){const deal=dealNow();if(!deal||!dealReady())return'';
   return `<section class="st-card prem deal"><span class="st-flag">⏳ ${deal.n}</span><div class="st-ic">👑</div><h2>Premium · İndirimli</h2><p class="st-lead">Premium'un aynısı, sadece bu süre boyunca indirimli.</p>
    <div class="st-cd"><span>Kalan süre</span><b class="mct" data-ends="${deal.ends}">${fmtLeft(deal.ends-Date.now())}</b></div>
-   <div class="st-px"><s>${priceOf('premium')||'₺249,99'}</s><b>${dealPrice()}</b></div>
+   <div class="st-px"><s>${priceOf('premium')||'₺199,99'}</s><b>${dealPrice()}</b></div>
    <button class="st-buy gold" data-act="buy:${dealPk()}" ${storeBusy?'disabled':''}>${storeBusy?'Bekle…':'Fırsatı Yakala'}</button></section>`}
 function storeStarterCard(){if(!bsOn())return'';const end=MON.bs+BS_H*MON_H;
   return `<section class="st-card bs"><span class="st-flag">Bir kerelik · 48 saat</span><div class="st-ic">🧳</div><h2>Başlangıç Paketi</h2><p class="st-lead">Dükkânı yeni açanlara küçük bir sermaye desteği.</p>
@@ -10224,13 +10224,13 @@ const _dealNowY5=dealNow;dealNow=function(){if(isPrem())return null;const d=_dea
   if(hos2Live())return{k:'hos2',n:'Hoş Geldin İndirimi',ends:MON.hos2+HOS2_H*MON_H,pk:'hosgeldin',pct:20};
   if(d)return Object.assign(d,{pk:'firsat',pct:30});return null};
 function dealPk(){const d=dealNow();return d&&d.pk==='hosgeldin'?'hosgeldin':'firsat'}
-function dealPrice(){const k=dealPk();return priceOf(k)||(k==='hosgeldin'?'₺199,99':'₺174,99')}
+function dealPrice(){const k=dealPk();return priceOf(k)||(k==='hosgeldin'?'₺149,99':'₺129,99')}
 /* eski 72 saat %30 penceresi yeni oyunculara artık açılmaz; yerine 1. günün akşamından itibaren 48 saat %20 */
 dealStartHos=function(){};
 function hos2Start(){if(MON.hos2||MON.hos||isPrem()||!iapLive()||S.day>7)return;const N=window.NATIVE;if(N&&N.isNative&&!priceOf('hosgeldin'))return;
   MON.hos2=Date.now();monSave();T('deal_start',{k:'hos2'});
   try{render()}catch(e){}
-  setTimeout(()=>{if(modalEl||screen!=='game')return;MON_S.shown=true;modal({icon:'🎁',title:'Hoş Geldin İndirimi!',body:`İlk günün hayırlı olsun! Sadece <b>48 saat</b> boyunca Premium <b>%20 indirimli</b>: Tarih, Çırak ve Dekor paketleri, reklamsız oyun ve gelecek tüm paketler.<div class="offdeal"><s>${priceOf('premium')||'₺249,99'}</s> <b>${dealPrice()}</b><br><small class="mct" data-ends="${MON.hos2+HOS2_H*MON_H}">${fmtLeft(HOS2_H*MON_H)}</small></div>`,btns:[{t:'Sonra',cls:'ghost',a:'closeModal'},{t:'İndirimi Gör',cls:'brass',a:'store'}]})},1800)}
+  setTimeout(()=>{if(modalEl||screen!=='game')return;MON_S.shown=true;modal({icon:'🎁',title:'Hoş Geldin İndirimi!',body:`İlk günün hayırlı olsun! Sadece <b>48 saat</b> boyunca Premium <b>%20 indirimli</b>: Tarih, Çırak ve Dekor paketleri, reklamsız oyun ve gelecek tüm paketler.<div class="offdeal"><s>${priceOf('premium')||'₺199,99'}</s> <b>${dealPrice()}</b><br><small class="mct" data-ends="${MON.hos2+HOS2_H*MON_H}">${fmtLeft(HOS2_H*MON_H)}</small></div>`,btns:[{t:'Sonra',cls:'ghost',a:'closeModal'},{t:'İndirimi Gör',cls:'brass',a:'store'}]})},1800)}
 /* başlangıç paketi, indirim penceresi bitince sırasını alır: iki teklif üst üste binmesin */
 const _bsStartY5=bsStart;bsStart=function(){if(hos2Live())return false;return _bsStartY5()};
 setInterval(()=>{try{if(screen==='game'&&S.phase==='dayEnd'&&!MON.hos2&&!MON.hos)hos2Start()}catch(e){}},4000);
@@ -10419,7 +10419,7 @@ const Y6O={
  kePrem:c=>['Usta ödülü','Kayıp Eser’in usta ödülü Premium ve Esnaf Kulübü üyelerine açık: efsanevi bir parça ve iki kat para.','premium']};
 function y6Offer(kind,c){c=c||{};const f=Y6O[kind];if(!f||!iapLive())return;const tx=f(c),k=tx[2];if(k!=='premium'&&!y6Avail(k))return;if(k!=='premium'&&!Y6P[k].c&&y6Own(k))return;if(k==='premium'&&isPrem())return;
   MON.y6o=MON.y6o||{};if(!c.force){if(MON_S.shown||modalEl||screen!=='game'||Date.now()-(MON.y6o[kind]||0)<72*MON_H)return;MON_S.shown=true}MON.y6o[kind]=Date.now();monSave();T('offer_show',{r:'y6_'+kind});
-  const pr=k==='premium'?(priceOf('premium')||'₺249,99'):y6Pr(k);
+  const pr=k==='premium'?(priceOf('premium')||'₺199,99'):y6Pr(k);
   modal({icon:k==='premium'?'👑':Y6P[k].ic,title:tx[0],body:`${tx[1]}<div class="offdeal"><b>${esc(pr)}</b></div>`,btns:[{t:'Şimdi değil',cls:'ghost',a:'closeModal'},{t:k==='premium'?'Premium’a Bak':'Satın Al',cls:'brass',a:k==='premium'?'store':'y6:buy:'+k}]})}
 setInterval(()=>{try{if(screen!=='game'||!iapLive())return;
   if(S.lots&&S.lots.day===S.day){const l=S.lots.list.find(x=>x.status==='lost'&&!x.y6&&x.it&&x.it.appear>=1500);if(l){l.y6=1;setTimeout(()=>y6Offer('mezat'),2500)}}
@@ -10430,7 +10430,7 @@ const _monDailyY6=monDaily;monDaily=function(){const r=_monDailyY6();try{if(S.da
 /* ---------- geri dönen oyuncuya 24 saat %20 ---------- */
 const _dealNowY6=dealNow;dealNow=function(){if(isPrem())return null;const d=_dealNowY6();if(d)return d;if(MON.back&&Date.now()<MON.back+24*MON_H)return{k:'geri',n:'Tekrar Hoş Geldin',ends:MON.back+24*MON_H,pk:'hosgeldin',pct:20};return null};
 (function(){try{const now=Date.now(),last=MON.seen||0;if(last&&now-last>=7*24*MON_H&&!isPrem()&&iapLive()&&now-(MON.back||0)>=30*24*MON_H&&(MON.hos||MON.hos2)){MON.back=now;monSave();T('deal_start',{k:'geri'});
-  setTimeout(()=>{if(modalEl||screen!=='game'||(window.NATIVE&&NATIVE.isNative&&!priceOf('hosgeldin')))return;MON_S.shown=true;modal({icon:'🎁',title:'Tekrar hoş geldin!',body:`Dükkân seni özledi. Sadece <b>24 saat</b> boyunca Premium <b>%20 indirimli</b>.<div class="offdeal"><s>${priceOf('premium')||'₺249,99'}</s> <b>${dealPrice()}</b></div>`,btns:[{t:'Sonra',cls:'ghost',a:'closeModal'},{t:'İndirimi Gör',cls:'brass',a:'store'}]})},6000)}}catch(e){}})();
+  setTimeout(()=>{if(modalEl||screen!=='game'||(window.NATIVE&&NATIVE.isNative&&!priceOf('hosgeldin')))return;MON_S.shown=true;modal({icon:'🎁',title:'Tekrar hoş geldin!',body:`Dükkân seni özledi. Sadece <b>24 saat</b> boyunca Premium <b>%20 indirimli</b>.<div class="offdeal"><s>${priceOf('premium')||'₺199,99'}</s> <b>${dealPrice()}</b></div>`,btns:[{t:'Sonra',cls:'ghost',a:'closeModal'},{t:'İndirimi Gör',cls:'brass',a:'store'}]})},6000)}}catch(e){}})();
 setInterval(()=>{try{MON.seen=Date.now();monSave()}catch(e){}},60000);try{if(!MON.seen){MON.seen=Date.now();monSave()}}catch(e){}
 
 /* ---------- kumbara dolmak üzere ---------- */
@@ -10654,6 +10654,16 @@ function dpDone(){const a=HA,l=a&&a.l;if(!l||l.cleared)return;l.cleared=1;let hT
 
 /* ---- 1.22 · ilk dakika ölçümü ---- */
 {const _rm=renderMenu;let _mt=0,_nt=0;renderMenu=function(){try{if(!hasSave()){if(screen==='name'&&!_nt){_nt=1;T('ftue_name_view',{ms:Math.round(performance.now())})}else if(screen!=='name'&&!_mt){_mt=1;T('ftue_menu_view',{ms:Math.round(performance.now())})}}}catch(e){}return _rm()}}
+
+/* ---- 1.22.1 · Premium yerleşimleri ---- */
+function premNudge(k,title,sub){if(isPrem()||!iapLive()||screen!=='game')return;MON.pn=MON.pn||{};const d=String(S.day);if(MON.pn[k]===d)return;MON.pn[k]=d;monSave();T('nudge_show',{k});
+  setTimeout(()=>{if(document.querySelector('.monnudge'))return;const el=document.createElement('div');el.className='monnudge';el.innerHTML='<span>👑</span><div><b>'+title+'</b><small>'+sub+'</small></div><button class="b brass sm" data-act="store">'+'Bak'+'</button><button class="mnx" aria-label="Kapat">✕</button>';
+  el.querySelector('.mnx').onclick=()=>el.remove();el.querySelector('[data-act=store]').addEventListener('click',()=>{T('nudge_click',{k});el.remove()});$('#app').appendChild(el);setTimeout(()=>el.remove(),9000)},900)}
+window.__adFail=function(){T('ad_fail',{});if(isPrem()||!iapLive()){toast('Reklam şu an yüklenemedi ya da yarıda kapandı. Biraz sonra tekrar dene.');return}
+  modal({icon:'📺',title:'Reklam şu an gelmedi',body:tpl('Biraz sonra tekrar deneyebilirsin. Premium ile bu bonuslar reklam izlemeden, anında gelir. Tek seferlik {p}.',{p:'<b>'+(priceOf('premium')||'₺199,99')+'</b>'}),
+    btns:[{t:'Tamam',cls:'ghost',a:'closeModal'},{t:'👑 Premium\'a Bak',cls:'brass',a:'adFailPrem'}]})};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act=adFailPrem]');if(!b)return;e.stopPropagation();T('nudge_click',{k:'adfail'});closeModal();storeOpen()},true);
+{const _as=adShow;adShow=function(cb0,label,f){return _as(function(){cb0.apply(this,arguments);try{MON.rwd=MON.rwd||{};const d=String(S.day);MON.rwd[d]=(MON.rwd[d]||0)+1;if(MON.rwd[d]===3)premNudge('rw3','Bugün 3 reklam izledin',tpl('Premium {p}: bonuslar videosuz, anında',{p:priceOf('premium')||'₺199,99'}))}catch(e){}},label,f)}}
 
 render();
 })();

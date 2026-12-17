@@ -5455,5 +5455,14 @@
  "Buz Kraliçesi Figürü": "Eiskönigin-Figur",
  "<div class=\"menu\">{0}<div class=\"mcard\"><h1 class=\"mtitle\">Dükkânına isim ver</h1>\n    <p class=\"msub\">Tabelaya bu isim yazılacak. Mahalle seni bununla tanıyacak.</p>\n    <div class=\"signWrap\"><div class=\"sign\"><span class=\"signTx\" id=\"signTx\">Dükkânının Adı</span></div></div>\n    <input id=\"shopIn\" maxlength=\"22\" placeholder=\"Örn. Eski Zaman Antika\" autocomplete=\"off\" aria-label=\"Dükkân adı\">\n    <div class=\"nchips\">{1}</div>\n    {2}\n    <button class=\"b brass\" data-act=\"nameGo\">Kepenkleri Aç</button><p class=\"msub\" style=\"margin:6px 0 0;font-size:12px\">{3}</p><button class=\"b ghost\" data-act=\"menuBack\">Geri</button></div></div>": "<div class=\"menu\">{0}<div class=\"mcard\"><h1 class=\"mtitle\">Benenne deinen Laden</h1>\n    <p class=\"msub\">Dieser Name kommt auf dein Schild. Das Viertel wird dich daran erkennen.</p>\n    <div class=\"signWrap\"><div class=\"sign\"><span class=\"signTx\" id=\"signTx\">Name deines Ladens</span></div></div>\n    <input id=\"shopIn\" maxlength=\"22\" placeholder=\"z. B. Antiquitäten Alte Zeiten\" autocomplete=\"off\" aria-label=\"Ladenname\">\n    <div class=\"nchips\">{1}</div>\n    {2}\n    <button class=\"b brass\" data-act=\"nameGo\">Rollläden hoch</button><p class=\"msub\" style=\"margin:6px 0 0;font-size:12px\">{3}</p><button class=\"b ghost\" data-act=\"menuBack\">Zurück</button></div></div>",
  "İsim yazmazsan “Eski Zaman Antika” olur.": "Ohne Namen heißt dein Laden „Antiquitäten Alte Zeiten“.",
- "Deden dükkânını sana bıraktı. Ucuza al, pahalıya sat, sahteye dikkat et!": "Dein Großvater hat dir seinen Laden hinterlassen. Günstig kaufen, teuer verkaufen und auf Fälschungen achten!"
+ "Deden dükkânını sana bıraktı. Ucuza al, pahalıya sat, sahteye dikkat et!": "Dein Großvater hat dir seinen Laden hinterlassen. Günstig kaufen, teuer verkaufen und auf Fälschungen achten!",
+ "Premium {p}: reklam yok, bonuslar videosuz": "Premium {p}: keine Werbung, Boni ohne Videos",
+ "Harika satış!": "Toller Verkauf!",
+ "Premium {p}: tüm paketler ve reklamsız oyun": "Premium {p}: alle Pakete und werbefrei spielen",
+ "Reklam şu an gelmedi": "Die Werbung kam nicht",
+ "Biraz sonra tekrar deneyebilirsin. Premium ile bu bonuslar reklam izlemeden, anında gelir. Tek seferlik {p}.": "Du kannst es gleich nochmal versuchen. Mit Premium kommen diese Boni sofort, ganz ohne Werbung. Einmalig {p}.",
+ "👑 Premium'a Bak": "👑 Premium ansehen",
+ "Bugün 3 reklam izledin": "Du hast heute 3 Werbungen gesehen",
+ "Premium {p}: bonuslar videosuz, anında": "Premium {p}: Boni sofort, ohne Videos",
+ "Reklamsız oyna": "Werbefrei spielen"
 }
