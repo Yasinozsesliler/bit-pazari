@@ -48,6 +48,24 @@ req('PATCH',f'/v1/appStoreVersions/{VID}/relationships/build',json={'data':{'typ
 for l in req('GET',f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']:
     loc=l['attributes']['locale'];txt=NOTES.get(loc) or (NOTES['tr'] if loc.startswith('tr') else NOTES['en-US'])
     req('PATCH','/v1/appStoreVersionLocalizations/'+l['id'],json={'data':{'type':'appStoreVersionLocalizations','id':l['id'],'attributes':{'whatsNew':txt}}});print('notes',loc)
+# ASO: store/aso.json varsa sürüm ve uygulama bilgisi yerelleştirmelerini güncelle
+try:
+    import json as _j
+    if os.path.exists('store/aso.json'):
+        A=_j.load(open('store/aso.json'))
+        locs={l['attributes']['locale']:l for l in req('GET',f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']}
+        for loc,attrs in A.get('versions',{}).items():
+            if loc in locs:
+                req('PATCH','/v1/appStoreVersionLocalizations/'+locs[loc]['id'],json={'data':{'type':'appStoreVersionLocalizations','id':locs[loc]['id'],'attributes':attrs}});print('aso version',loc,list(attrs))
+        infos=req('GET',f'/v1/apps/{AID}/appInfos')['data']
+        ed=[i for i in infos if (i['attributes'].get('appStoreState') or i['attributes'].get('state')) not in ('READY_FOR_SALE','READY_FOR_DISTRIBUTION')]
+        for ai in ed[:1]:
+            il={l['attributes']['locale']:l for l in req('GET',f"/v1/appInfos/{ai['id']}/appInfoLocalizations")['data']}
+            for loc,attrs in A.get('appinfo',{}).items():
+                if loc in il:
+                    req('PATCH','/v1/appInfoLocalizations/'+il[loc]['id'],json={'data':{'type':'appInfoLocalizations','id':il[loc]['id'],'attributes':attrs}});print('aso appinfo',loc,attrs)
+        if not ed:print('aso appinfo: düzenlenebilir appInfo yok')
+except Exception as e:print('aso error:',e)
 # ekran görüntüleri (SHOTS_DIR verilmişse Türkçe sayfadaki iPhone görselleri yenilenir; hata olursa gönderim durmaz)
 import glob,hashlib
 def shots(VID):
