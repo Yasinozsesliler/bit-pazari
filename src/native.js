@@ -177,8 +177,10 @@ N.iap = {
     return [...new Set(all.map((p) => p.productIdentifier))];
   },
   /* sonuç: "ok" | "cancel" | "pending" | "error" */
+  lastErr: "",
   async buy(id) {
     if (!N.iapOn) return "error";
+    N.iap.lastErr = "";
     try {
       const opt = { productIdentifier: id, productType: isSub(id) ? SUBS : INAPP, quantity: 1 };
       if (!isIOS && isSub(id)) opt.planIdentifier = SUB_PLAN;
@@ -194,9 +196,23 @@ N.iap = {
       }
       return okTx(t) ? "ok" : "error";
     } catch (e) {
-      const m = String((e && (e.message || e.code)) || e).toLowerCase();
+      const code = String((e && e.code) || "").toUpperCase(), msg = String((e && e.message) || e || "");
+      N.iap.lastErr = (code ? code + " " : "") + msg.slice(0, 80);
+      const m = (code + " " + msg).toLowerCase();
       if (m.includes("cancel")) return "cancel";
       if (m.includes("pending") || m.includes("deferred")) return "pending";
+      /* Android: ürün zaten sahipli (ör. tüketilmemiş kumbara/kese ya da geri yüklenmemiş Premium) */
+      if (m.includes("already_owned") || m.includes("already owned")) {
+        try {
+          const r = await NativePurchases.getPurchases({ productType: INAPP });
+          const t = (r.purchases || []).find((p) => p.productIdentifier === id && okTx(p));
+          if (t) {
+            if (!isIOS && isCons(id) && t.purchaseToken) await NativePurchases.consumePurchase({ purchaseToken: t.purchaseToken }).catch(() => {});
+            return "ok";
+          }
+        } catch (e2) {}
+        return isCons(id) ? "error" : "ok";
+      }
       return "error";
     }
   },

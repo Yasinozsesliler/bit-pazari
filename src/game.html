@@ -6131,7 +6131,7 @@ async function iapBuy(k){if(storeBusy)return;const N=window.NATIVE;if(k==='basla
   if(IAP_SIM){ENT[k]=1;if(k==='firsat')ENT.premium=1;entSave();iapThanks(k);render();return}
   if(!(N&&N.iapOn&&N.iap)){toast('Satın alma şu an kullanılamıyor.');return}
   storeBusy=1;render();let r='error';try{r=await N.iap.buy(IAP[k])}catch(e){}storeBusy=0;
-  T('iap_result',{product:k,result:r});if(r==='ok'){MON.paid=(MON.paid||0)+1;monSave()}
+  T('iap_result',{product:k,result:r,code:String((N.iap&&N.iap.lastErr)||'').slice(0,90)});if(r==='cancel')T('iap_cancel',{product:k});if(r==='ok'){MON.paid=(MON.paid||0)+1;monSave()}
   if(r==='ok'&&CONS[k]){consGrant(k);render();return}
   if(r==='pending'&&CONS[k]){MON.pend=MON.pend||{};MON.pend[k]=1;monSave()}
   if(r==='ok'){ENT[k]=1;if(k==='firsat')ENT.premium=1;entSave();iapThanks(k);TU('premium',ENT.premium?'yes':'no')}
