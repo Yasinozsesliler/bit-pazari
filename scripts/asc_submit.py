@@ -68,11 +68,11 @@ try:
 except Exception as e:print('aso error:',e)
 # ekran görüntüleri (SHOTS_DIR verilmişse Türkçe sayfadaki iPhone görselleri yenilenir; hata olursa gönderim durmaz)
 import glob,hashlib
-def shots(VID):
-    SH=os.environ.get('SHOTS_DIR','');fs=sorted(glob.glob(SH+'/*.jpg')+glob.glob(SH+'/*.png')) if SH else []
+def shots(VID,SH=None,locs=('tr',)):
+    SH=SH if SH is not None else os.environ.get('SHOTS_DIR','');fs=sorted(glob.glob(SH+'/*.jpg')+glob.glob(SH+'/*.png')) if SH else []
     if not fs:print('shots: yok');return
     for l in req('GET',f'/v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']:
-        if not l['attributes']['locale'].startswith('tr'):continue
+        if not any(l['attributes']['locale'].startswith(x) for x in locs):continue
         sets=req('GET',f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets",params={'limit':50})['data']
         for x in sets:print('set',x['attributes']['screenshotDisplayType'],x['id'])
         st=next((x for x in sets if x['attributes']['screenshotDisplayType']=='APP_IPHONE_67'),None)
@@ -103,6 +103,9 @@ def shots(VID):
                 print('cleared',t)
 try:shots(VID)
 except Exception as e:print('shots error (gönderim devam ediyor):',e)
+try:
+    if os.environ.get('SHOTS_EN_DIR'):shots(VID,os.environ['SHOTS_EN_DIR'],('en-US','en-GB'))
+except Exception as e:print('en shots error (gönderim devam ediyor):',e)
 # submission
 subs=req('GET','/v1/reviewSubmissions',params={'filter[app]':AID,'filter[platform]':'IOS','filter[state]':'READY_FOR_REVIEW,UNRESOLVED_ISSUES'})['data']
 sid=subs[0]['id'] if subs else req('POST','/v1/reviewSubmissions',json={'data':{'type':'reviewSubmissions','attributes':{'platform':'IOS'},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})['data']['id']

@@ -13,9 +13,10 @@ jobs:
       ASC_ISSUER_ID: 92538e79-b529-4f31-b67e-b78ad2429c3d
       VER: ${{ inputs.version }}
       BUILD: ${{ inputs.build }}
-      NOTES_TR: "• Ödüllü reklamlar artık çok daha hızlı açılıyor\n• Satın alma iyileştirildi: önceden aldığın paketler sorunsuz geri yükleniyor\n• Premium artık daha uygun fiyatlı\n• Küçük düzeltmeler"
-      NOTES_EN: "• Rewarded ads now open much faster\n• Improved purchases: previously bought packs now restore correctly\n• Premium is now more affordable\n• Small fixes"
+      NOTES_TR: "• Depo mezatında fener ekranı artık takılmıyor\n• İngilizce harita çevirisi\n• Küçük düzeltmeler ve iyileştirmeler"
+      NOTES_EN: "• Smoother flashlight inspection in storage auctions\n• Translated city map labels\n• Small fixes and improvements"
       SHOTS_DIR: store/appstore-1.18
+      SHOTS_EN_DIR: store/appstore-en
       REPLACE_OLD: "1"
     steps:
       - uses: actions/checkout@v4
