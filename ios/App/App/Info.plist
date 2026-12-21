@@ -30,6 +30,16 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>FacebookAppID</key>
+	<string>META_APP_ID</string>
+	<key>FacebookClientToken</key>
+	<string>META_CLIENT_TOKEN</string>
+	<key>FacebookDisplayName</key>
+	<string>Bit Pazarı</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<true/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<true/>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-6387108639379747~9117814750</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
