@@ -101,7 +101,7 @@ function g3RareSeller(rar,tag,line){const pool=catPool().filter(c=>!c.ev&&c.v>=6
   /* 28) premium: her gün garantili nadir müşteri */
   if(isPrem()&&g.prd!==S.day&&S.ci>=2){g.prd=S.day;setTimeout(()=>toast('👑 Premium müşterin geldi: elinde nadir bir parça var!'),700);return g3RareSeller(R()<.3?3:2,'👑 Premium müşteri')}
   /* 16) semt efsanesi */
-  const L=curLoc();g.leg=g.leg||{};if(S.day>=4&&!g.leg[L.id]&&g.legD!==S.day&&R()<.035){const pool=catPool().filter(c=>!c.ev&&c.v>=1200);const it=newItem(pick(pool.length?pool:catPool()),{cond:5,fake:false,rar:3});it.leg=L.id;it.g3r=1;g.legD=S.day;
+  const L=curLoc();g.leg=g.leg||{};if(S.day>=4&&LOCS.indexOf(L)<9&&!g.leg[L.id]&&g.legD!==S.day&&R()<.035){const pool=catPool().filter(c=>!c.ev&&c.v>=1200);const it=newItem(pick(pool.length?pool:catPool()),{cond:5,fake:false,rar:3});it.leg=L.id;it.g3r=1;g.legD=S.day;
     const c=mkSeller(it,'bilir');c.ask=r10(it.appear*.62);c.minAccept=r10(c.ask*.85);c.tag=tpl('{d} efsanesi',{d:L.dist});c.line=tpl('Bu parça {d} semtinin efsanesidir derler. Kimseye göstermedim, sana gösteriyorum.',{d:L.dist});return c}
   return _ss.apply(this,arguments)}}
 /* nadir/efsane parça alınca kutlama */
