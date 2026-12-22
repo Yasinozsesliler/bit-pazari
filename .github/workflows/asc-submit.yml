@@ -13,8 +13,8 @@ jobs:
       ASC_ISSUER_ID: 92538e79-b529-4f31-b67e-b78ad2429c3d
       VER: ${{ inputs.version }}
       BUILD: ${{ inputs.build }}
-      NOTES_TR: "• Dedenin Defteri: çarşıyı adım adım öğreten ödüllü rehber görevleri\n• Haftalık görevler, Gece Ustası, Semt Efsaneleri ve dükkân seviyeleri\n• Yarının müşterisini akşamdan gör, Pazar Büyük Mezatı\n• Premium: her akşam Premium Sandığı, Saray Hazinesi, her gün nadir müşteri, mezatta Son Söz\n• Kilitli sandıklar raftan dokununca açılıyor\n• Tamiri süren parçayı atölyede bekletebilir, sahte malı hurdaya verebilirsin\n• Yetenek ağacı dolunca puanlar Ustalık Puanı oluyor\n• Büyük Hedef satış sayacı düzeltildi, koleksiyon ekranı ve ikna sonucu görünümü düzeltildi"
-      NOTES_EN: "• Grandpa's Notebook: rewarded guide tasks that teach you the bazaar step by step\n• Weekly tasks, Night Craftsman, District Legends and shop levels\n• See tomorrow's customer the night before, Sunday Grand Auction\n• Premium: nightly Premium Chest, Palace Treasure, a rare customer every day, Last Word at auctions\n• Locked chests now open with a tap from your shelf\n• Keep items under repair in the workshop, scrap known fakes\n• Full skill tree? Spare points become Mastery Points\n• Fixed the Big Goal sales counter, the collection screen and persuasion results"
+      NOTES_TR: "• Performans ve kararlılık iyileştirmeleri\n• Küçük hata düzeltmeleri"
+      NOTES_EN: "• Performance and stability improvements\n• Minor bug fixes"
       SHOTS_DIR: store/appstore-1.18
       SHOTS_EN_DIR: store/appstore-en
       REPLACE_OLD: "1"

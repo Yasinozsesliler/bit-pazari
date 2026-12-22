@@ -6,6 +6,6 @@
     <string name="custom_url_scheme">com.ozsstudio.bitpazari</string>
     <!-- AdMob UYGULAMA kimliği (Android, gerçek) -->
     <string name="admob_app_id">ca-app-pub-6387108639379747~4479780293</string>
-    <string name="facebook_app_id" translatable="false">META_APP_ID</string>
-    <string name="facebook_client_token" translatable="false">META_CLIENT_TOKEN</string>
+    <string name="facebook_app_id" translatable="false">2090505301663137</string>
+    <string name="facebook_client_token" translatable="false">9c633279dd6f2bee668a51acb05259e0</string>
 </resources>

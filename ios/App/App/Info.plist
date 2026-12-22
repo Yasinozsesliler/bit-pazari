@@ -31,9 +31,9 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
-	<string>META_APP_ID</string>
+	<string>2090505301663137</string>
 	<key>FacebookClientToken</key>
-	<string>META_CLIENT_TOKEN</string>
+	<string>9c633279dd6f2bee668a51acb05259e0</string>
 	<key>FacebookDisplayName</key>
 	<string>Bit Pazarı</string>
 	<key>FacebookAutoLogAppEventsEnabled</key>
