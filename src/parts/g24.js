@@ -59,4 +59,12 @@ function g4Save(){const ks=['tarih','figur','korsan','dekor','cirak'];const ps=k
 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="g24:"]');if(!b)return;e.stopPropagation();e.preventDefault();const a=b.dataset.act.slice(4);
   if(a==='miss'){T('prem_miss_click',{});storeOpen()}},true);
+/* 1.24 · reklam gelmezse: nedenini ölç; teknik bir sorunsa oyuncu cezalandırılmaz (günde 2 kez ödül yine verilir) */
+{const _af=window.__adFail;window.__adFail=function(cb){const N=window.NATIVE||{};const why=String(N.lastAdErr||'?');
+  if(why==='closed'){T('ad_fail',{why});toast('Reklam bitmeden kapandı, ödül verilmedi.');return}
+  const g=G3();if(g.adcD!==S.day){g.adcD=S.day;g.adcN=0}
+  if(typeof cb==='function'&&g.adcN<2){g.adcN++;save();T('ad_fail',{why,courtesy:1});T('ad_courtesy',{why});toast('Reklam şu an gelmedi, ödülünü yine de verdik 🎁');try{sfx.ok()}catch(e){}cb();return}
+  return _af.call(this,cb)}}
+/* yeni oyuncu ilk satışını yapınca reklam/izin pencereleri açılabilir */
+{const _ft=FT;FT=function(st){if(st==='first_sell'||st==='day1_end')window.__BP_ADS_OK=1;return _ft.apply(this,arguments)}}
 /* ==== /1.24 ==== */

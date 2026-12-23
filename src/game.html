@@ -10659,7 +10659,7 @@ function dpDone(){const a=HA,l=a&&a.l;if(!l||l.cleared)return;l.cleared=1;let hT
 function premNudge(k,title,sub){if(isPrem()||!iapLive()||screen!=='game')return;MON.pn=MON.pn||{};const d=String(S.day);if(MON.pn[k]===d)return;MON.pn[k]=d;monSave();T('nudge_show',{k});
   setTimeout(()=>{if(document.querySelector('.monnudge'))return;const el=document.createElement('div');el.className='monnudge';el.innerHTML='<span>👑</span><div><b>'+title+'</b><small>'+sub+'</small></div><button class="b brass sm" data-act="store">'+'Bak'+'</button><button class="mnx" aria-label="Kapat">✕</button>';
   el.querySelector('.mnx').onclick=()=>el.remove();el.querySelector('[data-act=store]').addEventListener('click',()=>{T('nudge_click',{k});el.remove()});$('#app').appendChild(el);setTimeout(()=>el.remove(),9000)},900)}
-window.__adFail=function(){T('ad_fail',{});if(isPrem()||!iapLive()){toast('Reklam şu an yüklenemedi ya da yarıda kapandı. Biraz sonra tekrar dene.');return}
+window.__adFail=function(){T('ad_fail',{why:String((window.NATIVE||{}).lastAdErr||'?')});if(isPrem()||!iapLive()){toast('Reklam şu an yüklenemedi ya da yarıda kapandı. Biraz sonra tekrar dene.');return}
   modal({icon:'📺',title:'Reklam şu an gelmedi',body:tpl('Biraz sonra tekrar deneyebilirsin. Premium ile bu bonuslar reklam izlemeden, anında gelir. Tek seferlik {p}.',{p:'<b>'+(priceOf('premium')||'₺199,99')+'</b>'}),
     btns:[{t:'Tamam',cls:'ghost',a:'closeModal'},{t:'👑 Premium\'a Bak',cls:'brass',a:'adFailPrem'}]})};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act=adFailPrem]');if(!b)return;e.stopPropagation();T('nudge_click',{k:'adfail'});closeModal();storeOpen()},true);
@@ -11076,6 +11076,14 @@ function g4Save(){const ks=['tarih','figur','korsan','dekor','cirak'];const ps=k
 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act^="g24:"]');if(!b)return;e.stopPropagation();e.preventDefault();const a=b.dataset.act.slice(4);
   if(a==='miss'){T('prem_miss_click',{});storeOpen()}},true);
+/* 1.24 · reklam gelmezse: nedenini ölç; teknik bir sorunsa oyuncu cezalandırılmaz (günde 2 kez ödül yine verilir) */
+{const _af=window.__adFail;window.__adFail=function(cb){const N=window.NATIVE||{};const why=String(N.lastAdErr||'?');
+  if(why==='closed'){T('ad_fail',{why});toast('Reklam bitmeden kapandı, ödül verilmedi.');return}
+  const g=G3();if(g.adcD!==S.day){g.adcD=S.day;g.adcN=0}
+  if(typeof cb==='function'&&g.adcN<2){g.adcN++;save();T('ad_fail',{why,courtesy:1});T('ad_courtesy',{why});toast('Reklam şu an gelmedi, ödülünü yine de verdik 🎁');try{sfx.ok()}catch(e){}cb();return}
+  return _af.call(this,cb)}}
+/* yeni oyuncu ilk satışını yapınca reklam/izin pencereleri açılabilir */
+{const _ft=FT;FT=function(st){if(st==='first_sell'||st==='day1_end')window.__BP_ADS_OK=1;return _ft.apply(this,arguments)}}
 /* ==== /1.24 ==== */
 
 render();

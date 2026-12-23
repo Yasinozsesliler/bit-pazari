@@ -26,6 +26,10 @@ const AD_UNIT = AD_CFG.rewardedId;
 const KEY = "bitpazari.v1";
 const N = { isNative, platform, notifPerm: "default" };
 window.NATIVE = N;
+/* 1.24 · açılış hunisi: kayıt yoksa (yeni oyuncu) JS'nin çalıştığını hemen bildir */
+let isNewPlayer = false;
+try { isNewPlayer = !localStorage.getItem(KEY); } catch (e) {}
+N.isNewPlayer = isNewPlayer;
 
 /* ---------- Kayıt: localStorage + Preferences yedeği (WebView verisi silinirse geri yükler) ---------- */
 /* Dil: ilk açılışta cihaz diline göre seçilir (Türkçe / Almanca / İspanyolca / Portekizce, değilse İngilizce). Mevcut kaydı olan oyuncu Türkçe'de kalır. */
@@ -111,35 +115,41 @@ async function initAds() {
   } catch (e) { return false; }
 }
 N.privacyOptions = async () => { try { await AdMob.showPrivacyOptionsForm(); } catch (e) {} };
+/* 1.24 · reklam neden gelmedi? oyun bunu ölçer ve teknik hatada oyuncuyu cezalandırmaz */
+N.lastAdErr = "";
 N.rewarded = async () => {
-  if (!isNative) return false;
+  N.lastAdErr = "";
+  if (!isNative) { N.lastAdErr = "web"; return false; }
   if (!adsReady) adsReady = initAds();
-  if (!(await adsReady) || !canAds) return false;
-  /* 1.22.1 · önceden yüklenmiş reklam varsa anında göster; yoksa şimdi yükle (en fazla 12 sn) */
+  if (!(await adsReady)) { N.lastAdErr = "init"; adsReady = null; return false; }
+  if (!canAds) { N.lastAdErr = "consent"; return false; }
+  /* önceden yüklenmiş reklam varsa anında göster; yoksa şimdi yükle (en fazla 15 sn), başarısızsa bir kez daha dene */
   if (!rwReady) {
-    const ok = await Promise.race([rwLoad(), new Promise((r) => setTimeout(() => r(false), 12000))]);
-    if (!ok) return false;
+    const wait = (ms) => new Promise((r) => setTimeout(() => r(false), ms));
+    let ok = await Promise.race([rwLoad(), wait(15000)]);
+    if (!ok && !rwLoading) ok = await Promise.race([rwLoad(), wait(8000)]);
+    if (!ok) { N.lastAdErr = rwLoading ? "load_timeout" : "load_fail:" + rwErr; setTimeout(rwPreload, 5000); return false; }
   }
   rwReady = false;
   return new Promise((resolve) => {
     let got = false, done = false;
-    const fin = (v) => { if (done) return; done = true; hs.forEach((h) => h.then((x) => x.remove())); resolve(v); };
+    const fin = (v, why) => { if (done) return; done = true; if (!v) N.lastAdErr = why || "closed"; hs.forEach((h) => h.then((x) => x.remove())); resolve(v); };
     const hs = [
       AdMob.addListener("onRewardedVideoAdReward", () => { got = true; }),
-      AdMob.addListener("onRewardedVideoAdDismissed", () => setTimeout(() => fin(got), 300)),
-      AdMob.addListener("onRewardedVideoAdFailedToShow", () => fin(false)),
+      AdMob.addListener("onRewardedVideoAdDismissed", () => setTimeout(() => fin(got, "closed"), 300)),
+      AdMob.addListener("onRewardedVideoAdFailedToShow", () => fin(false, "show_fail")),
     ];
-    AdMob.showRewardVideoAd().then(() => { got = true; }).catch(() => fin(false));
+    AdMob.showRewardVideoAd().then(() => { got = true; }).catch(() => fin(false, "show_fail"));
   }).then((v) => { setTimeout(rwPreload, 1500); return v; });
 };
 /* 1.22.1 · ödüllü reklamı önceden yükle, gösterildikten sonra yenisini hazırla */
-let rwReady = false, rwLoading = null, rwFails = 0;
+let rwReady = false, rwLoading = null, rwFails = 0, rwErr = "";
 function rwLoad() {
   if (rwReady) return Promise.resolve(true);
   if (rwLoading) return rwLoading;
   rwLoading = AdMob.prepareRewardVideoAd({ adId: AD_UNIT, isTesting: AD_CFG.testing })
     .then(() => { rwReady = true; rwFails = 0; return true; })
-    .catch(() => { rwFails++; return false; })
+    .catch((e) => { rwFails++; rwErr = String((e && (e.code ?? e.message)) || "x").slice(0, 40); return false; })
     .finally(() => { rwLoading = null; });
   return rwLoading;
 }
@@ -149,7 +159,8 @@ async function rwPreload() {
     if (!adsReady) adsReady = initAds();
     if (!(await adsReady) || !canAds) return;
     const ok = await rwLoad();
-    if (!ok && rwFails < 4) setTimeout(rwPreload, 20000 * rwFails);
+    /* 1.24 · 4 denemeden sonra vazgeçmek yerine aralığı açarak denemeye devam et (en fazla 5 dk) */
+    if (!ok) setTimeout(rwPreload, Math.min(300000, 20000 * rwFails));
   } catch (e) {}
 }
 N.rewardedReady = () => rwReady;
@@ -303,6 +314,7 @@ N.screen = (name) => {
   lastScr = name;
   try { FirebaseAnalytics.setCurrentScreen({ screenName: name, screenClassOverride: name }).catch(() => {}); } catch (e) {}
 };
+setTimeout(() => { if (isNative && isNewPlayer) N.track("ftue_boot_js", { lang: N.lang, plat: platform }); }, 0);
 N.track = (name, params) => {
   if (!N.isNative) return;
   try { FirebaseAnalytics.logEvent({ name, params: params || {} }).catch(() => {}); } catch (e) {}
@@ -436,5 +448,9 @@ if (isNative) {
   StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
   if (!isIOS) StatusBar.setBackgroundColor({ color: "#0d1f1c" }).catch(() => {});
   window.addEventListener("load", () => setTimeout(() => SplashScreen.hide().catch(() => {}), 300));
-  setTimeout(() => { adsReady = adsReady || initAds(); adsReady.then((ok) => { if (ok) setTimeout(() => { rwPreload(); isPreload(); }, 3000); }); }, 4000);
+  /* 1.24 · yeni oyuncuya ilk saniyelerde takip izni (ATT) / reklam onayı penceresi açma:
+     ilk satışını yapınca ya da 3 dakika sonra başlat (oyuncu reklam isterse hemen başlar) */
+  const startAds = () => { adsReady = adsReady || initAds(); adsReady.then((ok) => { if (ok) setTimeout(() => { rwPreload(); isPreload(); }, 3000); }); };
+  if (!isNewPlayer) setTimeout(startAds, 4000);
+  else { const t0 = Date.now(); const iv = setInterval(() => { if (window.__BP_ADS_OK || Date.now() - t0 > 180000) { clearInterval(iv); startAds(); } }, 2000); }
 }

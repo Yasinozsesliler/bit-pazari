@@ -13,8 +13,8 @@ jobs:
       ASC_ISSUER_ID: 92538e79-b529-4f31-b67e-b78ad2429c3d
       VER: ${{ inputs.version }}
       BUILD: ${{ inputs.build }}
-      NOTES_TR: "• Performans ve kararlılık iyileştirmeleri\n• Küçük hata düzeltmeleri"
-      NOTES_EN: "• Performance and stability improvements\n• Minor bug fixes"
+      NOTES_TR: "• Yeni: Topkapı Saray Mezatı (Premium)\n• Gün sonunda \"Bugünün hesabı\" özeti\n• Reklam gelmediğinde ödülün yine de veriliyor\n• Daha hızlı ve sakin ilk açılış\n• Hata düzeltmeleri"
+      NOTES_EN: "• New: Topkapı Palace Auction (Premium)\n• End-of-day \"Today's tally\" summary\n• If no ad is available, you still get your reward\n• Faster, calmer first launch\n• Bug fixes"
       SHOTS_DIR: store/appstore-1.18
       SHOTS_EN_DIR: store/appstore-en
       REPLACE_OLD: "1"
