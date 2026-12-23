@@ -1,0 +1,5 @@
+Successfully submitted symbols for architecture arm64 with UUID 7be90e51b2243ef08ffd17aff7f48c49 in dSYM: /Users/runner/work/_temp/App.xcarchive/dSYMs/App.app.dSYM/Contents/Resources/DWARF/App
+Successfully submitted symbols for architecture arm64 with UUID 428e11f0941f3dd1bb5f32df907e20c5 in dSYM: /Users/runner/work/_temp/App.xcarchive/dSYMs/Capacitor.framework.dSYM/Contents/Resources/DWARF/Capacitor
+Successfully submitted symbols for architecture arm64 with UUID 7e56c1979bc63bc097b8e87abaabd89c in dSYM: /Users/runner/work/_temp/App.xcarchive/dSYMs/FBSDKCoreKit.framework.dSYM/Contents/Resources/DWARF/FBSDKCoreKit
+Successfully submitted symbols for architecture arm64 with UUID ac9592c9aa6735fb9e239f3ede984913 in dSYM: /Users/runner/work/_temp/App.xcarchive/dSYMs/FBAEMKit.framework.dSYM/Contents/Resources/DWARF/FBAEMKit
+[32mSuccessfully uploaded Crashlytics symbols[0m
